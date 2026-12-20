@@ -1,4 +1,4 @@
-const base = process.env.NODE_ENV === 'production' ? '/portfolio' : ''
+const base = process.env.PORTFOLIO_BUILD_TARGET === 'github-pages' ? '/portfolio' : ''
 
 export default {
   output: 'export',

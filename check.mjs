@@ -3,7 +3,7 @@ import {preview} from './preview.mjs'
 
 import assert from 'node:assert/strict'
 const server=await preview()
-const base='http://127.0.0.1:'+server.address().port+'/portfolio/'
+const base='http://127.0.0.1:'+server.address().port+server.basePath+'/'
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
 try{
  const page=await browser.newPage({reducedMotion:'reduce'})
