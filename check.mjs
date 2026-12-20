@@ -29,6 +29,17 @@ try{
   await page.evaluate(()=>document.fonts.ready)
   assert(!await page.locator('h1').innerText().then(t=>t.includes('?')))
   assert.equal(await page.locator('a[href="https://fnccsm.com"]').count(),1)
+  const expectedTagline=lang==='en'?'Tell me your idea. I’ll build it for you.':'شما از ایده‌تان بگویید، من آن را برایتان می‌سازم.'
+  assert((await page.locator('.intro p').innerText()).endsWith(expectedTagline))
+  for(const href of ['mailto:saharpak3@gmail.com','https://github.com/Saharpak3']){
+   const link=page.locator(`#contact a[href="${href}"]`)
+   assert.equal(await link.locator('svg').count(),1)
+   assert(!(await link.innerText()).includes('$'))
+  }
+  for(const arrow of await page.locator('svg.arrow').all()){
+   assert.equal(await arrow.locator('path').getAttribute('d'),'M6 18 18 6M7 6h11v11')
+   assert.equal(await arrow.evaluate(node=>getComputedStyle(node).transform),'none')
+  }
   if(process.argv.includes('--write-pdfs')){
    await page.pdf({path:'public/Sahar-Pak-'+lang.toUpperCase()+'.pdf',format:'A4',scale:0.93})
   }

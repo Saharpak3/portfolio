@@ -9,7 +9,6 @@ a,button,.tools,.bar>div,.actions,header,nav,.bar,.kicker{display:flex;align-ite
 a,button{color:inherit;text-decoration:none;transition:.25s}
 a:hover,button:hover,span,small,.kicker{color:var(--red)}
 svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
-:lang(en) .arrow{transform:scaleX(-1)}
 section,footer{padding:7vw var(--pad)}
 @media print{
 @page{size:A4;margin:15mm}

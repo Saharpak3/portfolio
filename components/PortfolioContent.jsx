@@ -4,7 +4,7 @@ export default function PortfolioContent({en,base}){
  const t=(fa,eng)=>en?eng:fa
 const paths={
  globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2Q3 12 12 22Q21 12 12 2',
- arrow:'M18 6 6 18M6 7v11h11',
+ arrow:'M6 18 18 6M7 6h11v11',
  download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
  mail:'M2 5h20v14H2zM2 6l10 8 10-8',
  git:'M9 22v-4c-4 1-4-2-6-2m12 6v-4q0-1-.9-2c4-.5 6.9-2 6.9-7q0-2-2-4l-.1-3q-2 0-4 1a13 13 0 0 0-6 0Q7 2 5 2L5 5Q3 7 3 9c0 5 3 6.5 7 7q-1 1-1 2',
@@ -39,7 +39,7 @@ return <>
 <div className="kicker">{role}</div>
 <h1>{t("سحر","Sahar")} <span>{t("پاک","Pak")}</span></h1>
 
-<p><strong>{t('طراحی و پیاده‌سازی وب‌سایت‌های اختصاصی، وب‌اپلیکیشن‌ها و تجربه‌های سه‌بعدی تعاملی','Custom websites, web applications and interactive 3D experiences')}</strong><br/>{t('شما از ایده‌تان بگویید، من آن را برایتان می‌سازم.','Tell me your idea. I’ll build it and put it in your customers’ hands.')}</p>
+<p><strong>{t('طراحی و پیاده‌سازی وب‌سایت‌های اختصاصی، وب‌اپلیکیشن‌ها و تجربه‌های سه‌بعدی تعاملی','Custom websites, web applications and interactive 3D experiences')}</strong><br/>{t('شما از ایده‌تان بگویید، من آن را برایتان می‌سازم.','Tell me your idea. I’ll build it for you.')}</p>
 <div className="actions"><a className="primary pill" href="#work">{t('مشاهدهٔ پروژه‌ها','View projects')}{icon('arrow')}</a>
 <a className="resume" href={`${base}/Sahar-Pak-${t('FA','EN')}.pdf`} download>{icon('download')}{t('دانلود رزومه','Download CV')}</a></div>
 </div>
@@ -61,7 +61,13 @@ return <>
  </article>)}
 </section>
 {en?<ProfileEn/>:<ProfileFa/>}
-<footer id="contact"><h2>{t('ارتباط و همکاری','Let’s talk')}</h2><p>{t('برای پیشنهاد همکاری یا بررسی یک پروژهٔ طراحی و توسعهٔ وب، می‌توانید از طریق ایمیل یا تلفن با من در ارتباط باشید.','Have a project in mind, an opening on your team or a question about my work? Send me a note.')}</p><a href={`tel:${phone}`} dir="ltr">{phone}</a><a href={`mailto:${mail}`}>{mail} {icon('arrow')}${icon('arrow')}</a><a href={`${git}`}>GitHub {icon('arrow')}${icon('arrow')}</a></footer>
+<footer id="contact">
+ <h2>{t('ارتباط و همکاری','Let’s talk')}</h2>
+ <p>{t('برای پیشنهاد همکاری یا بررسی یک پروژهٔ طراحی و توسعهٔ وب، می‌توانید از طریق ایمیل یا تلفن با من در ارتباط باشید.','Have a project in mind, an opening on your team or a question about my work? Send me a note.')}</p>
+ <a href={`tel:${phone}`} dir="ltr">{phone}</a>
+ <a href={`mailto:${mail}`}>{mail}{icon('arrow')}</a>
+ <a href={git}>GitHub{icon('arrow')}</a>
+</footer>
 </>
 }
 
