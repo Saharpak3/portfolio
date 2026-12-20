@@ -455,7 +455,7 @@ export default function scene3D(host:HTMLElement) {
         const k = 1 - Math.exp(-dt * 3.2);
         const k2 = 1 - Math.exp(-dt * 2.2);
         camera.position.z += (CAM_START - p * CAM_TRAVEL - camera.position.z) * k;
-        camera.position.x += (mouse.x * 0.7 - camera.position.x) * k2;
+        camera.position.x += (mouse.x * (0.7 - 0.5 * p) - camera.position.x) * k2;
         camera.position.y += (-mouse.y * 0.4 + Math.sin(t * 0.25) * 0.1 - camera.position.y) * k2;
 
         heroGroup.position.set(heroBase.x, heroBase.y + Math.sin(t * 0.6) * 0.12, 0);
@@ -555,6 +555,7 @@ function corridor(scene:THREE.Scene, disposables:{dispose:()=>void}[]){
  scene.add(floor)
  disposables.push(deck,mat)
 }
+
 
 
 

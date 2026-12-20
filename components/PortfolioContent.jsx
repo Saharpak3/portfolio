@@ -1,0 +1,68 @@
+﻿import ProfileFa from './ProfileFa'
+import ProfileEn from './ProfileEn'
+export default function PortfolioContent({en,base}){
+ const t=(fa,eng)=>en?eng:fa
+const paths={
+ globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2Q3 12 12 22Q21 12 12 2',
+ arrow:'M18 6 6 18M6 7v11h11',
+ download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+ mail:'M2 5h20v14H2zM2 6l10 8 10-8',
+ git:'M9 22v-4c-4 1-4-2-6-2m12 6v-4q0-1-.9-2c4-.5 6.9-2 6.9-7q0-2-2-4l-.1-3q-2 0-4 1a13 13 0 0 0-6 0Q7 2 5 2L5 5Q3 7 3 9c0 5 3 6.5 7 7q-1 1-1 2',
+ pin:'M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ down:'M12 3v18m-7-7 7 7 7-7',
+ menu:'M3 8h18M3 16h18'
+}
+const icon=k=><svg className={k} viewBox="0 0 24 24" aria-hidden="true"><path d={paths[k]}/></svg>
+const role=t('توسعه‌دهندهٔ فرانت‌اند و وب سه‌بعدی','Frontend Developer · React & 3D Web')
+const name=t('سحر پاک','Sahar Pak')
+const phone='+989108182616'
+const mail='saharpak3@gmail.com',git='https://github.com/Saharpak3'
+const menu={home:t('خانه','Home'),work:t('پروژه‌ها','Projects'),about:t('درباره من','About'),experience:t('سوابق کاری','Experience')}
+const projects=[
+ ['Miad Molaie','miadmolaie.com',t('طراحی سایت آموزش ریاضی برای دسترسی به دوره‌های ویدیویی و کلاس‌ها','Designed a math education website for students to explore video courses and classes')],
+ ['Pigchem','pigchem.com',t('طراحی و اجرای وب‌سایت پیگچم','Designed and built the Pigchem website')],
+ ['Soraya Bahadori','sorayabahadori.vercel.app',t('طراحی وب‌سایت خانهٔ مد ثریا بهادری · در انتظار تحویل','Fashion house website · Awaiting client handoff')],
+ ['Factnegar','factnegar.com',t('توسعهٔ کامل فرانت‌اند با React، مدیریت توکن‌ها، کنترل دسترسی و بهینه‌سازی رندر','Built the React frontend, from token management and role-based access to render optimization')],
+ ['Nickara','fnccsm.com',t('تبدیل طرح فیگما به صفحات واکنش‌گرا و اتصال به سرویس‌های وب','Built responsive React and Tailwind interfaces from Figma and integrated REST APIs with Axios')]
+]
+return <>
+<div id="world" aria-hidden="true"></div><div className="shade"></div>
+<section id="home">
+<header>
+<a href="#home" aria-label="Sahar Pak" className="logo"><svg viewBox="0 0 68 42"><path d="M36 6H18C6 6 4 20 16 20h7C36 20 31 36 19 36H3M32 39 43 6h10C68 6 62 24 50 24H38"/></svg></a>
+<nav>{Object.entries(menu).map(([id,label])=><a key={id} href={"#"+id}>{label}</a>)}</nav>
+<div className="tools"><a href={`${base}/${en ? '' : 'en/'}`} className="language" dir="ltr">{icon('globe')}{t('EN','فا')}</a><a href="#contact" className="pill">{t('تماس با من','Contact me')}{icon('arrow')}</a>
+<button aria-label={`${t('فهرست','Menu')}`} aria-expanded="false">{icon('menu')}</button></div>
+</header>
+<div className="hero">
+<div className="intro">
+<div className="kicker">{role}</div>
+<h1>{t("سحر","Sahar")} <span>{t("پاک","Pak")}</span></h1>
+
+<p><strong>{t('طراحی و پیاده‌سازی وب‌سایت‌های اختصاصی، وب‌اپلیکیشن‌ها و تجربه‌های سه‌بعدی تعاملی','Custom websites, web applications and interactive 3D experiences')}</strong><br/>{t('شما از ایده‌تان بگویید، من آن را برایتان می‌سازم.','Tell me your idea. I’ll build it and put it in your customers’ hands.')}</p>
+<div className="actions"><a className="primary pill" href="#work">{t('مشاهدهٔ پروژه‌ها','View projects')}{icon('arrow')}</a>
+<a className="resume" href={`${base}/Sahar-Pak-${t('FA','EN')}.pdf`} download>{icon('download')}{t('دانلود رزومه','Download CV')}</a></div>
+</div>
+
+</div>
+<aside dir="ltr"><div className="readout"><i></i> SCENE <strong>01</strong> / 05</div><div className="meter"></div></aside>
+<div className="bar">
+<div>{icon('pin')}{t('تهران، ایران','Tehran, Iran')}<time dir="ltr"></time></div>
+<a href="#work" className="scroll" aria-label={`${menu.work}`}>{icon('down')}{t('مشاهدهٔ پروژه‌ها','Scroll to explore')}</a>
+<div dir="ltr"><button className="sound" aria-pressed="false">{t('♪ موسیقی مطالعه','♪ Study music')}</button><a href={`${git}`} aria-label="GitHub">{icon('git')}</a><a href={`mailto:${mail}`} aria-label="Email">{icon('mail')}</a></div>
+</div>
+</section>
+<div className="cv">{name} <small>{role}</small><p dir="ltr">{phone} · {mail} · github.com/Saharpak3 · Tehran, Iran</p></div>
+<section id="work" className="chapter"><h2>{t('پروژه‌های منتخب','Selected projects')}</h2>
+{projects.map(([title,url,details],i)=><article key={url}>
+ <small>{String(i+1).padStart(2,"0").replace(/\d/g,d=>en?d:"۰۱۲۳۴۵۶۷۸۹"[d])}</small>
+ <h3>{en?title:["میعاد مولایی","پیگچم","ثریا بهادری","فکت‌نگار","نیک‌آرا"][i]}</h3><p>{details}</p>
+ <a href={"https://"+url} target="_blank" rel="noopener" aria-label={title}><bdi>{url}</bdi>{icon('arrow')}</a>
+ </article>)}
+</section>
+{en?<ProfileEn/>:<ProfileFa/>}
+<footer id="contact"><h2>{t('ارتباط و همکاری','Let’s talk')}</h2><p>{t('برای پیشنهاد همکاری یا بررسی یک پروژهٔ طراحی و توسعهٔ وب، می‌توانید از طریق ایمیل یا تلفن با من در ارتباط باشید.','Have a project in mind, an opening on your team or a question about my work? Send me a note.')}</p><a href={`tel:${phone}`} dir="ltr">{phone}</a><a href={`mailto:${mail}`}>{mail} {icon('arrow')}${icon('arrow')}</a><a href={`${git}`}>GitHub {icon('arrow')}${icon('arrow')}</a></footer>
+</>
+}
+
+

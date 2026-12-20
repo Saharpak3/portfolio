@@ -5,3 +5,6 @@ FA.png
 EN.png
 !public/corridor-*.jpg
 .drafts/
+
+.next/
+out/

@@ -1,25 +1,39 @@
-﻿export const profileFa = `
-<section id="about" class="chapter"><h2>درباره من</h2>
+import ResumeRow from './ResumeRow'
+export default function ProfileFa(){return <>
+<section id="about" className="chapter"><h2>درباره من</h2>
 <p>توسعه‌دهندهٔ فرانت‌اند و رابط‌های تعاملی با تمرکز بر <strong>React</strong>، معماری کامپوننت و پیاده‌سازی دقیق تجربه‌های کاربری. در پروژه‌های فول‌استک نیز تجربهٔ کار با <strong>Next.js</strong> و <strong>TypeScript</strong> در فرانت‌اند و <strong>Python</strong> در بک‌اند را دارم. این پورتفولیو با الهام از حرکت دوربین در بازی‌های سه‌بعدی ساخته شده؛ در صحنهٔ <strong>Three.js</strong> مسیر دوربین با اسکرول و زاویهٔ دید با حرکت نشانگر کنترل می‌شود.</p>
 </section>
-<section id="experience" class="chapter"><h2>سوابق کاری</h2>
-<h3><strong>توسعه‌دهندهٔ فرانت‌اند — نیک‌اندیش</strong> <small><em>(ژانویه ۲۰۲۵ تا فوریه ۲۰۲۶)</em></small></h3>
+<section id="experience" className="chapter"><h2>سوابق کاری</h2>
+<ResumeRow title={<> <strong>توسعه‌دهندهٔ فرانت‌اند — نیک‌اندیش</strong> <small><em>(ژانویه ۲۰۲۵ تا فوریه ۲۰۲۶)</em></small> </>}>
 <p>مسئولیت معماری، پیاده‌سازی و نگهداری فرانت‌اند سه محصول را بر عهده داشتم:</p>
-<ul class="skills">
+<ul className="skills">
 <li><strong>فکت‌نگار:</strong> پیاده‌سازی کامل فرانت‌اند با React، احراز هویت و تمدید نشست با Access/Refresh Token، کنترل دسترسی مبتنی بر نقش با Context API و بهینه‌سازی رندر با <code>useMemo</code>؛ همراه با تعریف رفتار رابط برای زمان انتظار، خطای درخواست و تغییر سطح دسترسی.</li>
 <li><strong>نیک‌آرا:</strong> تبدیل طرح‌های فیگما به کامپوننت‌های واکنش‌گرا با React و Tailwind CSS و اتصال به سرویس‌های REST با Axios.</li>
 <li><strong>سامانهٔ سازمانی:</strong> طراحی فرم‌ساز داینامیک مبتنی بر JSON (فیلدهای وابسته مثل استان/شهر، آپلود فایل و اعتبارسنجی) به‌طوری که افزودن فرم جدید بدون تغییر منطق پایه انجام شود.</li>
 </ul>
-<h3>طراحی و توسعهٔ مستقل وب</h3>
+</ResumeRow>
+
+<ResumeRow title={<> طراحی و توسعهٔ مستقل وب </>}>
 <p>طراحی رابط، پیاده‌سازی و استقرار وب‌اپلیکیشن‌ها برای مشتریان با استفاده از <strong>Supabase</strong> و <strong>PostgreSQL</strong> در سمت داده، و انتشار روی <strong>Vercel</strong>، سرور مجازی یا هاست اشتراکی متناسب با نیاز پروژه.</p>
-<h3>نحوهٔ کار و کیفیت مهندسی</h3>
-<ul class="skills">
+</ResumeRow>
+
+<ResumeRow title={<> نحوهٔ کار و کیفیت مهندسی </>}>
+<ul className="skills">
 <li><strong>بهره‌گیری هدفمند از هوش مصنوعی:</strong> استفاده از ابزارهای AI برای بررسی طرح‌های UI، مقایسهٔ گزینه‌ها و عیب‌یابی سریع؛ با بازبینی دستی خروجی بر اساس قرارداد API و معیارهای تحویل (اعتبارسنجی، نمایش خطای فیلد و حفظ داده‌ها هنگام قطع ارتباط).</li>
 <li><strong>علایق و افق کاری:</strong> طراحی رابط‌های تعاملی، کاربرد هوش مصنوعی در مهندسی نرم‌افزار و پژوهش بلندمدت در رابط‌های تعاملیِ انسان و ربات.</li>
 </ul>
-<h3>تحصیلات و زبان</h3>
-<ul class="skills">
+</ResumeRow>
+
+<ResumeRow title={<> تحصیلات و زبان </>}>
+<ul className="skills">
 <li>کارشناسی مهندسی کامپیوتر، دانشگاه آزاد اسلامی واحد تهران غرب — فارغ‌التحصیلی در ۷ ترم با معدل ۱۷٫۸۲ از ۲۰ <em>(اکتبر ۲۰۲۱ تا فوریه ۲۰۲۵)</em></li>
 <li>دوره‌های طراحی وب، مجتمع فنی تهران (شعبهٔ نارمک) <em>(۲۰۲۱ و ۲۰۲۲)</em></li>
 <li>فارسی (زبان مادری) · انگلیسی (تسلط حرفه‌ای)</li>
-</ul>`
+</ul>
+</ResumeRow>
+
+<ResumeRow title={<> مهارت‌ها و ابزارها </>}>
+<p className="tool-list" dir="ltr"><b>React</b> · <b>Next.js</b> · <b>TypeScript</b> · <b>Three.js</b> · JavaScript · HTML · CSS · Tailwind CSS · Bootstrap · Sass · MUI · Axios · Git · Figma · Postman · Supabase · PostgreSQL · Vercel</p>
+</ResumeRow>
+</section>
+</>}
