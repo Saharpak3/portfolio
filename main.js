@@ -1,4 +1,5 @@
-﻿import '@fontsource/lalezar/arabic-400.css'
+﻿import { profileFa } from './profile-fa.js'
+import '@fontsource/lalezar/arabic-400.css'
 import '@fontsource/vazirmatn/arabic-400.css'
 import '@fontsource/vazirmatn/arabic-700.css'
 import '@fontsource/vazirmatn/arabic-900.css'
@@ -61,32 +62,33 @@ document.querySelector('main').innerHTML=`
 <section id="work" class="chapter"><h2>${t('پروژه‌های منتخب','Selected projects')}</h2>
 ${projects.map(([title,url,details],i)=>`<article><small>${String(i+1).padStart(2,"0").toLocaleString().replace(/\d/g,d=>en?d:"۰۱۲۳۴۵۶۷۸۹"[d])}</small><h3>${en?title:["میعاد مولایی","پیگچم","ثریا بهادری","فکت‌نگار","نیک‌آرا"][i]}</h3><p>${details}</p>${url?`<a href="https://${url}" target="_blank" rel="noopener" aria-label="${title}"><bdi>${url}</bdi>${icon('arrow')}</a>`:''}</article>`).join('')}
 </section>
-<section id="about" class="chapter"><h2>${menu.about}</h2>
-<p>${t('تخصص من توسعهٔ فرانت‌اند با React است، با تمرکز بر معماری کامپوننت‌ها و پیاده‌سازی رابط‌های تعاملی. در پروژه‌های فول‌استک نیز با Next.js و TypeScript در فرانت‌اند و Python در بک‌اند کار کرده‌ام.','I specialize in React frontend development, component architecture and interactive interfaces. My full-stack work includes Next.js and TypeScript on the frontend and Python on the backend.')}</p>
-<p class="story">${t('برای این پورتفولیو از حرکت دوربین در بازی‌های سه‌بعدی الهام گرفتم. در صحنهٔ Three.js، پیمایش صفحه دوربین را حرکت می‌دهد و نشانگر، زاویهٔ دید را تغییر می‌دهد.','This portfolio takes its cue from camera movement in games. In the Three.js scene, scrolling moves the camera and the pointer shifts the viewing angle.')}</p></section>
-<section id="experience" class="chapter"><h2>${menu.experience}</h2>
-<h3>${t('توسعه‌دهندهٔ فرانت‌اند در نیک‌اندیش','Nick Andish · Frontend Developer')}</h3>
-<small>${t('ژانویه ۲۰۲۵ تا فوریه ۲۰۲۶','January 2025 – February 2026')}</small>
-<p>${t('مسئولیت کامل معماری، پیاده‌سازی و نگهداری فرانت‌اند سه محصول نیک‌اندیش را بر عهده داشتم.','I owned frontend architecture, implementation and maintenance across three products at Nick Andish.')}</p>
+${en ? `<section id="about" class="chapter"><h2>About</h2>
+<p>I specialize in React frontend development, component architecture and interactive interfaces. My full-stack work includes Next.js and TypeScript on the frontend and Python on the backend.</p>
+<p class="story">This portfolio takes its cue from camera movement in games. In the Three.js scene, scrolling moves the camera and the pointer shifts the viewing angle.</p></section>
+<section id="experience" class="chapter"><h2>Experience</h2>
+<h3>Nick Andish · Frontend Developer</h3>
+<small>January 2025 – February 2026</small>
+<p>I owned frontend architecture, implementation and maintenance across three products at Nick Andish.</p>
 <ul class="skills">
-<li><strong>${t('فکت‌نگار','Factnegar')}</strong> — ${t('معماری و پیاده‌سازی کامل فرانت‌اند محصول را با React بر عهده داشتم. ورود و تمدید نشست را با توکن دسترسی و توکن نوسازی پیاده‌سازی کردم، نقش کاربر را با Context API در نمایش صفحات اعمال کردم و با useMemo محاسبات تکراری هنگام رندر را کاهش دادم. وضعیت بارگذاری، خطای درخواست و تغییر دسترسی را در رابط مدیریت کردم.','Built the entire React frontend, with access and refresh tokens, role-based views backed by the Context API, and useMemo to avoid repeated computations during rendering. Handled loading, request failures and permission changes throughout the UI.')}</li>
-<li><strong>${t('نیک‌آرا','Nickara')}</strong> — ${t('طرح‌های فیگما را با React و Tailwind CSS به مجموعه‌ای از کامپوننت‌های واکنش‌گرا تبدیل کردم و صفحات را با Axios به سرویس‌های REST متصل کردم.','Built reusable, responsive components from Figma designs with React and Tailwind CSS, and connected the interface to REST APIs with Axios.')}</li>
-<li><strong>${t('سامانهٔ سازمانی','Internal business platform')}</strong> — ${t('در فرم‌ساز، فیلدهای وابسته مانند استان و شهر، بارگذاری فایل و اعتبارسنجی را پیاده‌سازی کردم. برای افزودن فرم ثبت یا ویرایش تازه، کافی بود فیلدها، قواعد و مسیر API در JSON تعریف شوند.','Added dependent fields such as province and city, file uploads and validation. New create and edit forms reused the same renderer by specifying fields, rules and API endpoints in JSON.')}</li>
+<li><strong>Factnegar</strong> — Built the entire React frontend, with access and refresh tokens, role-based views backed by the Context API, and useMemo to avoid repeated computations during rendering. Handled loading, request failures and permission changes throughout the UI.</li>
+<li><strong>Nickara</strong> — Built reusable, responsive components from Figma designs with React and Tailwind CSS, and connected the interface to REST APIs with Axios.</li>
+<li><strong>Internal business platform</strong> — Added dependent fields such as province and city, file uploads and validation. New create and edit forms reused the same renderer by specifying fields, rules and API endpoints in JSON.</li>
 </ul>
-<h3>${t('طراحی و توسعهٔ مستقل وب','Independent web development')}</h3>
-<p>${t('در پروژه‌های مستقل، طراحی رابط کاربری، توسعه و استقرار وب‌سایت را بر عهده داشته‌ام. برای خدمات بک‌اند و مدیریت داده با Supabase و PostgreSQL کار کرده‌ام. بسته به نیاز پروژه، محصول را روی Vercel، سرور مجازی یا سرویس میزبانی وب مستقر کرده‌ام.','I design and build websites and web applications for clients. My work includes backend services with Supabase and data storage with PostgreSQL. Deployment varies by project. I’ve shipped sites on Vercel, on virtual private servers and through web hosting providers.')}</p>
+<h3>Independent web development</h3>
+<p>I design and build websites and web applications for clients. My work includes backend services with Supabase and data storage with PostgreSQL. Deployment varies by project. I’ve shipped sites on Vercel, on virtual private servers and through web hosting providers.</p>
 
-<h3>${t('نحوهٔ کار و کیفیت مهندسی','Engineering practice')}</h3>
+<h3>Engineering practice</h3>
 <div class="practice">
-<div><h4>${t('توسعه با ابزارهای هوش مصنوعی','AI-assisted development')}</h4><p>${t('برای بررسی طرح‌های رابط، مقایسهٔ گزینه‌های پیاده‌سازی و عیب‌یابی کد از ابزارهای هوش مصنوعی استفاده می‌کنم.','I use AI tools to explore interface designs, compare implementation options and debug code.')}</p></div>
-<div><h4>${t('بازبینی و تحویل','Review and release')}</h4><p>${t('کد را با قرارداد API می‌سنجم. برای تحویل یک فرم، اعتبارسنجی، پیام خطای هر فیلد و حفظ داده‌ها هنگام قطع ارتباط را بررسی می‌کنم.','I review code against API contracts. For forms, I check validation, field-level errors and whether a failed request preserves user input.')}</p></div>
-<div><h4>${t('افق حرفه‌ای','Professional interests')}</h4><p>${t('به رابط‌های تعاملی و کاربرد هوش مصنوعی در توسعهٔ نرم‌افزار علاقه‌مندم. تعامل انسان و ربات از علایق بلندمدت من است.','My interests include interactive interfaces and AI in software development. Longer term, I am interested in human–robot interaction.')}</p></div>
+<div><h4>AI-assisted development</h4><p>I use AI tools to explore interface designs, compare implementation options and debug code.</p></div>
+<div><h4>Review and release</h4><p>I review code against API contracts. For forms, I check validation, field-level errors and whether a failed request preserves user input.</p></div>
+<div><h4>Professional interests</h4><p>My interests include interactive interfaces and AI in software development. Longer term, I am interested in human–robot interaction.</p></div>
 </div>
-<h3>${t('تحصیلات و زبان','Education & languages')}</h3>
-<p>${t('کارشناسی مهندسی کامپیوتر، دانشگاه آزاد اسلامی واحد تهران غرب · فارغ‌التحصیلی در هفت ترم با معدل ۱۷٫۸۲ از ۲۰','BSc in Computer Engineering, Islamic Azad University, West Tehran. Graduated in seven semesters with a GPA of 17.82/20.')}</p>
+<h3>Education & languages</h3>
+<p>BSc in Computer Engineering, Islamic Azad University, West Tehran. Graduated in seven semesters with a GPA of 17.82/20.</p>
 
-<small>${t('اکتبر ۲۰۲۱ تا فوریه ۲۰۲۵','October 2021 – February 2025')}</small>
-<p>${t('دوره‌های طراحی وب مجتمع فنی تهران، شعبه نارمک · ۲۰۲۱ و ۲۰۲۲','Web design courses at Tehran Institute of Technology, Narmak · 2021–2022')}<br>${t('فارسی (زبان مادری) و انگلیسی (تسلط حرفه‌ای)','Persian · Native | English · Professional working proficiency')}</p>
+<small>October 2021 – February 2025</small>
+<p>Web design courses at Tehran Institute of Technology, Narmak · 2021–2022<br>Persian · Native | English · Professional working proficiency</p>
+` : profileFa}
 <h3>${t('مهارت‌ها و ابزارها','Skills & tools')}</h3>
 <p class="tool-list" dir="ltr"><b>React</b> · <b>Next.js</b> · <b>TypeScript</b> · <b>Three.js</b> · JavaScript · HTML · CSS · Tailwind CSS · Bootstrap · Sass · MUI · Axios · Git · Figma · Postman · Supabase · PostgreSQL · Vercel</p>
 
@@ -143,6 +145,7 @@ sound.onclick=async()=>{
  try{await music.play()}catch{sound.textContent=t('تلاش دوباره','Retry music')}
 }
 import('./scene.ts').then(({default:scene})=>scene(document.querySelector('#world')))
+
 
 
 
