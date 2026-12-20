@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.jpg
+FA.png
+EN.png
+!public/corridor-*.jpg
+.drafts/
