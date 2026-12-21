@@ -850,5 +850,5 @@ html[lang=en] #hero-title {font-family:"Cormorant Garamond", Georgia, serif;font
   position:absolute;
   inset:-14px -1rem -16px;
   z-index:-1;
-  background:linear-gradient(180deg,rgba(var(--c-base-rgb),.73) 70%,transparent);
+  background:linear-gradient(180deg,rgb(var(--c-base-rgb) / 0.73) 70%,transparent);
 }
