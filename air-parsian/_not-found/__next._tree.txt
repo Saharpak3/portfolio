@@ -1,4 +1,4 @@
-:HL["/portfolio/air-parsian/_next/static/css/443315d9d9884eb7.css","style"]
+:HL["/portfolio/air-parsian/_next/static/css/8f7835a6e1daf573.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"oy-gsImtkIaYWVvi9XxoP","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"vCRQBiCjsORkvM3eD0FOp","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
