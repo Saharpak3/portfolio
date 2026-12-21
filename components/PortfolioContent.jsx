@@ -49,7 +49,7 @@ return <>
 <div className="bar">
 <div>{icon('pin')}{t('تهران، ایران','Tehran, Iran')}<time dir="ltr"></time></div>
 <a href="#work" className="scroll" aria-label={`${menu.work}`}>{icon('down')}{t('مشاهدهٔ پروژه‌ها','Scroll to explore')}</a>
-<div dir="ltr"><button className="sound" aria-pressed="false">{t('♪ موسیقی مطالعه','♪ Study music')}</button><a href={`${git}`} aria-label="GitHub">{icon('git')}</a><a href={`mailto:${mail}`} aria-label="Email">{icon('mail')}</a></div>
+<div dir="ltr"><button className="sound" aria-pressed="false">{t('موسیقی','Music')}</button><a href={`${git}`} aria-label="GitHub">{icon('git')}</a><a href={`mailto:${mail}`} aria-label="Email">{icon('mail')}</a></div>
 </div>
 </section>
 <div className="cv">{name} <small>{role}</small><p dir="ltr">{phone} · {mail} · github.com/Saharpak3 · Tehran, Iran</p></div>

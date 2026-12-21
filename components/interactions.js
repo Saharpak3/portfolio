@@ -43,7 +43,7 @@ music.volume=.42
 function updateMusicButton(){
  const playing=!music.paused
  sound.setAttribute('aria-pressed',String(playing))
- sound.textContent=playing?t('Ⅱ توقف موسیقی','Ⅱ Pause music'):t('♪ موسیقی مطالعه','♪ Study music')
+ sound.textContent=playing?t('Ⅱ توقف موسیقی','Ⅱ Pause music'):t('موسیقی','Music')
 }
 music.addEventListener('play',updateMusicButton)
 music.addEventListener('pause',updateMusicButton)

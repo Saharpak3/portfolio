@@ -1,8 +1,8 @@
 import ResumeRow from './ResumeRow'
 export default function ProfileEn(){return <>
 <section id="about" className="chapter"><h2>About</h2>
-<p>I specialize in React frontend development, component architecture and interactive interfaces. My full-stack work includes Next.js and TypeScript on the frontend and Python on the backend.</p>
-<p className="story">This portfolio takes its cue from camera movement in games. In the Three.js scene, scrolling moves the camera and the pointer shifts the viewing angle.</p></section>
+<p>I build interactive interfaces with <strong>React</strong>, focusing on component architecture and translating designs into polished user experiences. My full-stack project experience includes <strong>Next.js</strong> and <strong>TypeScript</strong> on the frontend and <strong>Python</strong> on the server.</p>
+<p className="story">Inspired by camera movement in 3D games, this portfolio uses <strong>Three.js</strong> to move the camera along a path as you scroll and adjust the viewing angle as you move the pointer.</p></section>
 <section id="experience" className="chapter"><h2>Experience</h2>
 <ResumeRow title={<> Nick Andish · Frontend Developer </>}>
 <small>January 2025 – February 2026</small>
