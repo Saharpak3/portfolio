@@ -1,4 +1,5 @@
-﻿import { useAppStore } from '../store/useAppStore';
+import type { PointerEvent } from 'react';
+import { useAppStore } from '../store/useAppStore';
 
 const official = 'https://www.airparsiana.com';
 const services = [
@@ -17,17 +18,39 @@ const links = [
   ['/page/contact-us', 'تماس با پارسیانا', 'Contact Air Parsiana'],
 ];
 
+function tilt(event: PointerEvent<HTMLAnchorElement>) {
+  if (event.pointerType !== 'mouse' || !matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return;
+  const card = event.currentTarget;
+  const frame = card.parentElement;
+  if (!frame) return;
+  const { left, top, width, height } = frame.getBoundingClientRect();
+  const x = (event.clientX - left) / width;
+  const y = (event.clientY - top) / height;
+  card.style.setProperty('--service-x', `${x * 100}%`);
+  card.style.setProperty('--service-y', `${y * 100}%`);
+  card.style.setProperty('--service-rx', `${(0.5 - y) * 10}deg`);
+  card.style.setProperty('--service-ry', `${(x - 0.5) * 10}deg`);
+}
+
 export function OfficialServices() {
   const fa = useAppStore(state => state.lang) === 'fa';
   return (
     <section className="official-services pe mx-auto max-w-6xl px-6 py-24" aria-labelledby="official-services-title">
-      <h2 className="display mb-5 text-3xl font-bold" id="official-services-title">{fa ? 'خدمات سفر پارسیانا' : 'Air Parsiana Travel Services'}</h2>
-      <div className="grid gap-x-10 sm:grid-cols-2">
+      <h2 className="display mb-8 text-3xl font-bold" id="official-services-title">{fa ? 'خدمات سفر پارسیانا' : 'Air Parsiana Travel Services'}</h2>
+      <div className="grid gap-5 sm:grid-cols-2">
         {services.map(([path, nameFa, nameEn, descFa, descEn]) => (
-          <a key={path} className="border-t border-line py-5" href={official + path} target="_blank" rel="noopener">
-            <h3 className="mb-1 text-lg font-bold text-primary-glow">{fa ? nameFa : nameEn} <span aria-hidden="true">↗</span></h3>
-            <p className="text-dim">{fa ? descFa : descEn}</p>
-          </a>
+          <div key={path} className="service-card-frame">
+            <a className="service-card" href={official + path} target="_blank" rel="noopener"
+              onPointerMove={tilt} onPointerLeave={event => event.currentTarget.removeAttribute('style')}>
+              <div className="service-card-content">
+                <h3 className="text-xl font-bold text-ink">{fa ? nameFa : nameEn}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-dim">{fa ? descFa : descEn}</p>
+                <span className="service-card-link" aria-hidden="true">
+                  {fa ? '??????? ????' : 'Explore service'} <span className="service-card-arrow">?</span>
+                </span>
+              </div>
+            </a>
+          </div>
         ))}
       </div>
       <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 border-t border-line pt-6 text-sm">
