@@ -81,7 +81,7 @@ export function Footer() {
         </div>
       </div>
       <p className="tele mx-auto mt-10 block max-w-6xl border-t border-line pt-5 text-[10px] tracking-[0.14em] text-faint">
-        AIR PARSIAN · CONCEPT BUILD 0.1 · NOT A REAL AIRLINE
+        {lang === 'fa' ? 'ایرپارسیانا · بازطراحی مستقل پورتفولیو' : 'AIR PARSIANA · INDEPENDENT PORTFOLIO REDESIGN'}
       </p>
     </footer>
   );

@@ -45,7 +45,7 @@ export function TopBar() {
         <a href="#hero" onClick={(event) => { event.preventDefault(); scrollToSection('hero'); }}
           className="flex shrink-0 items-center rounded-md px-1 py-1">
           <img src={(process.env.NEXT_PUBLIC_AIR_BASE || '') + '/assets/air-parsiana-logo.webp'}
-            alt={lang === 'fa' ? '????????? ????????' : 'Air Parsiana'} className="h-9 w-auto" />
+            alt={lang === 'fa' ? 'هواپیمایی ایرپارسیانا' : 'Air Parsiana'} className="h-9 w-auto" />
         </a>
 
         <nav aria-label={t.nav.label} className="mx-auto hidden items-center gap-1 lg:flex">

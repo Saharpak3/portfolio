@@ -9,13 +9,13 @@ const services = [
   ['/page/services/seat-selection', 'انتخاب صندلی', 'Seat Selection', 'بررسی گزینه‌های انتخاب صندلی پیش از پرواز.', 'Explore seat selection options before departure.'],
 ];
 const links = [
-  ['/page/about', 'دربارهٔ پارسیانا', 'About Air Parsiana'],
+  ['/page/about', 'دربارهٔ ایرپارسیانا', 'About Air Parsiana'],
   ['/page/schedule', 'برنامهٔ پروازها', 'Flight Schedule'],
   ['/page/skyprime', 'باشگاه اسکای پرایم', 'SkyPrime Club'],
   ['/page/rules', 'قوانین سفر', 'Travel Rules'],
   ['/blog', 'خبرها و مجله', 'News and Magazine'],
   ['/page/careers', 'فرصت‌های شغلی', 'Careers'],
-  ['/page/contact-us', 'تماس با پارسیانا', 'Contact Air Parsiana'],
+  ['/page/contact-us', 'تماس با ایرپارسیانا', 'Contact Air Parsiana'],
 ];
 
 function tilt(event: PointerEvent<HTMLAnchorElement>) {
@@ -36,7 +36,7 @@ export function OfficialServices() {
   const fa = useAppStore(state => state.lang) === 'fa';
   return (
     <section className="official-services pe mx-auto max-w-6xl px-6 py-24" aria-labelledby="official-services-title">
-      <h2 className="display mb-8 text-3xl font-bold" id="official-services-title">{fa ? 'خدمات سفر پارسیانا' : 'Air Parsiana Travel Services'}</h2>
+      <h2 className="display mb-8 text-3xl font-bold" id="official-services-title">{fa ? 'خدمات سفر ایرپارسیانا' : 'Air Parsiana Travel Services'}</h2>
       <div className="grid gap-5 sm:grid-cols-2">
         {services.map(([path, nameFa, nameEn, descFa, descEn]) => (
           <div key={path} className="service-card-frame">
@@ -46,7 +46,7 @@ export function OfficialServices() {
                 <h3 className="text-xl font-bold text-ink">{fa ? nameFa : nameEn}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-dim">{fa ? descFa : descEn}</p>
                 <span className="service-card-link" aria-hidden="true">
-                  {fa ? '??????? ????' : 'Explore service'} <span className="service-card-arrow">?</span>
+                  {fa ? 'مشاهدهٔ خدمت' : 'Explore service'} <span className="service-card-arrow">↗</span>
                 </span>
               </div>
             </a>

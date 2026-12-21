@@ -1,4 +1,4 @@
-# Air Parsian
+# Air Parsiana
 
 An independent portfolio redesign by Sahar Pak, inspired by [Air Parsiana](https://www.airparsiana.com/). Flight data and bookings are simulated.
 
@@ -16,8 +16,8 @@ Open the local address shown by Next.js. The independent export is in `out/`. Gi
 
 ## Design and scene
 
-- `reference/` adapts the supplied Air Parsian concept. `app/FlightControl.tsx` loads the browser-only WebGL application.
-- `app/reference.css` holds the navy, gold, silver and white palette. Ice-blue silver `#B6CADB` accents telemetry. The assets and palette are shared by the Persian and English views.
+- `reference/` adapts the supplied Air Parsiana concept. `app/FlightControl.tsx` loads the browser-only WebGL application.
+- `app/reference.css` uses the official Air Parsiana palette, including navy `#090F1B`, surface blue `#13213C`, gold `#C89759` and light silver `#E7E9EC`. The assets and palette are shared by the Persian and English views.
 - The daytime imagery is [NASA Blue Marble: Next Generation](https://commons.wikimedia.org/wiki/File:World.topo.2004-04.png). A single fixed canvas holds the starfield, Earth, great-circle flight routes and the cabin cutaway. Drag the cabin view to orbit the aircraft. The camera moves toward Earth as the user scrolls into the routes section. Destination selection is also available through keyboard-focusable controls.
 - Lite mode uses smaller textures and omits bloom. Reduced motion cuts between scenes. The 2D mode keeps the route list, destination brief and demo booking available.
 - Useful test URLs are `?2d&noboot` and `?lang=en&motion=reduce&noboot`.

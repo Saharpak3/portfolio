@@ -21,7 +21,7 @@ function next(project) {
 
 if (!existsSync(path.join(airline, 'node_modules', 'next', 'package.json'))) {
   const npmCli = process.env.npm_execpath
-  if (!npmCli) throw new Error('Run the build with npm to install the Air Parsian dependencies.')
+  if (!npmCli) throw new Error('Run the build with npm to install the Air Parsiana dependencies.')
   run(process.execPath, [npmCli, 'ci', '--include=dev'], airline)
 }
 

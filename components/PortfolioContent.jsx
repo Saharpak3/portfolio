@@ -61,9 +61,9 @@ return <>
  </article>)}
 <article>
  <small>{t('۰۶','06')}</small>
- <h3>{t('ایرپارسیان','Air Parsian')}</h3>
+ <h3>{t('ایرپارسیانا','Air Parsiana')}</h3>
  <p>{t('مرکز کنترل پرواز با زمین سه‌بعدی، مسیرهای متحرک، کابین تعاملی و رزرو آزمایشی','A flight control center with a textured 3D Earth, animated routes, an interactive cabin and demo booking')}</p>
- <a href={`${base}/air-parsian/`} target="_blank" rel="noopener" aria-label={t('باز کردن پروژهٔ ایرپارسیان','Open the Air Parsian project')}>{t('باز کردن پروژه','Open project')}{icon('arrow')}</a>
+ <a href={`${base}/air-parsian/`} target="_blank" rel="noopener" aria-label={t('باز کردن پروژهٔ ایرپارسیانا','Open the Air Parsiana project')}>{t('باز کردن پروژه','Open project')}{icon('arrow')}</a>
 </article>
 </section>
 {en?<ProfileEn/>:<ProfileFa/>}

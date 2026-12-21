@@ -8,8 +8,8 @@ import type { Lang } from '../store/useAppStore';
 
 const fa = {
   dir: 'rtl' as 'rtl' | 'ltr',
-  title: 'ایرپارسیان · مرکز کنترل پرواز',
-  brand: { primary: 'ایرپارسیان', secondary: 'AIR PARSIANA' },
+  title: 'ایرپارسیانا · مرکز کنترل پرواز',
+  brand: { primary: 'ایرپارسیانا', secondary: 'AIR PARSIANA' },
   nav: {
     label: 'ناوبری اصلی',
     hero: 'نمای کلی',
@@ -42,7 +42,7 @@ const fa = {
     eyebrow: 'مرکز کنترل پرواز',
     title1: 'آسمان ایران،',
     title2: 'زیر فرمان شما.',
-    body: 'شبکهٔ پروازی ایرپارسیان را زنده دنبال کنید، مقصدها را از نزدیک ببینید و در چند ثانیه صندلی‌تان را رزرو کنید.',
+    body: 'مسیرهای پروازی، مقصدها و کابین سه‌بعدی را در این تجربهٔ تعاملی کشف کنید.',
     explore: 'کاوش مسیرها',
     book: 'رزرو پرواز',
     scroll: 'پیمایش کنید',
@@ -104,7 +104,7 @@ const fa = {
     conditions: { clear: 'صاف و آفتابی', cloudy: 'نیمه‌ابری', haze: 'غبار رقیق', breeze: 'نسیم ملایم' },
   },
   cities: {
-    THR: { name: 'تهران', country: 'ایران', desc: 'پایتخت پرجنب‌وجوش در دامنهٔ البرز؛ قطب اصلی ایرپارسیان و نقطهٔ آغاز همهٔ مسیرها.' },
+    THR: { name: 'تهران', country: 'ایران', desc: 'پایتخت پرجنب‌وجوش در دامنهٔ البرز؛ قطب اصلی ایرپارسیانا و نقطهٔ آغاز همهٔ مسیرها.' },
     IFN: { name: 'اصفهان', country: 'ایران', desc: 'نصف جهان؛ میدان نقش جهان، پل‌های تاریخی زاینده‌رود و کاشی‌های فیروزه‌ای.' },
     SYZ: { name: 'شیراز', country: 'ایران', desc: 'شهر شعر و باغ؛ دروازهٔ تخت جمشید و آرامگاه حافظ و سعدی.' },
     MHD: { name: 'مشهد', country: 'ایران', desc: 'بزرگ‌ترین شهر شرق ایران و مقصد سالانهٔ میلیون‌ها مسافر و زائر.' },
@@ -174,7 +174,7 @@ const fa = {
     address: 'تهران، ایران · نشانی نمایشی',
     preferences: 'تنظیمات نمایش',
     shortcuts: 'میان‌برهای صفحه‌کلید',
-    disclaimer: 'ایرپارسیان یک برند فرضی برای نمونه‌کار است. هیچ دادهٔ پروازی، برنامه یا قیمتی در این صفحه واقعی نیست.',
+    disclaimer: 'بازطراحی مستقل پورتفولیو. داده‌های پرواز، قیمت‌ها و مشخصات کابین در این تجربه نمونه هستند.',
   },
   a11y: {
     skip: 'پرش به فرم رزرو',
@@ -189,7 +189,7 @@ export type Dict = typeof fa;
 const en: Dict = {
   dir: 'ltr',
   title: 'Air Parsiana · Flight Control Center',
-  brand: { primary: 'AIR PARSIANA', secondary: 'ایرپارسیان' },
+  brand: { primary: 'AIR PARSIANA', secondary: 'ایرپارسیانا' },
   nav: {
     label: 'Main navigation',
     hero: 'Overview',

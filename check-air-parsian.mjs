@@ -15,7 +15,7 @@ async function measure(page,width){
 try{
  const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'})
  await page.goto(origin+'en/#work')
- const link=page.getByRole('link',{name:'Open the Air Parsian project'})
+ const link=page.getByRole('link',{name:'Open the Air Parsiana project'})
  assert.equal(new URL(await link.getAttribute('href'),origin).href,origin+'air-parsian/')
  const opened=page.waitForEvent('popup')
  await link.click()
@@ -29,7 +29,7 @@ try{
  await airline.getByRole('button',{name:'Switch to English'}).click()
  assert.equal(await airline.locator('html').getAttribute('lang'),'en')
  assert.match(await airline.locator('h1').innerText(),/The Persian sky/)
- assert.equal(await airline.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--c-primary').trim().toLowerCase()),'#b98c4a')
+ assert.equal(await airline.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--c-primary').trim().toLowerCase()),'#c89759')
  const logo=airline.getByRole('img',{name:'Air Parsiana',exact:true})
  await logo.evaluate(img=>img.decode())
  assert.equal(await airline.getByRole('link',{name:/Book on the Official Site/}).getAttribute('href'),'https://ebooking.airparsiana.com/')

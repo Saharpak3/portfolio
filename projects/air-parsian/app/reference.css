@@ -11,20 +11,23 @@
   --c-base-rgb: 9 15 27; /* same colour as channels, for alpha mixes */
   --c-surface-rgb: 19 33 60; /* glass panel tint */
 
-  /* Primary accent — deep maroon → crimson (brand, CTAs, selection) */
-  --c-primary-deep: #9a703a;
-  --c-primary: #b98c4a;
-  --c-primary-glow: #d2ab67; /* lighter tint: small text / glows on dark */
+  /* Official Air Parsiana gold scale */
+  --c-primary-deep: #c08e46;
+  --c-primary: #c89759;
+  --c-primary-glow: #c7a262;
+  --c-panel: #13213c;
+  --c-panel-deep: #0d172b;
+  --c-panel-hover: #3d495f;
 
   /* Secondary accent — data / telemetry */
-  --c-data: #b6cadb;
+  --c-data: #e7e9ec;
 
   /* Status */
   --c-warn: #edca83;
   --c-danger: #efc581;
 
   /* Text (all ≥ 4.5:1 on --c-base) */
-  --c-text: #f7f8f9;
+  --c-text: #e7e9ec;
   --c-text-dim: #c5cbd5;
   --c-text-faint: #9ba9bd;
 
@@ -855,7 +858,7 @@ html[lang=en] #hero-title {font-family:"Cormorant Garamond", Georgia, serif;font
 }
 
 select.field { color-scheme: dark; }
-select.field option { background-color: #13213c; color: var(--c-text); }
+select.field option { background-color: var(--c-panel); color: var(--c-text); }
 select.field option:disabled { color: var(--c-text-faint); }
 
 @supports (appearance: base-select) {
@@ -866,7 +869,7 @@ select.field option:disabled { color: var(--c-text-faint); }
     padding: 5px;
     border: 1px solid var(--c-line-strong);
     border-radius: 12px;
-    background: #0d172b;
+    background: var(--c-panel-deep);
     color: var(--c-text);
     box-shadow: 0 14px 38px #090f1bba;
   }
@@ -879,7 +882,7 @@ select.field option:disabled { color: var(--c-text-faint); }
     background: transparent;
   }
   select.field option:checked { color: var(--c-primary-glow); }
-  select.field option:enabled:is(:hover, :focus-visible) { background: #23314a; }
+  select.field option:enabled:is(:hover, :focus-visible) { background: var(--c-panel-hover); }
 }
 
 .service-card-frame {
@@ -893,8 +896,8 @@ select.field option:disabled { color: var(--c-text-faint); }
   min-height: 10.75rem;
   border: 1px solid var(--c-line-strong);
   border-radius: 1rem;
-  background: linear-gradient(135deg, #182744, #0d172b 75%);
-  box-shadow: inset 0 1px 0 #ffffff1a, 0 5px 0 #080e1a, 0 16px 30px #02061060;
+  background: linear-gradient(135deg, var(--c-panel), var(--c-panel-deep) 75%);
+  box-shadow: inset 0 1px 0 #ffffff1a, 0 5px 0 var(--c-base), 0 16px 30px #02061060;
   transform-style: preserve-3d;
   transition: transform 200ms ease-out, border-color 200ms ease;
 }
@@ -903,7 +906,7 @@ select.field option:disabled { color: var(--c-text-faint); }
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(ellipse at var(--service-x, 50%) var(--service-y, 0%), #d2ab6726, transparent 65%);
+  background: radial-gradient(ellipse at var(--service-x, 50%) var(--service-y, 0%), color-mix(in srgb, var(--c-primary-glow) 15%, transparent), transparent 65%);
   content: '';
   pointer-events: none;
 }
@@ -932,7 +935,7 @@ select.field option:disabled { color: var(--c-text-faint); }
   width: 2rem;
   height: 2rem;
   place-items: center;
-  border: 1px solid #d2ab6760;
+  border: 1px solid color-mix(in srgb, var(--c-primary) 38%, transparent);
   border-radius: 50%;
 }
 

@@ -35,7 +35,7 @@ class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean
     return { failed: true };
   }
   componentDidCatch(error: unknown) {
-    console.warn('[Air Parsian] 3D scene unavailable, using 2D fallback.', error);
+    console.warn('[Air Parsiana] 3D scene unavailable, using 2D fallback.', error);
     useAppStore.getState().setWebgl(false);
   }
   render() {
