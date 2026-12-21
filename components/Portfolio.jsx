@@ -13,6 +13,7 @@ export const Portfolio=memo(function Portfolio({english=false}){
    return activatePortfolio(english,base)
  },[english])
  return <>
+   <Head><link rel="icon" type="image/svg+xml" href={`${base}/portfolio-icon.svg`}/></Head>
    <Head><title>{english?'Sahar Pak | Frontend & 3D Web':'سحر پاک | توسعه‌دهندهٔ فرانت‌اند و وب سه‌بعدی'}</title><meta name="description" content={english?'Selected projects, skills and experience of Sahar Pak.':'نمونه‌کارها، مهارت‌ها و سوابق کاری سحر پاک'}/></Head>
    <main style={{'--desktop-scene':`url(${base}/corridor-${english?'en':'fa'}.jpg)`,'--mobile-scene':`url(${base}/corridor-mobile.jpg)`}}>
      <PortfolioContent en={english} base={base}/>
