@@ -9,7 +9,7 @@ import type { Lang } from '../store/useAppStore';
 const fa = {
   dir: 'rtl' as 'rtl' | 'ltr',
   title: 'ایرپارسیان · مرکز کنترل پرواز',
-  brand: { primary: 'ایرپارسیان', secondary: 'AIR PARSIAN' },
+  brand: { primary: 'ایرپارسیان', secondary: 'AIR PARSIANA' },
   nav: {
     label: 'ناوبری اصلی',
     hero: 'نمای کلی',
@@ -188,8 +188,8 @@ export type Dict = typeof fa;
 
 const en: Dict = {
   dir: 'ltr',
-  title: 'Air Parsian · Flight Control Center',
-  brand: { primary: 'AIR PARSIAN', secondary: 'ایرپارسیان' },
+  title: 'Air Parsiana · Flight Control Center',
+  brand: { primary: 'AIR PARSIANA', secondary: 'ایرپارسیان' },
   nav: {
     label: 'Main navigation',
     hero: 'Overview',
@@ -222,7 +222,7 @@ const en: Dict = {
     eyebrow: 'Flight Control Center',
     title1: 'The Persian sky,',
     title2: 'at your command.',
-    body: 'Follow the Air Parsian network live, fly the camera to any destination and hold your seat in seconds.',
+    body: 'Explore routes, destinations and the 3D cabin in this interactive concept.',
     explore: 'Explore routes',
     book: 'Book a flight',
     scroll: 'Scroll',
@@ -284,7 +284,7 @@ const en: Dict = {
     conditions: { clear: 'Clear and sunny', cloudy: 'Partly cloudy', haze: 'Light haze', breeze: 'Gentle breeze' },
   },
   cities: {
-    THR: { name: 'Tehran', country: 'Iran', desc: 'A restless capital at the foot of the Alborz range — Air Parsian’s main hub and the start of every route.' },
+    THR: { name: 'Tehran', country: 'Iran', desc: 'A restless capital at the foot of the Alborz range — Air Parsiana’s main hub and the start of every route.' },
     IFN: { name: 'Isfahan', country: 'Iran', desc: '“Half of the world”: Naqsh-e Jahan Square, historic bridges and turquoise tilework.' },
     SYZ: { name: 'Shiraz', country: 'Iran', desc: 'City of poetry and gardens — gateway to Persepolis and the tombs of Hafez and Saadi.' },
     MHD: { name: 'Mashhad', country: 'Iran', desc: 'The largest city of eastern Iran, welcoming millions of travellers and pilgrims every year.' },
@@ -295,7 +295,7 @@ const en: Dict = {
   },
   cabin: {
     title: 'Cabin experience',
-    body: 'Inspect the aircraft cut-away and open the highlights of each class.',
+    body: 'Drag to change the cabin angle and explore the highlights of each class.',
     classLabel: 'Travel class',
     business: 'Business',
     economy: 'Economy',
@@ -354,7 +354,7 @@ const en: Dict = {
     address: 'Tehran, Iran · placeholder address',
     preferences: 'Display preferences',
     shortcuts: 'Keyboard shortcuts',
-    disclaimer: 'Air Parsian is a fictional brand created for a portfolio concept. No flight data, schedule or price on this page is real.',
+    disclaimer: 'Independent portfolio redesign. Flight data, prices and cabin specifications are illustrative.',
   },
   a11y: {
     skip: 'Skip to booking form',

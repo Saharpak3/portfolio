@@ -19,6 +19,7 @@ import { CabinSection } from './components/CabinSection';
 import { Footer, ViewReadout } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Network } from './components/Network';
+import { OfficialServices } from './components/OfficialServices';
 import { TopBar } from './components/TopBar';
 import { useEnvSync, useKeyboard, usePointerParallax, useScrollScenes } from './hooks';
 import { useT } from './i18n';
@@ -79,6 +80,7 @@ export default function App() {
         <Network />
         <CabinSection />
         <BookingStrip />
+        <OfficialServices />
       </main>
       <Footer />
 

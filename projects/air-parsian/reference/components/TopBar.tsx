@@ -42,25 +42,10 @@ export function TopBar() {
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-30 p-3 lg:px-6">
       <div className="pe flex h-14 items-center gap-2 rounded-[14px] border border-line bg-[rgb(var(--c-surface-rgb)/0.62)] px-3 backdrop-blur-xl lg:px-4">
-        {/* Text-only wordmark (placeholder branding) */}
-        <a
-          href="#hero"
-          onClick={(e) => {
-            e.preventDefault();
-            scrollToSection('hero');
-          }}
-          className="flex items-center gap-2.5 rounded-md px-1 py-1"
-        >
-          <span aria-hidden="true" className="size-2 rotate-45 bg-primary shadow-[0_0_12px_var(--c-primary)]" />
-          <span className={lang === 'fa' ? 'text-[17px] font-extrabold leading-none' : 'font-mono text-[13px] font-bold leading-none tracking-[0.22em]'}>
-            {t.brand.primary}
-          </span>
-          <span
-            lang={lang === 'fa' ? 'en' : 'fa'}
-            className={cn('hidden leading-none text-faint sm:inline', lang === 'fa' ? 'font-mono text-[10px] tracking-[0.2em]' : 'text-xs')}
-          >
-            {t.brand.secondary}
-          </span>
+        <a href="#hero" onClick={(event) => { event.preventDefault(); scrollToSection('hero'); }}
+          className="flex shrink-0 items-center rounded-md px-1 py-1">
+          <img src={(process.env.NEXT_PUBLIC_AIR_BASE || '') + '/assets/air-parsiana-logo.webp'}
+            alt={lang === 'fa' ? '????????? ????????' : 'Air Parsiana'} className="h-9 w-auto" />
         </a>
 
         <nav aria-label={t.nav.label} className="mx-auto hidden items-center gap-1 lg:flex">

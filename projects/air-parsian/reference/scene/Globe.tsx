@@ -81,10 +81,11 @@ function EarthSurface({lite,reduced,onOver,onOut,block}:{lite:boolean;reduced:bo
  const [day,night,map,mask,relief]=useTexture([
   asset(lite?'earth-day-lite':'earth-day'),asset(lite?'earth-night-lite':'earth-night'),asset('earth-clouds'),asset('earth-specular'),asset('earth-normal')
  ])
+ const anisotropy=useThree(state=>state.gl.capabilities.getMaxAnisotropy());
  const clouds=useRef<THREE.Mesh>(null)
  const shader=useMemo(()=>({day:{value:day},night:{value:night},mask:{value:mask},relief:{value:relief},sun:{value:sun}}),[day,night,mask,relief])
  const cloud=useMemo(()=>({map:{value:map},sun:{value:sun}}),[map])
- useEffect(()=>{day.colorSpace=THREE.SRGBColorSpace;night.colorSpace=THREE.SRGBColorSpace;day.needsUpdate=true;night.needsUpdate=true},[day,night])
+ useEffect(()=>{day.colorSpace=THREE.SRGBColorSpace;night.colorSpace=THREE.SRGBColorSpace;for(const texture of [day,night,map,mask,relief]){texture.anisotropy=Math.min(anisotropy,lite?4:12);texture.needsUpdate=true}},[day,night,map,mask,relief,anisotropy,lite])
  useFrame((_,delta)=>{if(clouds.current&&!reduced)clouds.current.rotation.y+=delta*.006})
  return <>
   <mesh rotation={[0,-Math.PI/2,0]} onPointerOver={onOver} onPointerOut={onOut} onPointerMove={block} onClick={block}><sphereGeometry args={[radius,lite?56:96,lite?40:64]}/><shaderMaterial vertexShader={vertex} fragmentShader={earthFragment} uniforms={shader}/></mesh>

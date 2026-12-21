@@ -36,14 +36,15 @@ export function CameraRig() {
     [],
   );
   const started = useRef(false);
+  const cabinOrbit = useRef({ yaw: 0, height: 0 });
 
   // Drag to rotate (mouse: both axes · touch: horizontal only, vertical scrolls the page).
   useEffect(() => {
     const el = gl.domElement;
-    let drag: { id: number; x: number; y: number; touch: boolean; moved: boolean } | null = null;
+    let drag: { cabin: boolean; id: number; x: number; y: number; touch: boolean; moved: boolean } | null = null;
     const onDown = (e: PointerEvent) => {
-      if (e.button !== 0 || rig.cabin > 0.5) return;
-      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch', moved: false };
+      if (e.button !== 0 || rig.scroll > 2.55) return;
+      drag = { cabin: rig.cabin > 0.5, id: e.pointerId, x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch', moved: false };
     };
     const onMove = (e: PointerEvent) => {
       if (!drag || e.pointerId !== drag.id) return;
@@ -56,6 +57,11 @@ export function CameraRig() {
       }
       drag.x = e.clientX;
       drag.y = e.clientY;
+      if (drag.cabin) {
+        cabinOrbit.current.yaw = clamp(cabinOrbit.current.yaw + dx * 0.007, -0.95, 0.95);
+        if (!drag.touch) cabinOrbit.current.height = clamp(cabinOrbit.current.height + dy * 0.012, -2.1, 2.8);
+        return;
+      }
       // Degrees of globe surface under one CSS pixel at the current zoom.
       const visible = 2 * Math.max(rig.dist - GLOBE.radius, 0.5) * TAN_HALF_FOV;
       const degPerPx = (visible / Math.max(el.clientHeight, 1) / GLOBE.radius) * RAD2DEG;
@@ -127,10 +133,10 @@ export function CameraRig() {
     const zoom = rig.cabinZoom;
     const cdist = lerp(CABIN_VIEW.dist, CABIN_VIEW.zoomDist, zoom) * clamp(1.05 / aspect, 1, 1.7);
     const ang =
-      (compact ? CABIN_VIEW.angleCompact : CABIN_VIEW.angle) + (reduced ? 0 : Math.sin(now * 0.18) * 0.07);
+      (compact ? CABIN_VIEW.angleCompact : CABIN_VIEW.angle) + cabinOrbit.current.yaw;
     v.CP.set(
       OX + rig.cabinX - Math.sin(ang) * cdist,
-      OY + lerp(CABIN_VIEW.height, CABIN_VIEW.height * 0.62, zoom),
+      OY + lerp(CABIN_VIEW.height, CABIN_VIEW.height * 0.62, zoom) + cabinOrbit.current.height,
       OZ + Math.cos(ang) * cdist,
     );
     v.CT.set(OX + rig.cabinX, OY - (compact ? 0.15 : 0.04) * cdist, OZ);

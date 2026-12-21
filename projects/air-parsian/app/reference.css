@@ -7,14 +7,14 @@
    ========================================================================== */
 :root {
   /* Base */
-  --c-base: #050a1a;
-  --c-base-rgb: 5 10 26; /* same colour as channels, for alpha mixes */
-  --c-surface-rgb: 16 27 69; /* glass panel tint */
+  --c-base: #090f1b;
+  --c-base-rgb: 9 15 27; /* same colour as channels, for alpha mixes */
+  --c-surface-rgb: 19 33 60; /* glass panel tint */
 
   /* Primary accent — deep maroon → crimson (brand, CTAs, selection) */
-  --c-primary-deep: #977639;
-  --c-primary: #c9a55c;
-  --c-primary-glow: #e6cf9a; /* lighter tint: small text / glows on dark */
+  --c-primary-deep: #9a703a;
+  --c-primary: #b98c4a;
+  --c-primary-glow: #d2ab67; /* lighter tint: small text / glows on dark */
 
   /* Secondary accent — data / telemetry */
   --c-data: #b6cadb;
@@ -24,8 +24,8 @@
   --c-danger: #efc581;
 
   /* Text (all ≥ 4.5:1 on --c-base) */
-  --c-text: #f5f3ee;
-  --c-text-dim: #b9c2d0;
+  --c-text: #f7f8f9;
+  --c-text-dim: #c5cbd5;
   --c-text-faint: #9ba9bd;
 
   /* Lines */
@@ -605,7 +605,8 @@ kbd {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(0deg, rgb(var(--c-base-rgb) / 0.92) 8%, transparent 62%);
+  background: linear-gradient(0deg, rgb(var(--c-base-rgb) / 0.92) 8%, transparent 68%);
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 76%, transparent);
 }
 @media (min-width: 1024px) {
   [dir="rtl"] .hero-scrim {
@@ -770,7 +771,7 @@ html.booting .glitch-once {
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background: linear-gradient(140deg,#050a1ad9,#050a1ab8), center / cover url("../public/assets/stars.webp");
+  background: linear-gradient(140deg,#090f1bd9,#090f1bb8), center / cover url("../public/assets/stars.webp");
 }
 .fallback-orb::before {
    content: "";
@@ -851,4 +852,32 @@ html[lang=en] #hero-title {font-family:"Cormorant Garamond", Georgia, serif;font
   inset:-14px -1rem -16px;
   z-index:-1;
   background:linear-gradient(180deg,rgb(var(--c-base-rgb) / 0.73) 70%,transparent);
+}
+
+select.field { color-scheme: dark; }
+select.field option { background-color: #13213c; color: var(--c-text); }
+select.field option:disabled { color: var(--c-text-faint); }
+
+@supports (appearance: base-select) {
+  select.field, select.field::picker(select) { appearance: base-select; }
+  select.field::picker(select) {
+    margin-block: 6px;
+    max-block-size: min(19rem, 55dvh);
+    padding: 5px;
+    border: 1px solid var(--c-line-strong);
+    border-radius: 12px;
+    background: #0d172b;
+    color: var(--c-text);
+    box-shadow: 0 14px 38px #090f1bba;
+  }
+  select.field::picker-icon { color: var(--c-primary-glow); }
+  select.field:open::picker-icon { rotate: 180deg; }
+  select.field option {
+    gap: 8px;
+    padding: 9px 10px;
+    border-radius: 7px;
+    background: transparent;
+  }
+  select.field option:checked { color: var(--c-primary-glow); }
+  select.field option:enabled:is(:hover, :focus-visible) { background: #23314a; }
 }
