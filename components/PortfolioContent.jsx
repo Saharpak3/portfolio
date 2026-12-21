@@ -62,7 +62,7 @@ return <>
 <article>
  <small>{t('۰۶','06')}</small>
  <h3>{t('ایرپارسیان','Air Parsian')}</h3>
- <p>{t('مرکز کنترل پرواز سه‌بعدی با شبکهٔ مسیرها، کابین تعاملی و رزرو آزمایشی','Interactive 3D flight control center with a route network, cabin cutaway and mock booking')}</p>
+ <p>{t('تجربهٔ سه‌بعدی پرواز، از پنجرهٔ هواپیما تا مدار زمین و کابین تعاملی، همراه با رزرو آزمایشی','A cinematic 3D flight experience with a window-seat view, an orbital route map, an interactive cabin and demo booking')}</p>
  <a href={`${base}/air-parsian/`} target="_blank" rel="noopener" aria-label={t('باز کردن پروژهٔ ایرپارسیان','Open the Air Parsian project')}>{t('باز کردن پروژه','Open project')}{icon('arrow')}</a>
 </article>
 </section>

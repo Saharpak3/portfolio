@@ -1,26 +1,31 @@
 # Air Parsian
 
-An independent, fictional airline concept with simulated flights, weather and booking. No reservation or payment is processed.
+A fictional airline concept by Sahar Pak. Flights, weather and booking are simulated. The form does not reserve a real flight or collect payment.
 
-## Run locally
+## Run
 
 ```sh
 npm ci
 npm run dev
+npm run lint
+npm run typecheck
+npm run build
 ```
 
-Open the Local address shown by Next.js. Use `npm run lint`, `npm run typecheck` and `npm run build` to verify the project. Next.js exports the standalone site to `out/`. Deploy that directory as static files or import this folder into a Next.js hosting project.
+Open the Local address printed by Next.js. The independent export is in `out/`. The parent portfolio mounts it at `/air-parsian/` on Vercel and `/portfolio/air-parsian/` on GitHub Pages. To test the integrated export, run the parent project's `npm run build` and `npm run preview`. The parent also exposes `npm run build:pages` and `npm run test:air`.
 
-From the parent portfolio, run `npm run build` then `npm run preview` to test both sites. Use `npm run build:pages` for GitHub Pages. The parent portfolio builds and mounts this same project under `/air-parsian/`, or `/portfolio/air-parsian/` for GitHub Pages. Standalone builds use the root path. Set `AIR_PARSIAN_BASE_PATH` at build time if you are hosting it in another subdirectory.
+## Scenes and palette
 
-## Content and design
+- `components/Journey.tsx` owns a single sticky R3F Canvas. It renders each visible scene through a Drei View sized to the corresponding layout slot.
+- `WindowScene` uses a procedural cloud shader and oval framing. `OrbitScene` blends day and night Earth textures, separate clouds and a Fresnel atmosphere. `InteriorScene` builds a first-person procedural cabin, with Economy and Business layouts and four interactive details.
+- `app/globals.css` defines the navy, gold, white and silver palette. Start with `--deep`, `--navy`, `--surface`, `--gold`, `--ink` and `--silver`.
+- `data/i18n.ts` contains localized interface copy. `data/flights.ts` contains the demo routes. Zustand stores language, route selection, cabin class, sound and Lite mode.
+- Controls are available without WebGL. Lite mode reduces Earth texture resolution, camera draw density and pixel ratio, and omits HDRI. Reduced-motion mode avoids animated camera transitions and smooth scrolling.
 
-- `data/i18n.ts` contains Persian and English interface text.
-- `data/flights.ts` contains the mock destinations and telemetry.
-- `app/globals.css` contains the color variables. The palette starts with `--base`, `--maroon`, `--primary`, `--teal` and `--warning`.
-- `components/Globe.tsx` controls globe framing, route animation, bloom and Lite-mode point density.
-- `components/Cabin.tsx` contains the procedural model. The class controls work without the 3D canvas.
-- `node scripts/generate-map.mjs` regenerates the cached points from World Atlas (Natural Earth data) using topojson-client. The map points are committed so the site can render without fetching a live mapping service.
+## Assets
 
-Click an airport or use the destination list, drag the globe, or press the arrow keys or WASD to rotate the overview. Press Escape to restore the overview and 1?4 to move to the main sections. Lite mode disables bloom and reduces point density and pixel ratio. Reduced motion disables camera flights, idle rotation and animated aircraft markers.
+Earth surface, night, normal, clouds and specular maps are WebP derivatives of the supplied asset pack, attributed there to [Three.js planet textures](https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets). The full-resolution Earth maps are at most 3072 pixels wide, with separate 768-pixel Lite maps.
 
+The desktop star field uses [Deep Star Maps 2020 from NASA's Scientific Visualization Studio](https://svs.gsfc.nasa.gov/4851/). Cabin lighting uses [Studio Small 08 by Poly Haven](https://polyhaven.com/a/studio_small_08), at 1K. The WebGL fallback images are renderings of this project's scenes.
+
+A cabin GLB was absent from the attachments. The site uses a procedural interior. A potential source for a future lightened, attributed model is [A detail airplane cabin on Sketchfab](https://sketchfab.com/3d-models/a-detail-airplane-cabin-blender-7d175b0d6c6e4075b9a3648000174f8b).
