@@ -5,6 +5,11 @@
   "outputDirectory": "out",
   "redirects": [
     {
+      "source": "/air-parsian/",
+      "destination": "https://saharpak3.github.io/portfolio/air-parsian/",
+      "permanent": false
+    },
+    {
       "source": "/air-parsian/:path*",
       "destination": "https://saharpak3.github.io/portfolio/air-parsian/:path*",
       "permanent": false
