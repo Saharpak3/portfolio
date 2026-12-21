@@ -54,17 +54,19 @@ return <>
 </section>
 <div className="cv">{name} <small>{role}</small><p dir="ltr">{phone} · {mail} · github.com/Saharpak3 · Tehran, Iran</p></div>
 <section id="work" className="chapter"><h2>{t('پروژه‌های منتخب','Selected projects')}</h2>
+<div className="project-gallery">
 {projects.map(([title,url,details],i)=><article key={url}>
  <small>{String(i+1).padStart(2,"0").replace(/\d/g,d=>en?d:"۰۱۲۳۴۵۶۷۸۹"[d])}</small>
  <h3>{en?title:["میعاد مولایی","پیگچم","ثریا بهادری","فکت‌نگار","نیک‌آرا"][i]}</h3><p>{details}</p>
  <a href={"https://"+url} target="_blank" rel="noopener" aria-label={title}><bdi>{url}</bdi>{icon('arrow')}</a>
  </article>)}
-<article>
+<article className="featured-project">
  <small>{t('۰۶','06')}</small>
  <h3>{t('ایرپارسیانا','Air Parsiana')}</h3>
  <p>{t('مرکز کنترل پرواز با زمین سه‌بعدی، مسیرهای متحرک، کابین تعاملی و رزرو آزمایشی','A flight control center with a textured 3D Earth, animated routes, an interactive cabin and demo booking')}</p>
  <a href={`${base}/air-parsian/`} target="_blank" rel="noopener" aria-label={t('باز کردن پروژهٔ ایرپارسیانا','Open the Air Parsiana project')}>{t('باز کردن پروژه','Open project')}{icon('arrow')}</a>
 </article>
+</div>
 </section>
 {en?<ProfileEn/>:<ProfileFa/>}
 <footer id="contact">

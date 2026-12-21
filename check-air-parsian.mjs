@@ -34,7 +34,7 @@ try{
  await airline.getByRole('button',{name:'Switch to English'}).click()
  assert.equal(await airline.locator('html').getAttribute('lang'),'en')
  assert.match(await airline.locator('h1').innerText(),/The Persian sky/)
- assert.equal(await airline.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--c-primary').trim().toLowerCase()),'#c89759')
+ assert.equal(await airline.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--c-primary').trim().toLowerCase()),'#cc9a59')
  const logo=airline.getByRole('img',{name:'Air Parsiana',exact:true})
  await logo.evaluate(img=>img.decode())
  assert.equal(await airline.getByRole('link',{name:/Book on the Official Site/}).getAttribute('href'),'https://ebooking.airparsiana.com/')

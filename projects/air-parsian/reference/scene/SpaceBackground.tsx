@@ -15,7 +15,7 @@ export function SpaceBackground(){
     uniform sampler2D starMap;
     void main(){
       vec3 stars=texture2D(starMap,coords).rgb;
-      gl_FragColor=vec4(vec3(.002,.004,.013)+smoothstep(vec3(.06),vec3(.75),stars)*vec3(.38,.45,.65),1.);
+      gl_FragColor=vec4(vec3(.009,.010,.011)+smoothstep(vec3(.06),vec3(.75),stars)*vec3(.43,.44,.46),1.);
       #include <colorspace_fragment>
     }`}/>
  </mesh>;
