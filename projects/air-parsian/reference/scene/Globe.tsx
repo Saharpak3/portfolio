@@ -32,7 +32,6 @@ varying vec3 eyeDirection;
 varying vec2 coords;
 uniform sampler2D day;
 uniform sampler2D night;
-uniform sampler2D mask;
 uniform sampler2D relief;
 uniform vec3 sun;
 void main(){
@@ -42,10 +41,9 @@ void main(){
  float terminator=smoothstep(-.14,.24,sunlit);
  vec3 color=texture2D(day,coords).rgb;
  vec3 lights=texture2D(night,coords).rgb;
- float spec=texture2D(mask,coords).r*pow(max(dot(reflect(-sun,n),view),0.),38.);
  float detail=texture2D(relief,coords).z;
  vec3 dusk=color*vec3(.39,.57,.83)*.22+vec3(.003,.006,.021)+lights*vec3(1.19,1.05,.69)*1.55;
- vec3 lit=color*(.45+.85*max(sunlit,0.))*(.86+.14*detail)+vec3(.67,.72,.75)*spec*.36;
+ vec3 lit=color*(.45+.85*max(sunlit,0.))*(.86+.14*detail);
  float rim=pow(1.-max(dot(n,view),0.),4.);
  vec3 edge=mix(vec3(.084,.19,.45),vec3(.6,.37,.12),smoothstep(-.19,.86,sunlit))*.65;
  gl_FragColor=vec4(mix(dusk,lit,terminator)+edge*rim,1.);
@@ -78,14 +76,14 @@ void main(){
 `
 
 function EarthSurface({lite,reduced,onOver,onOut,block}:{lite:boolean;reduced:boolean;onOver:(event:ThreeEvent<PointerEvent>)=>void;onOut:()=>void;block:(event:ThreeEvent<PointerEvent>|ThreeEvent<MouseEvent>)=>void}){
- const [day,night,map,mask,relief]=useTexture([
-  asset(lite?'earth-day-lite':'earth-day'),asset(lite?'earth-night-lite':'earth-night'),asset('earth-clouds'),asset('earth-specular'),asset('earth-normal')
+ const [day,night,map,relief]=useTexture([
+  asset(lite?'earth-day-lite':'earth-day'),asset(lite?'earth-night-lite':'earth-night'),asset('earth-clouds'),asset('earth-normal')
  ])
  const anisotropy=useThree(state=>state.gl.capabilities.getMaxAnisotropy());
  const clouds=useRef<THREE.Mesh>(null)
- const shader=useMemo(()=>({day:{value:day},night:{value:night},mask:{value:mask},relief:{value:relief},sun:{value:sun}}),[day,night,mask,relief])
+ const shader=useMemo(()=>({day:{value:day},night:{value:night},relief:{value:relief},sun:{value:sun}}),[day,night,relief])
  const cloud=useMemo(()=>({map:{value:map},sun:{value:sun}}),[map])
- useEffect(()=>{day.colorSpace=THREE.SRGBColorSpace;night.colorSpace=THREE.SRGBColorSpace;for(const texture of [day,night,map,mask,relief]){texture.anisotropy=Math.min(anisotropy,lite?4:12);texture.needsUpdate=true}},[day,night,map,mask,relief,anisotropy,lite])
+ useEffect(()=>{day.colorSpace=THREE.SRGBColorSpace;night.colorSpace=THREE.SRGBColorSpace;for(const texture of [day,night,map,relief]){texture.anisotropy=Math.min(anisotropy,lite?4:12);texture.needsUpdate=true}},[day,night,map,relief,anisotropy,lite])
  useFrame((_,delta)=>{if(clouds.current&&!reduced)clouds.current.rotation.y+=delta*.006})
  return <>
   <mesh rotation={[0,-Math.PI/2,0]} onPointerOver={onOver} onPointerOut={onOut} onPointerMove={block} onClick={block}><sphereGeometry args={[radius,lite?56:96,lite?40:64]}/><shaderMaterial vertexShader={vertex} fragmentShader={earthFragment} uniforms={shader}/></mesh>
