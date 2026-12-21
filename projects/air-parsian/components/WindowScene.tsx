@@ -1,5 +1,5 @@
 ﻿'use client'
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { PerspectiveCamera, RoundedBox } from '@react-three/drei'
 import * as THREE from 'three'
@@ -62,6 +62,7 @@ export default function WindowScene({reduced=false,intro}:{reduced:boolean;intro
   const wingShape=new THREE.Shape().moveTo(.86,-.57).lineTo(-1.29,-1.14).lineTo(-.41,-.53).lineTo(-.51,-.35).lineTo(-.45,-.31).lineTo(-.34,-.46).lineTo(.96,-.45).closePath()
   return new THREE.ShapeGeometry(wingShape)
  },[])
+ useEffect(()=>()=>{frame.forEach(geometry=>geometry.dispose());wing.dispose()},[frame,wing])
  useFrame(({clock,pointer,size},delta)=>{
   if(camera.current){
    const aspect=size.width/Math.max(size.height,1)

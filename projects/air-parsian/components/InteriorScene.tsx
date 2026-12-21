@@ -1,5 +1,5 @@
 ﻿'use client'
-import { Suspense, useMemo, useRef } from 'react'
+import { Suspense, useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Environment, PerspectiveCamera, RoundedBox } from '@react-three/drei'
 import * as THREE from 'three'
@@ -85,6 +85,7 @@ function CabinSet({premium,lite,onSelect}:{premium:boolean;lite:boolean;onSelect
   texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.repeat.set(3,16)
   return texture
  },[])
+ useEffect(()=>()=>carpet.dispose(),[carpet])
  const rows=premium?6:8,pitch=premium?1.78:1.29
  return <>
   <mesh position={[0,0,-length/2]} receiveShadow>
