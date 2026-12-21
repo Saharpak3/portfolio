@@ -43,7 +43,7 @@ export function OfficialServices() {
             <a className="service-card" href={official + path} target="_blank" rel="noopener"
               onPointerMove={tilt} onPointerLeave={event => event.currentTarget.removeAttribute('style')}>
               <div className="service-card-content">
-                <h3 className="text-xl font-bold text-ink">{fa ? nameFa : nameEn}</h3>
+                <h3 className="text-xl font-bold text-primary">{fa ? nameFa : nameEn}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-dim">{fa ? descFa : descEn}</p>
                 <span className="service-card-link" aria-hidden="true">
                   {fa ? 'مشاهدهٔ خدمت' : 'Explore service'} <span className="service-card-arrow">↗</span>
