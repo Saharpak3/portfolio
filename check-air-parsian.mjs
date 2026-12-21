@@ -20,12 +20,12 @@ try{
  const opened=page.waitForEvent('popup')
  await link.click()
  const airline=await opened
+ await page.goto('about:blank')
  const errors=[]
  airline.on('pageerror',error=>errors.push(error.message))
  await airline.waitForURL(origin+'air-parsian/')
  await airline.locator('.scene canvas').waitFor({timeout:25000})
- const intro=airline.getByRole('button',{name:'رد کردن',exact:true})
- if(await intro.isVisible())await intro.click()
+ await airline.locator('.boot').waitFor({state:'hidden',timeout:25000})
  const persianCards=airline.locator('.service-card-link')
  await persianCards.first().waitFor()
  assert.equal(await persianCards.count(),4)
