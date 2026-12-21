@@ -1,3 +1,3 @@
-:HL["/portfolio/air-parsian/_next/static/css/5af0ed877c9c8b02.css","style"]
+:HL["/portfolio/air-parsian/_next/static/css/443315d9d9884eb7.css","style"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"8sTEtw0hpWXarws2_p3lU","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"oy-gsImtkIaYWVvi9XxoP","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
