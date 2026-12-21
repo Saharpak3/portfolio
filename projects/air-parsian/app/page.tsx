@@ -1,2 +1,2 @@
-import FlightControl from '../components/FlightControl'
+import FlightControl from './FlightControl'
 export default function Page(){return <FlightControl/>}
