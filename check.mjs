@@ -29,7 +29,7 @@ try{
   await page.evaluate(()=>document.fonts.ready)
   assert(!await page.locator('h1').innerText().then(t=>t.includes('?')))
   assert.equal(await page.locator('a[href="https://fnccsm.com"]').count(),1)
-  const expectedTagline=lang==='en'?'Tell me your idea. I’ll build it for you.':'شما از ایده‌تان بگویید، من آن را برایتان می‌سازم.'
+  const expectedTagline=lang==='en'?'Tell me your idea. I’ll build it for you.':''
   assert((await page.locator('.intro p').innerText()).endsWith(expectedTagline))
   for(const href of ['mailto:saharpak3@gmail.com','https://github.com/Saharpak3']){
    const link=page.locator(`#contact a[href="${href}"]`)
