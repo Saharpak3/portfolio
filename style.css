@@ -307,7 +307,7 @@ html[lang=en] .kicker{letter-spacing:.01em}
   #work .project-gallery h3 {font-size:clamp(1.4rem,2.5vw,2.3rem)}
   #work .project-gallery p {padding:0}
   #work .project-gallery a {margin-block-start:auto;padding-block-start:.9rem;color:#e9c992;max-width:100%;overflow-wrap:anywhere}
-  #work .featured-project {grid-column:span 2;background:radial-gradient(ellipse at 95% 0%,#40628c,transparent 65%),linear-gradient(145deg,#1b304a,#0c1727)}
+  #work .featured-project {border-color:#d5b47e70;background:radial-gradient(ellipse at 95% 0%,#40628c,transparent 65%),linear-gradient(145deg,#1b304a,#0c1727)}
   #about {display:grid;grid-template-columns:1.2fr .8fr;align-content:center;gap:1.4rem}
   #about > h2 {grid-column:1/-1}
   #about > p {max-width:none;margin:0;padding:clamp(1.25rem,4vw,3.5rem)}
@@ -330,7 +330,6 @@ html[lang=en] .kicker{letter-spacing:.01em}
   }
   @media (max-width:560px) {
     .project-gallery, #experience {grid-template-columns:minmax(0,1fr)}
-    #work .featured-project {grid-column:auto}
     #work .project-gallery article {min-block-size:0}
   }
 }
