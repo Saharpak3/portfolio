@@ -21,7 +21,7 @@ const menu={home:t('خانه','Home'),work:t('پروژه‌ها','Projects'),abo
 const projects=[
  ['Miad Molaie','miadmolaie.com',t('طراحی سایت آموزش ریاضی برای دسترسی به دوره‌های ویدیویی و کلاس‌ها','Designed a math education website for students to explore video courses and classes')],
  ['Pigchem','pigchem.com',t('طراحی و اجرای وب‌سایت پیگچم','Designed and built the Pigchem website')],
- ['Soraya Bahadori','sorayabahadori.vercel.app',t('طراحی وب‌سایت خانهٔ مد ثریا بهادری · در انتظار تحویل','Fashion house website · Awaiting client handoff')],
+ ['Soraya Bahadori','sorayabahadori.vercel.app',t('طراحی و پیاده‌سازی وب‌سایت خانهٔ مد ثریا بهادری','Designed and built the website for the Soraya Bahadori fashion house')],
  ['Factnegar','factnegar.com',t('توسعهٔ کامل فرانت‌اند با React، مدیریت توکن‌ها، کنترل دسترسی و بهینه‌سازی رندر','Built the React frontend, from token management and role-based access to render optimization')],
  ['Nickara','fnccsm.com',t('تبدیل طرح فیگما به صفحات واکنش‌گرا و اتصال به سرویس‌های وب','Built responsive React and Tailwind interfaces from Figma and integrated REST APIs with Axios')]
 ]
@@ -39,7 +39,7 @@ return <>
 <div className="kicker">{role}</div>
 <h1>{t("سحر","Sahar")} <span>{t("پاک","Pak")}</span></h1>
 
-<p><strong>{t('طراحی و پیاده‌سازی وب‌سایت‌های اختصاصی، وب‌اپلیکیشن‌ها و تجربه‌های سه‌بعدی تعاملی','Custom websites, web applications and interactive 3D experiences')}</strong>{en && <><br/>Tell me your idea. I’ll build it for you.</>}</p>
+<p><strong>{t('طراحی و پیاده‌سازی وب‌سایت‌های اختصاصی، وب‌اپلیکیشن‌ها و تجربه‌های سه‌بعدی تعاملی','Custom websites, web applications and interactive 3D experiences')}</strong>{en && <><br/>From initial concept to a working product in the browser.</>}</p>
 <div className="actions"><a className="primary pill" href="#work">{t('مشاهدهٔ پروژه‌ها','View projects')}{icon('arrow')}</a>
 <a className="resume" href={`${base}/Sahar-Pak-${t('FA','EN')}.pdf`} download>{icon('download')}{t('دانلود رزومه','Download CV')}</a></div>
 </div>
@@ -63,7 +63,7 @@ return <>
 <article className="featured-project">
  <small>{t('۰۶','06')}</small>
  <h3>{t('ایرپارسیانا','Air Parsiana')}</h3>
- <p>{t('مرکز کنترل پرواز با زمین سه‌بعدی، مسیرهای متحرک، کابین تعاملی و رزرو آزمایشی','A flight control center with a textured 3D Earth, animated routes, an interactive cabin and demo booking')}</p>
+ <p>{t('مرکز کنترل پرواز با Next.js و Three.js، شامل کرهٔ زمین با بافت ماهواره‌ای، مسیرهای متحرک، کابین قابل‌چرخش و رزرو آزمایشی','An interactive flight control center built with Next.js and Three.js, with satellite Earth textures, animated routes, a draggable 3D cabin and demo booking')}</p>
  <a href={`${base}/air-parsian/`} target="_blank" rel="noopener" aria-label={t('باز کردن پروژهٔ ایرپارسیانا','Open the Air Parsiana project')}>{t('باز کردن پروژه','Open project')}{icon('arrow')}</a>
 </article>
 </div>

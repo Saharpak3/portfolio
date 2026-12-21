@@ -1,6 +1,6 @@
 /**
  * EXPERIENCE — the WebGL entry point. This module (and three.js, R3F, drei,
- * postprocessing, GSAP, the TopoJSON) is lazy-loaded from App.tsx, so the
+ * GSAP, and the TopoJSON) is lazy-loaded from App.tsx, so the
  * HUD + booking form never wait for it.
  *
  * Scene graph
@@ -12,7 +12,6 @@
  *   │   ├─ Routes     arcs + instanced aircraft + trails
  *   │   └─ Markers    instanced pins + DOM labels
  *   ├─ Cabin          procedural cut-away (far below the globe)
- *   └─ Effects        bloom (full mode only)
  */
 import { Suspense, useEffect } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
@@ -21,7 +20,6 @@ import { useAppStore } from '../store/useAppStore';
 import { Cabin } from './Cabin';
 import { CameraRig } from './CameraRig';
 import { Director } from './Director';
-import { Effects } from './Effects';
 import { Globe } from './Globe';
 import { Markers } from './Markers';
 import { getPalette } from './palette';
@@ -65,7 +63,6 @@ export default function Experience() {
         <Markers />
       </Globe>
       <Cabin />
-      {!lite && <Effects />}
     </Canvas>
   );
 }
