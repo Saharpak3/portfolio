@@ -12,7 +12,7 @@ npm run typecheck
 npm run build
 ```
 
-Open the local address shown by Next.js. The independent export is in `out/`. The parent portfolio mounts the same project at `/air-parsian/` on Vercel and at `/portfolio/air-parsian/` on GitHub Pages.
+Open the local address shown by Next.js. The independent export is in `out/`. GitHub Pages hosts the project at `/portfolio/air-parsian/`. The portfolio's Vercel deployment directs `/air-parsian/` to this same public build.
 
 ## Design and scene
 

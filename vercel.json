@@ -1,6 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "npm run build",
-  "outputDirectory": "out"
+  "buildCommand": "next build --webpack",
+  "outputDirectory": "out",
+  "redirects": [
+    {
+      "source": "/air-parsian/:path*",
+      "destination": "https://saharpak3.github.io/portfolio/air-parsian/:path*",
+      "permanent": false
+    }
+  ]
 }
