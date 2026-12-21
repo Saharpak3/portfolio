@@ -66,6 +66,8 @@ try{
  assert.equal(await airline.locator('canvas').count(),1)
  await measure(airline,1440)
  assert.deepEqual(errors,[])
+ await airline.locator('.scene canvas').dispatchEvent('webglcontextlost')
+ await airline.locator('.fallback-orb').waitFor()
 
  const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'})
  await mobile.goto(origin+'air-parsian/?noboot&lite=1&lang=en')

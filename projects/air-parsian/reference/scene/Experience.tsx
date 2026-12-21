@@ -14,10 +14,8 @@
  *   ├─ Cabin          procedural cut-away (far below the globe)
  *   └─ Effects        bloom (full mode only)
  */
-import { useEffect } from 'react';
-import { PerformanceMonitor } from '@react-three/drei';
-import { Suspense } from 'react';
-import { Canvas } from '@react-three/fiber';
+import { Suspense, useEffect } from 'react';
+import { Canvas, useThree } from '@react-three/fiber';
 import { CAMERA, PERF } from '../config/tunables';
 import { useAppStore } from '../store/useAppStore';
 import { Cabin } from './Cabin';
@@ -30,6 +28,16 @@ import { getPalette } from './palette';
 import { Routes } from './Routes';
 import { SpaceBackground } from './SpaceBackground';
 import { Starfield } from './Starfield';
+
+function ContextRecovery() {
+  const canvas = useThree(state => state.gl.domElement);
+  useEffect(() => {
+    const showFallback = () => useAppStore.getState().setWebgl(false);
+    canvas.addEventListener('webglcontextlost', showFallback);
+    return () => canvas.removeEventListener('webglcontextlost', showFallback);
+  }, [canvas]);
+  return null;
+}
 
 export default function Experience() {
   const lite = useAppStore((s) => s.lite);
@@ -47,8 +55,7 @@ export default function Experience() {
       camera={{ fov: CAMERA.fov, near: 0.1, far: 220, position: [0, 0, CAMERA.hero.dist + CAMERA.introDistance] }}
     >
       <color attach="background" args={[base]} />
-      {/* Sustained low FPS → drop to lite automatically (unless the user chose a mode). */}
-      {!lite && <PerformanceMonitor onDecline={() => useAppStore.getState().setLite(true, false)} />}
+      <ContextRecovery />
       <CameraRig />
       <Director />
       <Suspense><SpaceBackground /></Suspense>

@@ -39,7 +39,7 @@ return <>
 <div className="kicker">{role}</div>
 <h1>{t("سحر","Sahar")} <span>{t("پاک","Pak")}</span></h1>
 
-<p><strong>{t('طراحی و پیاده‌سازی وب‌سایت‌های اختصاصی، وب‌اپلیکیشن‌ها و تجربه‌های سه‌بعدی تعاملی','Custom websites, web applications and interactive 3D experiences')}</strong><br/>{t('','Tell me your idea. I’ll build it for you.')}</p>
+<p><strong>{t('طراحی و پیاده‌سازی وب‌سایت‌های اختصاصی، وب‌اپلیکیشن‌ها و تجربه‌های سه‌بعدی تعاملی','Custom websites, web applications and interactive 3D experiences')}</strong>{en && <><br/>Tell me your idea. I’ll build it for you.</>}</p>
 <div className="actions"><a className="primary pill" href="#work">{t('مشاهدهٔ پروژه‌ها','View projects')}{icon('arrow')}</a>
 <a className="resume" href={`${base}/Sahar-Pak-${t('FA','EN')}.pdf`} download>{icon('download')}{t('دانلود رزومه','Download CV')}</a></div>
 </div>

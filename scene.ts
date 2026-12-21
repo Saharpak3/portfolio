@@ -386,12 +386,11 @@ export default function scene3D(host:HTMLElement) {
     resize();
 
     const mouse = { x: 0, y: 0 };
-    const onPointer = (e: PointerEvent) => {
-      if (e.pointerType === "touch") return;
+    const onPointer = (e: MouseEvent) => {
       mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
       mouse.y = (e.clientY / window.innerHeight) * 2 - 1;
     };
-    if (!reduced) window.addEventListener("pointermove", onPointer, { passive: true });
+    if (!reduced) window.addEventListener("mousemove", onPointer, { passive: true });
     // Resize inside the render loop so reduced motion also repaints.
 
     /* ---- Render loop ---- */
@@ -411,8 +410,9 @@ export default function scene3D(host:HTMLElement) {
       prev = now;
       const t = reduced ? 8.2 : (now - start) / 1000 + 6.9;
 
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      const scroll = document.scrollingElement ?? document.documentElement;
+      const max = scroll.scrollHeight - scroll.clientHeight;
+      const p = max > 0 ? THREE.MathUtils.clamp(scroll.scrollTop / max, 0, 1) : 0;
       const resized = resize();
 
       // The hero frame: type the prompt, let the AI build, then review
@@ -486,7 +486,7 @@ export default function scene3D(host:HTMLElement) {
 
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("mousemove", onPointer);
       
       disposables.forEach((d) => d.dispose());
       renderer.dispose();

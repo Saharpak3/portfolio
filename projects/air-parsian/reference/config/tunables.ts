@@ -70,7 +70,7 @@ export const CABIN_VIEW = {
 
 export const PERF = {
   /** devicePixelRatio caps. */
-  dprMax: { full: 2, lite: 1.5 },
+  dprMax: { full: 1.65, lite: 1.25 },
   stars: { full: 2400, lite: 800 },
   /** Bloom is the only post-process, and only in full mode. */
   bloom: { intensity: 0.23, threshold: 0.62, smoothing: 0.3, radius: 0.7, msaa: 0 },

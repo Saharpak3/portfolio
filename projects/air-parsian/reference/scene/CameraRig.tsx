@@ -30,6 +30,7 @@ export function CameraRig() {
       T: new Vector3(),
       CP: new Vector3(),
       CT: new Vector3(),
+      scroll: 0,
       mx: 0,
       my: 0,
     }),
@@ -104,7 +105,8 @@ export function CameraRig() {
     rig.cLat = reduced ? rig.lat : damp(rig.cLat, rig.lat, CAMERA.rotDamping, dt);
 
     // Reduced motion: no scroll-scrubbed fly-through, scenes simply cut.
-    const s = reduced ? Math.min(Math.round(rig.scroll), 2) : rig.scroll;
+    v.scroll = !started.current || reduced ? rig.scroll : damp(v.scroll, rig.scroll, CAMERA.damping, dt);
+    const s = reduced ? Math.min(Math.round(v.scroll), 2) : v.scroll;
 
     // ── Globe pose (hero → network → city focus) ──────────────────────────
     const k = smoother(clamp(s, 0, 1));
@@ -145,6 +147,7 @@ export function CameraRig() {
     const cb = smoother(clamp(s - 1, 0, 1));
     v.P.lerp(v.CP, cb);
     v.T.lerp(v.CT, cb);
+    v.P.z += Math.sin(cb * Math.PI) * 1.5;
     if (s > 2) v.P.y += smoother(clamp(s - 2, 0, 1)) * 0.9;
 
     // ── Mouse-look (subtle) ───────────────────────────────────────────────

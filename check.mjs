@@ -29,7 +29,7 @@ try{
   await page.evaluate(()=>document.fonts.ready)
   assert(!await page.locator('h1').innerText().then(t=>t.includes('?')))
   assert.equal(await page.locator('a[href="https://fnccsm.com"]').count(),1)
-  const expectedTagline=lang==='en'?'Tell me your idea. I’ll build it for you.':''
+  const expectedTagline=lang==='en'?'Tell me your idea. I’ll build it for you.':'طراحی و پیاده‌سازی وب‌سایت‌های اختصاصی، وب‌اپلیکیشن‌ها و تجربه‌های سه‌بعدی تعاملی'
   assert((await page.locator('.intro p').innerText()).endsWith(expectedTagline))
   for(const href of ['mailto:saharpak3@gmail.com','https://github.com/Saharpak3']){
    const link=page.locator(`#contact a[href="${href}"]`)
@@ -44,6 +44,10 @@ try{
    await page.pdf({path:'public/Sahar-Pak-'+lang.toUpperCase()+'.pdf',format:'A4',scale:0.93})
   }
   assert.equal(await page.locator('.resume-row').count(),5)
+  await page.mouse.move(600,400)
+  for(let i=0;i<6;i++) await page.mouse.wheel(0,3.5)
+  await page.waitForFunction(()=>document.scrollingElement.scrollTop>0)
+  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}))
   for(const width of [1366,768,390,320]){
    await page.setViewportSize({width,height:844})
    await page.waitForTimeout(700)
