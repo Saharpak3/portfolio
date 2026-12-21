@@ -1,0 +1,3 @@
+:HL["/portfolio/air-parsian/_next/static/css/f8997c7c4af6c8bf.css","style"]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"vpN8SYUezqgxKPMI3_mHE","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
