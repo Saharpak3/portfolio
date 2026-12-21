@@ -48,7 +48,7 @@ function CabinModel({reduced}:{reduced:boolean}){
 }
 
 export default function Cabin({lite,reduced}:{lite:boolean;reduced:boolean}){
- return <SceneBoundary fallback={null}><Canvas camera={{position:[7.4,6,9],fov:37}} dpr={lite?1:[1,1.5]} frameloop={reduced?'demand':'always'} fallback={null}>
+ return <SceneBoundary fallback={null}><Canvas camera={{position:[-9,8.6,11.2],fov:38}} dpr={lite?1:[1,1.5]} frameloop={reduced?'demand':'always'} fallback={null}>
   <ambientLight intensity={1.6} color="#92bfcf"/>
   <directionalLight position={[2,5,3]} intensity={3.7} color="#ffcbde"/>
   <directionalLight position={[-5,2,-4]} intensity={2.3} color="#45d2c1"/>

@@ -20,7 +20,7 @@
     name:'Air Parsian', locale:'فارسی', title:'Flight Control Center', control:'FLIGHT OPERATIONS CENTER', nav:['Overview','Route network','Cabin','Booking'],
     concept:'Portfolio concept · Simulated data', init:'Initializing flight systems', skip:'Skip intro', loading:'Loading 3D scene',
     lite:'Lite mode', audio:'Interface sound', navLabel:'Main navigation', globe:'Interactive flight network globe',
-    heroLabel:'FLIGHT OPERATIONS', heroA:'Beyond the', heroB:'flight horizon', heroDetails:'Take your place at flight control. Explore the route network and select your next destination.',
+    heroLabel:'FLIGHT OPERATIONS', heroA:'Beyond', heroB:'the horizon', heroDetails:'Take your place at flight control. Explore the route network and select your next destination.',
     explore:'Explore routes', book:'Book a flight', active:'ACTIVE NETWORK', destinations:'Destinations', domestic:'Domestic', international:'International', focus:'FLIGHT VIEW',
     briefing:'Destination briefing', hub:'Network hub', overview:'Return to overview', flightTime:'Flight time', daily:'Daily flights', weather:'Sample weather', altitude:'Altitude', speed:'Speed', heading:'Heading', eta:'ETA',
     minutes:'min', telemetry:'FLIGHT TELEMETRY', demoLabel:'SIMULATION', bookRoute:'Book this route', networkTitle:'Route network', networkCopy:'Select a destination to inspect its route and flight details.', routeList:'Route list',

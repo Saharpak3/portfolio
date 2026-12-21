@@ -43,6 +43,7 @@ h1,h2,h3,p,dl,dd{margin:0}
 .eyebrow>span{display:inline-block;width:22px;height:2px;vertical-align:middle;background:var(--teal);margin-inline-end:8px}
 h1{font-size:clamp(56px,6.6vw,124px);font-weight:800;line-height:.94;letter-spacing:-.085em;margin-block:22px 20px}
 h1 span{display:block;color:#d74268}
+:lang(en) h1{font-size:clamp(45px,5.1vw,106px)}
 :lang(fa) h1{font-size:clamp(64px,7.1vw,136px);line-height:1.12;letter-spacing:-.055em}
 .hero-description{max-width:32ch;color:#bdc8d2;font-size:clamp(14px,1.14vw,18px)}
 .hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}
@@ -132,6 +133,7 @@ footer>div:last-child{display:flex;gap:14px;align-items:center}
  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-content:start;padding-block:62px 115px}
  .hero-copy{grid-column:1/-1}
  h1,:lang(fa) h1{font-size:clamp(54px,13vw,96px);margin-block:15px 12px}
+ :lang(en) h1{font-size:clamp(50px,11vw,90px)}
  .hero-description{max-width:37ch}
  .hero-actions{margin-top:15px}
  .globe-stage{grid-column:1/-1;height:clamp(280px,86vw,490px);margin:-10px -20px -14px;grid-row:auto}
