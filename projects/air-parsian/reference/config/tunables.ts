@@ -35,7 +35,7 @@ export const CAMERA = {
   /** Hero framing: distance + how far the globe sits off-centre (fraction of the half-screen). */
   hero: { dist: 8.55, panX: 0.4, panYCompact: 0.40 },
   /** Route-network framing. */
-  network: { dist: 7.2, panYCompact: 0.2 },
+  network: { dist: 7.2, panYCompact: 0.11 },
   /**
    * City close-up. `shiftLon` (deg) clears the desktop briefing panel;
    * `panYCompact` lifts the city above the mobile bottom sheet.

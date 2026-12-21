@@ -334,7 +334,7 @@ export function Network() {
       ) : (
         <>
           {/* The heading steps aside while the briefing sheet + focused city own the screen. */}
-          <div className={cn('transition-opacity duration-300', city && 'opacity-0')}>{heading}</div>
+          <div className={cn('network-compact-heading transition-opacity duration-300', city && 'opacity-0')}>{heading}</div>
           {!webgl && <div className="mt-4"><RoutesList /></div>}
           <div className="mt-auto flex flex-col gap-3 pt-[38svh]">
             <DestinationDock />

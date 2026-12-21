@@ -844,3 +844,11 @@ html[lang=en] { --font-sans: Inter, system-ui, sans-serif; }
 html[lang=en] #hero-title {font-family:"Cormorant Garamond", Georgia, serif;font-weight:600;letter-spacing:-.035em;}
 .reference-loading{display:grid;align-content:center;justify-items:center;min-height:100svh;gap:6px;color:var(--c-primary-glow);}
 .reference-loading span{font-size:.65rem;letter-spacing:.2em;color:var(--c-text-dim);}
+.network-compact-heading{position:relative;isolation:isolate}
+.network-compact-heading::before{
+  content:'';
+  position:absolute;
+  inset:-14px -1rem -16px;
+  z-index:-1;
+  background:linear-gradient(180deg,rgba(var(--c-base-rgb),.73) 70%,transparent);
+}
