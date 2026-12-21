@@ -59,6 +59,12 @@ return <>
  <h3>{en?title:["میعاد مولایی","پیگچم","ثریا بهادری","فکت‌نگار","نیک‌آرا"][i]}</h3><p>{details}</p>
  <a href={"https://"+url} target="_blank" rel="noopener" aria-label={title}><bdi>{url}</bdi>{icon('arrow')}</a>
  </article>)}
+<article>
+ <small>{t('۰۶','06')}</small>
+ <h3>{t('ایرپارسیان','Air Parsian')}</h3>
+ <p>{t('مرکز کنترل پرواز سه‌بعدی با شبکهٔ مسیرها، کابین تعاملی و رزرو آزمایشی','Interactive 3D flight control center with a route network, cabin cutaway and mock booking')}</p>
+ <a href={`${base}/air-parsian/`} target="_blank" rel="noopener" aria-label={t('باز کردن پروژهٔ ایرپارسیان','Open the Air Parsian project')}>{t('باز کردن پروژه','Open project')}{icon('arrow')}</a>
+</article>
 </section>
 {en?<ProfileEn/>:<ProfileFa/>}
 <footer id="contact">

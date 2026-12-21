@@ -1,0 +1,40 @@
+{
+  "name": "air-parsian",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --webpack --hostname 127.0.0.1 --port 0",
+    "build": "next build --webpack",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/vazirmatn": "5.3.0",
+    "@react-three/drei": "10.7.8",
+    "@react-three/fiber": "9.8.0",
+    "@react-three/postprocessing": "^3.0.4",
+    "gsap": "^3.14.2",
+    "next": "16.5.3",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "three": "0.186.0",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2",
+    "zustand": "5.0.15"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "0.186.0",
+    "@types/topojson-client": "^3.1.5",
+    "eslint": "^9",
+    "postcss": "^8.5.35",
+    "tailwindcss": "4.3.3",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.70.0"
+  }
+}

@@ -8,3 +8,5 @@ EN.png
 
 .next/
 out/
+
+*.tsbuildinfo

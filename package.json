@@ -5,10 +5,11 @@
   "scripts": {
     "test": "node check.mjs",
     "dev": "next dev --webpack",
-    "build": "next build --webpack",
+    "build": "node build-portfolio.mjs",
     "preview": "node preview.mjs",
     "start": "node preview.mjs",
-    "build:pages": "node build-pages.mjs"
+    "build:pages": "node build-portfolio.mjs --github-pages",
+    "test:air": "node check-air-parsian.mjs"
   },
   "keywords": [],
   "author": "",
