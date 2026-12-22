@@ -335,13 +335,14 @@ html[lang=en] .kicker{letter-spacing:.01em}
 }
 @media screen {
   .chapter-motion { --scene-tail: clamp(110px, 42svh, 380px); }
-  .chapter-motion .chapter-slot { position:relative; }
+  .chapter-motion .chapter-slot { position:relative; pointer-events:none; }
   .chapter-motion .chapter-slot ~ .chapter-slot { margin-block-start:-100svh; }
   .chapter-motion .chapter-slot:not(:last-child)::after { content:''; display:block; height:var(--scene-tail); }
   .chapter-motion .chapter-slot > :first-child {
     position:sticky; top:var(--chapter-top,0px);
     opacity:var(--chapter-alpha,1); scale:var(--chapter-scale,1);
     transform-origin:center top; scroll-margin-top:0;
+    pointer-events:auto;
   }
   .chapter-motion .chapter-slot > .chapter-hidden { visibility:hidden; pointer-events:none; }
   :root { --gold:#c66f88; --gold-light:#eed1db; --silver:#c5c3c6; }
