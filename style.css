@@ -333,3 +333,35 @@ html[lang=en] .kicker{letter-spacing:.01em}
     #work .project-gallery article {min-block-size:0}
   }
 }
+@media screen {
+  .chapter-motion { --scene-tail: clamp(110px, 42svh, 380px); }
+  .chapter-motion .chapter-slot { position:relative; }
+  .chapter-motion .chapter-slot ~ .chapter-slot { margin-block-start:-100svh; }
+  .chapter-motion .chapter-slot:not(:last-child)::after { content:''; display:block; height:var(--scene-tail); }
+  .chapter-motion .chapter-slot > :first-child {
+    position:sticky; top:var(--chapter-top,0px);
+    opacity:var(--chapter-alpha,1); scale:var(--chapter-scale,1);
+    transform-origin:center top; scroll-margin-top:0;
+  }
+  .chapter-motion .chapter-slot > .chapter-hidden { visibility:hidden; pointer-events:none; }
+  :root { --gold:#c66f88; --gold-light:#eed1db; --silver:#c5c3c6; }
+  body { background:#151418; color:#f8f6f7; }
+  #world { background:radial-gradient(ellipse,#431a2b,transparent 65%),#151418; }
+  .shade { background:radial-gradient(ellipse,transparent 32%,#100e14b0 95%),linear-gradient(0deg,#17131b88,transparent 45%); }
+  .travel .shade { background-color:#18141a99; }
+  .travel header:before { background:#1b191eef; }
+  nav.open { background:#211d23; }
+  .kicker { color:#eee0e5; }
+  .kicker:before { background:#c66f88; box-shadow:0 0 14px #942345; }
+  h1 span, html[lang=fa] h1 span { background-image:linear-gradient(145deg,#e9a1b3,#b75674 62%,#872d4b); }
+  .pill,.resume { background:#272329da; }
+  .primary,html[lang=fa] .primary { background:#87324e; border-color:#bc6886; color:#fff; }
+  #work .project-gallery article,#experience .resume-row,#about > p {
+    background:linear-gradient(145deg,#30272f,#201e22 78%); border-color:#a9a0a840;
+  }
+  #work .project-gallery .featured-project { background:radial-gradient(ellipse at 92% 0%,#592c40,transparent 66%),#252126; border-color:#b86a8580; }
+  #work .project-gallery a,.resume-copy .skills li strong,.resume-copy .practice h4 { color:#e7adbf; }
+  #experience .practice > div,.tool-list b { background:#29252a; border-color:#7f5668; color:#e7adbf; }
+  .resume-row:before { background:linear-gradient(90deg,#d47f9d,#793047); }
+  #about > .story { border-block-start-color:#a6536e; }
+}

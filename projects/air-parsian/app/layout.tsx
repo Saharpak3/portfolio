@@ -7,8 +7,8 @@ import '@fontsource/cormorant-garamond/latin-600.css'
 import './reference.css'
 
 export const metadata: Metadata={
- title:'Air Parsiana | مرکز کنترل پرواز',
- description:'An interactive, bilingual flight control center. An Air Parsiana portfolio concept with simulated data.',
+ title:'Velaryn Airways | مرکز کنترل پرواز',
+ description:'An interactive, bilingual flight control center. An Velaryn Airways portfolio concept with simulated data.',
 }
 export default function Layout({children}:{children:React.ReactNode}){
  return <html lang="fa" dir="rtl" suppressHydrationWarning><body>{children}</body></html>

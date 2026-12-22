@@ -1,9 +1,9 @@
 import ResumeRow from './ResumeRow'
 export default function ProfileFa(){return <>
-<section id="about" className="chapter"><h2>درباره من</h2>
+<div className="chapter-slot"><section id="about" className="chapter"><h2>درباره من</h2>
 <p>توسعه‌دهندهٔ فرانت‌اند و رابط‌های تعاملی با تمرکز بر <strong>React</strong>، معماری کامپوننت و پیاده‌سازی دقیق تجربه‌های کاربری؛ همراه با تجربهٔ کار در پروژه‌های فول‌استک با <strong>Next.js</strong> و <strong>TypeScript</strong> در فرانت‌اند و <strong>Python</strong> در سمت سرور. این پورتفولیو با الهام از حرکت دوربین در بازی‌های سه‌بعدی ساخته شده؛ در صحنهٔ <strong>Three.js</strong> مسیر دوربین با اسکرول و زاویهٔ دید با حرکت نشانگر کنترل می‌شود.</p>
-</section>
-<section id="experience" className="chapter"><h2>سوابق کاری</h2>
+</section></div>
+<div className="chapter-slot"><section id="experience" className="chapter"><h2>سوابق کاری</h2>
 <ResumeRow title={<> <strong>توسعه‌دهندهٔ فرانت‌اند — نیک‌اندیش</strong> <small><em>(ژانویه ۲۰۲۵ تا فوریه ۲۰۲۶)</em></small> </>}>
 <p>مسئولیت معماری، پیاده‌سازی و نگهداری فرانت‌اند سه محصول را بر عهده داشتم:</p>
 <ul className="skills">
@@ -36,5 +36,5 @@ export default function ProfileFa(){return <>
 <ResumeRow title={<> مهارت‌ها و ابزارها </>}>
 <p className="tool-list" dir="ltr"><b>React</b> · <b>Next.js</b> · <b>TypeScript</b> · <b>Three.js</b> · JavaScript · HTML · CSS · Tailwind CSS · Bootstrap · Sass · MUI · Axios · Git · Figma · Postman · Supabase · PostgreSQL · Vercel</p>
 </ResumeRow>
-</section>
+</section></div>
 </>}

@@ -8,8 +8,8 @@ import type { Lang } from '../store/useAppStore';
 
 const fa = {
   dir: 'rtl' as 'rtl' | 'ltr',
-  title: 'ایرپارسیانا · مرکز کنترل پرواز',
-  brand: { primary: 'ایرپارسیانا', secondary: 'AIR PARSIANA' },
+  title: 'وِلارین · مرکز کنترل پرواز',
+  brand: { primary: 'وِلارین', secondary: 'VELARYN AIRWAYS' },
   nav: {
     label: 'ناوبری اصلی',
     hero: 'نمای کلی',
@@ -104,7 +104,7 @@ const fa = {
     conditions: { clear: 'صاف و آفتابی', cloudy: 'نیمه‌ابری', haze: 'غبار رقیق', breeze: 'نسیم ملایم' },
   },
   cities: {
-    THR: { name: 'تهران', country: 'ایران', desc: 'پایتخت پرجنب‌وجوش در دامنهٔ البرز؛ قطب اصلی ایرپارسیانا و نقطهٔ آغاز همهٔ مسیرها.' },
+    THR: { name: 'تهران', country: 'ایران', desc: 'پایتخت پرجنب‌وجوش در دامنهٔ البرز؛ قطب اصلی وِلارین و نقطهٔ آغاز همهٔ مسیرها.' },
     IFN: { name: 'اصفهان', country: 'ایران', desc: 'نصف جهان؛ میدان نقش جهان، پل‌های تاریخی زاینده‌رود و کاشی‌های فیروزه‌ای.' },
     SYZ: { name: 'شیراز', country: 'ایران', desc: 'شهر شعر و باغ؛ دروازهٔ تخت جمشید و آرامگاه حافظ و سعدی.' },
     MHD: { name: 'مشهد', country: 'ایران', desc: 'بزرگ‌ترین شهر شرق ایران و مقصد سالانهٔ میلیون‌ها مسافر و زائر.' },
@@ -188,8 +188,8 @@ export type Dict = typeof fa;
 
 const en: Dict = {
   dir: 'ltr',
-  title: 'Air Parsiana · Flight Control Center',
-  brand: { primary: 'AIR PARSIANA', secondary: 'ایرپارسیانا' },
+  title: 'Velaryn Airways · Flight Control Center',
+  brand: { primary: 'VELARYN AIRWAYS', secondary: 'وِلارین' },
   nav: {
     label: 'Main navigation',
     hero: 'Overview',
@@ -284,7 +284,7 @@ const en: Dict = {
     conditions: { clear: 'Clear and sunny', cloudy: 'Partly cloudy', haze: 'Light haze', breeze: 'Gentle breeze' },
   },
   cities: {
-    THR: { name: 'Tehran', country: 'Iran', desc: 'A restless capital at the foot of the Alborz range — Air Parsiana’s main hub and the start of every route.' },
+    THR: { name: 'Tehran', country: 'Iran', desc: 'A restless capital at the foot of the Alborz range — Velaryn Airways’s main hub and the start of every route.' },
     IFN: { name: 'Isfahan', country: 'Iran', desc: '“Half of the world”: Naqsh-e Jahan Square, historic bridges and turquoise tilework.' },
     SYZ: { name: 'Shiraz', country: 'Iran', desc: 'City of poetry and gardens — gateway to Persepolis and the tombs of Hafez and Saadi.' },
     MHD: { name: 'Mashhad', country: 'Iran', desc: 'The largest city of eastern Iran, welcoming millions of travellers and pilgrims every year.' },

@@ -44,8 +44,9 @@ export function TopBar() {
       <div className="pe flex h-14 items-center gap-2 rounded-[14px] border border-line bg-[rgb(var(--c-surface-rgb)/0.62)] px-3 backdrop-blur-xl lg:px-4">
         <a href="#hero" onClick={(event) => { event.preventDefault(); scrollToSection('hero'); }}
           className="flex shrink-0 items-center rounded-md px-1 py-1">
-          <img src={(process.env.NEXT_PUBLIC_AIR_BASE || '') + '/assets/air-parsiana-logo.webp'}
-            alt={lang === 'fa' ? 'هواپیمایی ایرپارسیانا' : 'Air Parsiana'} className="h-9 w-auto" />
+          <img src={(process.env.NEXT_PUBLIC_AIR_BASE || '') + '/assets/velaryn-mark.svg'}
+            alt={lang === 'fa' ? 'هواپیمایی وِلارین' : 'Velaryn Airways'} className="size-8" />
+          <span className="ms-2 hidden text-sm font-bold text-primary-glow sm:inline">{t.brand.primary}</span>
         </a>
 
         <nav aria-label={t.nav.label} className="mx-auto hidden items-center gap-1 lg:flex">

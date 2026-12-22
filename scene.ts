@@ -94,7 +94,7 @@ function drawPanel(
 
   // glass body
   rr(ctx, 2, 2, W - 4, H - 4, 22 * s);
-  ctx.fillStyle = "rgba(12,22,38,0.88)";
+  ctx.fillStyle = "rgba(24,21,28,0.88)";
   ctx.fill();
   ctx.lineWidth = 2.5 * s;
   ctx.strokeStyle = "rgba(226,234,245,0.42)";
@@ -105,7 +105,7 @@ function drawPanel(
   ctx.fillStyle = "rgba(226,234,245,0.07)";
   rr(ctx, 2, 2, W - 4, chrome, 22 * s);
   ctx.fill();
-  const dots = ["#bd955c", "#ebd8b7", "rgba(226,234,245,0.35)"];
+  const dots = ["#b65675", "#ead7dd", "rgba(226,234,245,0.35)"];
   dots.forEach((c, i) => {
     ctx.beginPath();
     ctx.arc((30 + i * 26) * s, chrome / 2 + 2, 7.5 * s, 0, Math.PI * 2);
@@ -128,7 +128,7 @@ function drawPanel(
   // prompt row: what Sahar asked the AI for
   if (prompt) {
     const rowH = H * 0.12;
-    ctx.fillStyle = "rgba(204,164,101,0.07)";
+    ctx.fillStyle = "rgba(176,80,113,0.07)";
     ctx.fillRect(4, top, W - 8, rowH);
     ctx.fillStyle = "rgba(226,234,245,0.14)";
     ctx.fillRect(4, top + rowH, W - 8, 1.5 * s);
@@ -137,7 +137,7 @@ function drawPanel(
     ctx.textBaseline = "middle";
     ctx.textAlign = "left";
     ctx.font = `500 ${26 * s}px ${MONO}`;
-    ctx.fillStyle = "#bd955c";
+    ctx.fillStyle = "#b65675";
     ctx.fillText("›", 34 * s, midY);
     ctx.font = `500 ${23 * s}px ${MONO}`;
     ctx.fillStyle = "#efe9dd";
@@ -145,12 +145,12 @@ function drawPanel(
     ctx.fillText(typed, 62 * s, midY);
     if (prompt.caret) {
       const tw = ctx.measureText(typed).width;
-      ctx.fillStyle = "#ebd8b7";
+      ctx.fillStyle = "#ead7dd";
       ctx.fillRect(62 * s + tw + 4 * s, midY - 14 * s, 12 * s, 28 * s);
     }
     ctx.textAlign = "right";
     ctx.font = `500 ${15 * s}px ${MONO}`;
-    ctx.fillStyle = prompt.hot ? "#bd955c" : "#ebd8b7";
+    ctx.fillStyle = prompt.hot ? "#b65675" : "#ead7dd";
     ctx.fillText(prompt.status, W - 34 * s, midY);
     top += rowH + 2;
   }
@@ -182,15 +182,15 @@ function drawPanel(
       ctx.stroke();
     } else if (blk.k === "ember") {
       const g = ctx.createLinearGradient(x, y, x + w, y + h);
-      g.addColorStop(0, "#ebd8b7");
-      g.addColorStop(1, "#bd955c");
+      g.addColorStop(0, "#ead7dd");
+      g.addColorStop(1, "#b65675");
       ctx.fillStyle = g;
       ctx.fill();
     } else {
-      ctx.fillStyle = "rgba(218,185,133,0.15)";
+      ctx.fillStyle = "rgba(194,110,141,0.15)";
       ctx.fill();
       ctx.lineWidth = 2 * s;
-      ctx.strokeStyle = "rgba(218,185,133,0.75)";
+      ctx.strokeStyle = "rgba(194,110,141,0.75)";
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
@@ -227,8 +227,8 @@ function mulberry32(a: number) {
   };
 }
 
-const NIGHT = new THREE.Color("#080e1a");
-const PREDAWN = new THREE.Color("#13233a");
+const NIGHT = new THREE.Color("#17151a");
+const PREDAWN = new THREE.Color("#30232c");
 const CAM_START = 9;
 const CAM_TRAVEL = 52;
 const FOV = 50;
@@ -264,11 +264,11 @@ export default function scene3D(host:HTMLElement) {
     sunCanvas.width = sunCanvas.height = 512;
     const sctx = sunCanvas.getContext("2d")!;
     const sg = sctx.createRadialGradient(256, 256, 0, 256, 256, 256);
-    sg.addColorStop(0, "rgba(255,231,192,1)");
-    sg.addColorStop(0.18, "rgba(203,163,100,0.8)");
-    sg.addColorStop(0.42, "rgba(106,133,174,0.36)");
-    sg.addColorStop(0.7, "rgba(32,53,91,0.12)");
-    sg.addColorStop(1, "rgba(20,38,66,0)");
+    sg.addColorStop(0, "rgba(243,222,230,1)");
+    sg.addColorStop(0.18, "rgba(166,56,89,0.8)");
+    sg.addColorStop(0.42, "rgba(108,46,74,0.36)");
+    sg.addColorStop(0.7, "rgba(46,28,40,0.12)");
+    sg.addColorStop(1, "rgba(26,23,29,0)");
     sctx.fillStyle = sg;
     sctx.fillRect(0, 0, 512, 512);
     const sunTex = new THREE.CanvasTexture(sunCanvas);
@@ -340,7 +340,7 @@ export default function scene3D(host:HTMLElement) {
     mctx.fillRect(0, 0, 64, 64);
     const moteTex = new THREE.CanvasTexture(moteCanvas);
     const dustMat = new THREE.PointsMaterial({
-      color: 0xe1e7ef,
+      color: 0xe5dce2,
       map: moteTex,
       size: 0.1,
       sizeAttenuation: true,
@@ -499,9 +499,9 @@ function corridor(scene:THREE.Scene, disposables:{dispose:()=>void}[]){
  // Chamfered steel ribs and inset strip lights.
  const group=new THREE.Group()
  const rail=new THREE.BoxGeometry(1,1,1)
- const steel=new THREE.MeshStandardMaterial({color:0x56677d,metalness:.58,roughness:.38})
- const strip=new THREE.MeshBasicMaterial({color:0xd5b47e})
- const trim=new THREE.MeshBasicMaterial({color:0x7b90af})
+ const steel=new THREE.MeshStandardMaterial({color:0x594f58,metalness:.58,roughness:.38})
+ const strip=new THREE.MeshBasicMaterial({color:0xb95778})
+ const trim=new THREE.MeshBasicMaterial({color:0x85727d})
  disposables.push(rail,steel,strip,trim)
  const edges=[[-7,-3.5],[-7,2],[-4.3,4.7],[4.3,4.7],[7,2],[7,-3.5]]
  const matrix=new THREE.Matrix4()
@@ -521,8 +521,8 @@ function corridor(scene:THREE.Scene, disposables:{dispose:()=>void}[]){
   group.add(meshes)
   disposables.push(meshes)
  }
- scene.add(group,new THREE.HemisphereLight(0xe1edff,0x182c49,2))
- const light=new THREE.DirectionalLight(0xffdfac,4)
+ scene.add(group,new THREE.HemisphereLight(0xefe2e9,0x342333,2))
+ const light=new THREE.DirectionalLight(0xffcadc,4)
  light.position.set(2,5,5)
  scene.add(light)
  // Perspective deck with broken, elongated reflections along machined seams.
@@ -538,14 +538,14 @@ function corridor(scene:THREE.Scene, disposables:{dispose:()=>void}[]){
  float grain=hash(floor(p*vec2(11.,180.)));
  float x=abs(p.x)+.11*(grain-.5);
  float gloss=.36+.64*grain;
- vec3 c=vec3(.026,.041,.065);
- c+=vec3(.22,.31,.48)*gloss*(exp(-abs(x-5.8)*1.5)+.66*exp(-x*.85));
- c+=vec3(.75,.54,.29)*gloss*exp(-abs(x-4.4)*32.);
+ vec3 c=vec3(.037,.031,.042);
+ c+=vec3(.30,.13,.22)*gloss*(exp(-abs(x-5.8)*1.5)+.66*exp(-x*.85));
+ c+=vec3(.70,.27,.39)*gloss*exp(-abs(x-4.4)*32.);
  vec2 edge=abs(fract(p/2.)-.5);
  vec2 lines=1.-smoothstep(vec2(0.),fwidth(p)*.7+.002,edge);
  c*=1.-.7*max(lines.x,lines.y);
- c+=vec3(.55,.48,.36)*exp(-abs(x-3.)*200.)*step(.28,fract(p.y/3.));
- c=mix(c,vec3(.12,.25,.45)*exp(-abs(p.x)*.067),smoothstep(14.,85.,d));
+ c+=vec3(.48,.25,.35)*exp(-abs(x-3.)*200.)*step(.28,fract(p.y/3.));
+ c=mix(c,vec3(.31,.10,.21)*exp(-abs(p.x)*.067),smoothstep(14.,85.,d));
  gl_FragColor=vec4(c,1.);
  }`
  })

@@ -9,29 +9,72 @@ document.querySelector('header').onclick=e=>{
 function clock(){document.querySelector('time').textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tehran'})}
 clock()
 const timer=setInterval(clock,10000)
-const chapters=[...document.querySelectorAll('section,footer')]
+const main=document.querySelector('main')
+const motion=matchMedia('(prefers-reduced-motion: reduce)')
+const slots=[...main.querySelectorAll('.chapter-slot')]
+const chapters=slots.map(slot=>slot.firstElementChild)
 const links=[...document.querySelectorAll('nav a')]
 const meter=document.querySelector('.meter')
 const count=document.querySelector('.readout strong')
 let current=0
+let frame=0
+let tail=1
+const clamp=n=>Math.min(1,Math.max(0,n))
+function measure(){
+ main.classList.toggle('chapter-motion',!motion.matches)
+ tail=parseFloat(getComputedStyle(slots[0],'::after').height)||1
+ chapters.forEach(panel=>panel.style.setProperty('--chapter-top',Math.min(0,innerHeight-panel.offsetHeight)+'px'))
+ scheduleTrack()
+}
 function track(){
- current=chapters.findLastIndex(el=>el.getBoundingClientRect().top<=innerHeight*.48)
- links.forEach((a,i)=>a.classList.toggle('active',i===current))
+ frame=0
+ const tops=slots.map(slot=>slot.getBoundingClientRect().top)
+ const settled=Math.max(0,tops.findLastIndex(top=>top<=(motion.matches?innerHeight*.48:1)))
+ current=settled
+ if(!motion.matches){
+   const remaining=(tops[settled+1]??Infinity)/tail
+   const outgoing=clamp((remaining-.50)/.35)
+   const incoming=clamp((.50-remaining)/.50)
+   if(incoming>outgoing)current=settled+1
+   chapters.forEach((panel,index)=>{
+     const alpha=index===settled?outgoing:index===settled+1?incoming:0
+     panel.style.setProperty('--chapter-alpha',alpha)
+     panel.style.setProperty('--chapter-scale',index===settled+1 ? .94+incoming*.06 : 1)
+     panel.classList.toggle('chapter-hidden',alpha===0)
+   })
+ }
+ links.forEach(a=>a.classList.toggle('active',a.hash==='#'+chapters[current].id))
  count.textContent='0'+(current+1)
  meter.style.setProperty('--progress',(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+'%')
  document.body.classList.toggle('travel',scrollY>innerHeight*.4)
 }
-window.addEventListener('scroll',track,{passive:true})
-track()
+function scheduleTrack(){if(!frame)frame=requestAnimationFrame(track)}
+function goTo(hash,behavior){
+ const index=chapters.findIndex(panel=>'#'+panel.id===hash)
+ if(index<0)return false
+ scrollTo({top:scrollY+slots[index].getBoundingClientRect().top,behavior})
+ return true
+}
+function onAnchor(e){
+ const anchor=e.target.closest('a[href^="#"]')
+ if(!anchor||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey)return
+ if(!goTo(anchor.hash,motion.matches?'instant':'smooth'))return
+ e.preventDefault()
+ if(location.hash!==anchor.hash)history.pushState(null,'',anchor.hash)
+}
+function onHash(){goTo(location.hash,'instant')}
+const sizes=new ResizeObserver(measure)
+chapters.forEach(panel=>sizes.observe(panel))
+window.addEventListener('resize',measure)
+window.addEventListener('scroll',scheduleTrack,{passive:true})
+window.addEventListener('hashchange',onHash)
+motion.addEventListener('change',measure)
+main.addEventListener('click',onAnchor)
+measure()
+if(location.hash)onHash()
 function onKey(e){
  if(e.altKey||e.metaKey||e.ctrlKey)return
  if(e.key==='Escape'&&button.getAttribute('aria-expanded')==='true')button.click()
- if(!['ArrowDown','ArrowUp'].includes(e.key))return
- const next=current+(e.key==='ArrowDown'?1:-1)
- if(chapters[next]&&chapters[current].offsetHeight<=innerHeight+8){
- e.preventDefault()
- chapters[next].scrollIntoView()
- }
 }
 window.addEventListener('keydown',onKey)
 const sound=document.querySelector('.sound')
@@ -64,7 +107,13 @@ return ()=>{
  disposed=true
  stopScene?.()
  clearInterval(timer)
- window.removeEventListener('scroll',track)
+ cancelAnimationFrame(frame)
+ sizes.disconnect()
+ window.removeEventListener('resize',measure)
+ window.removeEventListener('scroll',scheduleTrack)
+ window.removeEventListener('hashchange',onHash)
+ motion.removeEventListener('change',measure)
+ main.removeEventListener('click',onAnchor)
  window.removeEventListener('keydown',onKey)
  observer.disconnect()
  music.pause()

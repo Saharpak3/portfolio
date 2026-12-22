@@ -27,13 +27,13 @@ const projects=[
 ]
 return <>
 <div id="world" aria-hidden="true"></div><div className="shade"></div>
-<section id="home">
 <header>
 <a href="#home" aria-label="Sahar Pak" className="logo"><svg viewBox="0 0 68 42"><path d="M36 6H18C6 6 4 20 16 20h7C36 20 31 36 19 36H3M32 39 43 6h10C68 6 62 24 50 24H38"/></svg></a>
 <nav>{Object.entries(menu).map(([id,label])=><a key={id} href={"#"+id}>{label}</a>)}</nav>
 <div className="tools"><a href={`${base}/${en ? '' : 'en/'}`} className="language" dir="ltr">{icon('globe')}{t('EN','فا')}</a><a href="#contact" className="pill">{t('تماس با من','Contact me')}{icon('arrow')}</a>
 <button aria-label={`${t('فهرست','Menu')}`} aria-expanded="false">{icon('menu')}</button></div>
 </header>
+<div className="chapter-slot"><section id="home">
 <div className="hero">
 <div className="intro">
 <div className="kicker">{role}</div>
@@ -45,15 +45,15 @@ return <>
 </div>
 
 </div>
+</section></div>
 <aside dir="ltr"><div className="readout"><i></i> SCENE <strong>01</strong> / 05</div><div className="meter"></div></aside>
 <div className="bar">
 <div>{icon('pin')}{t('تهران، ایران','Tehran, Iran')}<time dir="ltr"></time></div>
 <a href="#work" className="scroll" aria-label={`${menu.work}`}>{icon('down')}{t('مشاهدهٔ پروژه‌ها','Scroll to explore')}</a>
 <div dir="ltr"><button className="sound" aria-pressed="false">{t('موسیقی','Music')}</button><a href={`${git}`} aria-label="GitHub">{icon('git')}</a><a href={`mailto:${mail}`} aria-label="Email">{icon('mail')}</a></div>
 </div>
-</section>
 <div className="cv">{name} <small>{role}</small><p dir="ltr">{phone} · {mail} · github.com/Saharpak3 · Tehran, Iran</p></div>
-<section id="work" className="chapter"><h2>{t('پروژه‌های منتخب','Selected projects')}</h2>
+<div className="chapter-slot"><section id="work" className="chapter"><h2>{t('پروژه‌های منتخب','Selected projects')}</h2>
 <div className="project-gallery">
 {projects.map(([title,url,details],i)=><article key={url}>
  <small>{String(i+1).padStart(2,"0").replace(/\d/g,d=>en?d:"۰۱۲۳۴۵۶۷۸۹"[d])}</small>
@@ -62,20 +62,20 @@ return <>
  </article>)}
 <article className="featured-project">
  <small>{t('۰۶','06')}</small>
- <h3>{t('ایرپارسیانا','Air Parsiana')}</h3>
+ <h3>{t('وِلارین','Velaryn Airways')}</h3>
  <p>{t('مرکز کنترل پرواز با Next.js و Three.js، شامل کرهٔ زمین با بافت ماهواره‌ای، مسیرهای متحرک، کابین قابل‌چرخش و رزرو آزمایشی','An interactive flight control center built with Next.js and Three.js, with satellite Earth textures, animated routes, a draggable 3D cabin and demo booking')}</p>
- <a href={`${base}/air-parsian/`} target="_blank" rel="noopener" aria-label={t('باز کردن پروژهٔ ایرپارسیانا','Open the Air Parsiana project')}>{t('باز کردن پروژه','Open project')}{icon('arrow')}</a>
+ <a href={`${base}/air-parsian/`} target="_blank" rel="noopener" aria-label={t('باز کردن پروژهٔ وِلارین','Open the Velaryn Airways project')}>{t('باز کردن پروژه','Open project')}{icon('arrow')}</a>
 </article>
 </div>
-</section>
+</section></div>
 {en?<ProfileEn/>:<ProfileFa/>}
-<footer id="contact">
+<div className="chapter-slot"><footer id="contact">
  <h2>{t('ارتباط و همکاری','Let’s talk')}</h2>
  <p>{t('برای پیشنهاد همکاری یا بررسی یک پروژهٔ طراحی و توسعهٔ وب، می‌توانید از طریق ایمیل یا تلفن با من در ارتباط باشید.','Have a project in mind, an opening on your team or a question about my work? Send me a note.')}</p>
  <a href={`tel:${phone}`} dir="ltr">{phone}</a>
  <a href={`mailto:${mail}`}>{mail}{icon('arrow')}</a>
  <a href={git}>GitHub{icon('arrow')}</a>
-</footer>
+</footer></div>
 </>
 }
 
