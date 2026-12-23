@@ -1,8 +1,7 @@
 import React from 'react';
 import { EvidenceNode, Language } from '../types';
 import {
-  Volume2,
-  VolumeX,
+  Music2,
   Compass,
   Move,
   ZoomIn,
@@ -169,7 +168,7 @@ export const DetectiveHUD: React.FC<DetectiveHUDProps> = ({
             aria-pressed={!isMuted}
             title={isMuted ? (lang === 'fa' ? 'فعال‌سازی صدا' : 'Unmute Audio') : (lang === 'fa' ? 'قطع صدا' : 'Mute Audio')}
           >
-            {isMuted ? <VolumeX className="w-4 h-4 text-stone-400" /> : <Volume2 className="w-4 h-4 text-emerald-400" />}
+            <Music2 aria-hidden="true" className={`w-4 h-4 ${isMuted ? 'text-stone-400' : 'text-amber-300'}`} />
           </button>
 
           {/* Language Toggle */}

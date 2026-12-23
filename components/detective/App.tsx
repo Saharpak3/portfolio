@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Map } from 'lucide-react';
+import { ChevronDown, Map, Music2 } from 'lucide-react';
 import { TouchBoard } from './components/TouchBoard';
 import { EVIDENCE_NODES } from './data/portfolioData';
 import type { Language, ProjectEvidence } from './types';
@@ -35,6 +35,8 @@ export default function App({ lang }: { lang: Language }) {
   const [pan, setPan] = useState({x:0,y:0});
   const audio = useRef<HTMLAudioElement>(null);
   const stage = useRef<HTMLElement>(null);
+  const reader = useRef<HTMLDivElement>(null);
+  const caseMenu = useRef<HTMLDetailsElement>(null);
   const active = useRef<HTMLDivElement>(null);
   const wheelLock = useRef(0);
   const drag = useRef<{x:number;y:number;panX:number;panY:number} | null>(null);
@@ -49,7 +51,8 @@ export default function App({ lang }: { lang: Language }) {
     setIndex(target);
     setPan({x:0,y:0});
     history.replaceState(null, '', '#' + nodes[target].id);
-    stage.current?.scrollTo({top:0,behavior:'instant'});
+    reader.current?.scrollTo({top:0,behavior:'instant'});
+    if(caseMenu.current) caseMenu.current.open=false;
   }, []);
   const next = () => select(index + 1);
   const previous = () => select(index - 1);
@@ -60,6 +63,14 @@ export default function App({ lang }: { lang: Language }) {
     if (!player.paused) { player.pause(); return; }
     try { await player.play(); } catch { setMuted(true); }
   }
+  useEffect(() => {
+    if (!compact) return;
+    const dismiss = (event: PointerEvent) => {
+      if (caseMenu.current && !caseMenu.current.contains(event.target as Node)) caseMenu.current.open = false;
+    };
+    document.addEventListener('pointerdown', dismiss);
+    return () => document.removeEventListener('pointerdown', dismiss);
+  }, [compact]);
   useEffect(() => {
     const sync = () => {
       const hash=location.hash.slice(1);
@@ -121,7 +132,7 @@ export default function App({ lang }: { lang: Language }) {
   const card = (i: number) => <EvidenceNodeCard node={nodes[i]} isActive={i===index} lang={lang}
     onInspectProject={item=>{playPaperRustle();setProject(item);}} onNavigateNext={next}/>;
 
-  return <main className={`detective-stage bg-cork perspective-stage ${compact?'detective-compact':''}`}
+  return <main className={`detective-stage bg-cork ${compact?'detective-compact':'perspective-stage'}`}
     ref={stage} lang={lang} dir={fa?'rtl':'ltr'}
     onPointerMove={event=>{
       if(drag.current){setPan({x:drag.current.panX+event.clientX-drag.current.x,y:drag.current.panY+event.clientY-drag.current.y});}
@@ -133,19 +144,34 @@ export default function App({ lang }: { lang: Language }) {
     }}
     onPointerUp={()=>{drag.current=null;}}
     onPointerCancel={()=>{drag.current=null;}}>
-    <div className="board-frame" aria-hidden="true"/>
+    {!compact && <div className="board-frame" aria-hidden="true"/>}
     <audio ref={audio} src={base+'/detective/spy-glass.mp3'} preload="none" loop
       onPlay={()=>{if(audio.current)audio.current.volume=.42;setMuted(false);}} onPause={()=>setMuted(true)} onError={()=>setMuted(true)}/>
     {compact ? <>
       <header className="board-mobile-head">
-        <select aria-label={fa?'بخش پرونده':'Case section'} value={index} onChange={event=>select(Number(event.target.value))}>
-          {nodes.map((node,i)=><option value={i} key={node.id}>{node.title[lang]}</option>)}
-        </select>
-        <button type="button" onClick={toggleMusic} aria-pressed={!muted}>{fa?'موسیقی':'Music'}</button>
+        <details ref={caseMenu} className="board-case-menu" onKeyDown={event=>{
+          if(event.key==='Escape' && event.currentTarget.open){
+            event.currentTarget.open=false;
+            event.currentTarget.querySelector('summary')?.focus();
+          }
+        }}>
+          <summary aria-label={`${fa?'بخش پرونده':'Case section'} · ${current.title[lang]}`}>
+            <span>{current.title[lang]}</span><ChevronDown size={16} aria-hidden="true"/>
+          </summary>
+          <ul aria-label={fa?'پرونده‌ها':'Case files'}>
+            {nodes.map((node,i)=><li key={node.id}><button type="button" aria-current={i===index?'location':undefined}
+              onClick={()=>{select(i);caseMenu.current?.querySelector('summary')?.focus();}}>
+              <span className="board-case-number" aria-hidden="true">{i+1}</span><span>{node.title[lang]}</span>
+            </button></li>)}
+          </ul>
+        </details>
+        <button type="button" className="board-music" onClick={toggleMusic} aria-label={fa?'موسیقی':'Music'}
+          aria-pressed={!muted}><Music2 size={20} aria-hidden="true"/></button>
         <button type="button" onClick={changeLang} aria-label={fa?'English':'فارسی'}>{fa?'EN':'فا'}</button>
         <button type="button" className="touch-board-launch" onClick={()=>setTouchBoard(true)}
-          aria-label={fa?'??? ??? ?????':'Explore the board'}><Map size={21}/></button>
+          aria-label={fa?'گشت روی تابلو':'Explore the board'}><Map size={21}/></button>
       </header>
+      <div className="board-mobile-reader" ref={reader}>
       <div className="board-mobile-card" key={current.id}
         onPointerDown={event=>{
           if(event.pointerType==='touch' && event.isPrimary && !(event.target as Element).closest('button,a,input,select,textarea,.board-scroll')){
@@ -161,6 +187,7 @@ export default function App({ lang }: { lang: Language }) {
           const dy=event.clientY-start.y;
           if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.5) select(index+Math.sign(dx)*(fa?1:-1));
         }}>{card(index)}</div>
+      </div>
       {touchBoard && <TouchBoard lang={lang} index={index} select={select} close={()=>setTouchBoard(false)}/>}
       <nav className="board-mobile-nav" aria-label={fa?'پیمایش پرونده':'Case navigation'}>
         <button type="button" disabled={index===0} onClick={previous}>{fa?'قبلی':'Previous'}</button>
