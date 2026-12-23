@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Map } from 'lucide-react';
+import { TouchBoard } from './components/TouchBoard';
 import { EVIDENCE_NODES } from './data/portfolioData';
 import type { Language, ProjectEvidence } from './types';
 import { RedYarnSVG } from './components/RedYarnSVG';
@@ -21,6 +23,8 @@ export default function App({ lang }: { lang: Language }) {
   const [viewport, setViewport] = useState({ width:window.innerWidth, height:window.innerHeight });
   const [cardHeight, setCardHeight] = useState(620);
   const [muted, setMuted] = useState(true);
+  const [touchBoard, setTouchBoard] = useState(false);
+  const swipe = useRef<{ id: number; x: number; y: number } | null>(null);
   const [roam, setRoam] = useState(false);
   const [lamp, setLamp] = useState(false);
   const [lens, setLens] = useState(false);
@@ -130,7 +134,7 @@ export default function App({ lang }: { lang: Language }) {
     onPointerUp={()=>{drag.current=null;}}
     onPointerCancel={()=>{drag.current=null;}}>
     <div className="board-frame" aria-hidden="true"/>
-    <audio ref={audio} src={base+'/study-piano.wav'} preload="none" loop
+    <audio ref={audio} src={base+'/detective/spy-glass.mp3'} preload="none" loop
       onPlay={()=>{if(audio.current)audio.current.volume=.42;setMuted(false);}} onPause={()=>setMuted(true)} onError={()=>setMuted(true)}/>
     {compact ? <>
       <header className="board-mobile-head">
@@ -139,8 +143,25 @@ export default function App({ lang }: { lang: Language }) {
         </select>
         <button type="button" onClick={toggleMusic} aria-pressed={!muted}>{fa?'موسیقی':'Music'}</button>
         <button type="button" onClick={changeLang} aria-label={fa?'English':'فارسی'}>{fa?'EN':'فا'}</button>
+        <button type="button" className="touch-board-launch" onClick={()=>setTouchBoard(true)}
+          aria-label={fa?'??? ??? ?????':'Explore the board'}><Map size={21}/></button>
       </header>
-      <div className="board-mobile-card" key={current.id}>{card(index)}</div>
+      <div className="board-mobile-card" key={current.id}
+        onPointerDown={event=>{
+          if(event.pointerType==='touch' && event.isPrimary && !(event.target as Element).closest('button,a,input,select,textarea,.board-scroll')){
+            swipe.current={id:event.pointerId,x:event.clientX,y:event.clientY};
+          }
+        }}
+        onPointerCancel={()=>{swipe.current=null;}}
+        onPointerUp={event=>{
+          const start=swipe.current;
+          swipe.current=null;
+          if(!start || start.id!==event.pointerId) return;
+          const dx=event.clientX-start.x;
+          const dy=event.clientY-start.y;
+          if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.5) select(index+Math.sign(dx)*(fa?1:-1));
+        }}>{card(index)}</div>
+      {touchBoard && <TouchBoard lang={lang} index={index} select={select} close={()=>setTouchBoard(false)}/>}
       <nav className="board-mobile-nav" aria-label={fa?'پیمایش پرونده':'Case navigation'}>
         <button type="button" disabled={index===0} onClick={previous}>{fa?'قبلی':'Previous'}</button>
         <span dir="ltr">{index+1} / {nodes.length}</span>

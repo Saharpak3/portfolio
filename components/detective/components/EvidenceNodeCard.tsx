@@ -748,6 +748,11 @@ export const EvidenceNodeCard: React.FC<EvidenceNodeCardProps> = ({
                 )}
               </div>
             </form>
+            <div className="text-xs text-stone-700">
+              <a className="underline" href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500058">Spy Glass / Kevin MacLeod</a>
+              {' / '}
+              <a className="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+            </div>
           </div>
         );
 

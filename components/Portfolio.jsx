@@ -1,4 +1,4 @@
-﻿import Head from 'next/head'
+import Head from 'next/head'
 import dynamic from 'next/dynamic'
 
 const Board=dynamic(()=>import('./detective/App'),{ssr:false})
@@ -7,8 +7,9 @@ export function Portfolio({english=false}){
  const lang=english?'en':'fa'
  return <>
   <Head>
-   <title>{english?'Sahar Pak | Detective Board Portfolio':'سحر پاک | پورتفولیوی کارآگاهی'}</title>
-   <meta name="description" content={english?'Explore Sahar Pak’s projects and experience on an interactive evidence board.':'پروژه‌ها و سوابق سحر پاک روی یک تابلوی کارآگاهی تعاملی.'}/>
+   <title>{english?'Portfolio':'پورتفولیو'}</title>
+   <meta property="og:title" content={english?'Portfolio':'پورتفولیو'}/>
+   <meta name="description" content={english?'Selected projects and professional experience by Sahar Pak.':'پورتفولیوی سحر پاک، نمونه‌کارها و سوابق حرفه‌ای.'}/>
    <link rel="icon" type="image/svg+xml" href={`${base}/portfolio-icon.svg`}/>
   </Head>
   <Board lang={lang}/>

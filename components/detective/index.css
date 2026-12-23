@@ -247,3 +247,15 @@ body { user-select:auto; touch-action:auto; }
 .board-scroll {overscroll-behavior:contain}
 .board-hud > .fixed.bottom-3 {pointer-events:none}
 .board-hud > .fixed.bottom-3 > * {pointer-events:auto}
+.board-mobile-card {touch-action:pan-y pinch-zoom}
+.board-mobile-head .touch-board-launch {display:grid;place-items:center;flex:0 0 44px}
+.touch-board-dialog {position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none!important;margin:0;padding:0;overflow:hidden;background:#1f1610;color:#fef3c7}
+.touch-board-dialog[open] {display:grid;grid-template-rows:auto minmax(0,1fr)}
+.touch-board-dialog header {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid #865127;font-size:13px}
+.touch-board-dialog header button {display:grid;place-items:center;min-width:44px;min-height:44px}
+.touch-board-surface {position:relative;overflow:hidden;touch-action:none;user-select:none}
+.touch-board-pin {position:absolute;z-index:23;width:690px;min-height:480px;padding:44px;transform:translate(-50%,-50%);border:10px solid #785732;border-radius:32px;color:#271b12;font-size:53px;font-weight:700;box-shadow:0 20px 50px #21170d50;overflow-wrap:anywhere}
+.touch-board-pin[aria-current] {border-color:#a51b1b}
+.touch-board-pin span {display:block;margin-bottom:20px;font-size:43px;color:#922e24}
+
+.touch-board-surface .detective-paper > svg {width:3800px;height:3200px;max-width:none}
