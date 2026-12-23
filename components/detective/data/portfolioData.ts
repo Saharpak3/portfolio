@@ -319,7 +319,6 @@ export const PROJECTS_DATA: ProjectEvidence[] = [
       fa: 'توسعهٔ کامل رابط کاربری با React، مدیریت امن توکن‌های دسترسی، اعتبارسنجی پیشرفتهٔ فرم‌ها، نمودارهای ارزیابی درصد صحت اخبار، پنل اختصاصی دبیران برای بازبینی منابع، و بهینه‌سازی بارگذاری برای حجم بالای ترافیک خبری.',
       en: 'Complete React frontend with secure role-based routing, token refresh workflows, truth-meter credibility scores, live moderation queues, and responsive editorial layout designed for zero-failure under breaking news load.',
     },
-    image: `${base}/detective/images/factnegar.jpg`,
     tags: ['React', 'TypeScript', 'Axios', 'Tailwind CSS', 'RBAC Security', 'State Management'],
     isConfidential: true,
     confidentialNote: {
@@ -354,7 +353,6 @@ export const PROJECTS_DATA: ProjectEvidence[] = [
       fa: 'پیاده‌سازی جریان‌های پیچیده سهمیه‌بندی مجامع بر اساس شهر، جنسیت یا هیئت‌علمی، انتخابات استانی چندمرحله‌ای، محدودیت‌های حداقل و حداکثر رأی کلی و گروهی، بازه‌های زمانی دقیق رأی‌گیری با تایمرهای همگام، و نمایش گرافیکی آمار زنده برای ناظران رسمی.',
       en: 'Engineered complex assembly quota logic based on location, gender, and academic hierarchy; multi-district runoff voting, group voting caps, synchronized countdown timers, and live visual analytics for election observers.',
     },
-    image: `${base}/detective/images/nikara.jpg`,
     tags: ['React', 'WebSocket', 'TypeScript', 'Chart.js', 'Tailwind CSS', 'Security Protocols'],
     isConfidential: true,
     confidentialNote: {
@@ -389,7 +387,6 @@ export const PROJECTS_DATA: ProjectEvidence[] = [
       fa: 'تجربه کاربری نرم و سریع با معماری کامپوننت‌محور، لودینگ هوشمند ویدیوها، سئو فنی دقیق برای جذب دانش‌آموزان کنکور و دانشگاه، و طراحی رابط کاربری چشم‌نواز که یادگیری ریاضی را لذت‌بخش می‌کند.',
       en: 'Fast, fluid UX optimized for video course browsing, mobile-first responsive layout, technical SEO for high organic search traffic, and high-contrast readable mathematical typography.',
     },
-    image: `${base}/detective/images/miad.jpg`,
     tags: ['React', 'Next.js', 'Tailwind CSS', 'Video Streaming', 'SEO', 'Responsive'],
     link: 'https://miadmolaie.com',
     linkLabel: {
@@ -420,7 +417,6 @@ export const PROJECTS_DATA: ProjectEvidence[] = [
       fa: 'تمرکز بر تایپوگرافی اشرافی، تصاویر باکیفیت بهینه‌شده، ترنزیشن‌های نرم و بی‌صدا، و رابط کاربری ادیتوریال منطبق بر استانداردهای خانه‌های مد مطرح دنیا مانند پاریس و میلان.',
       en: 'Editorial-grade aesthetics with silky smooth page transitions, high-fidelity responsive imagery, micro-interactions, and gold-standard typography worthy of European luxury ateliers.',
     },
-    image: `${base}/detective/images/soraya.jpg`,
     tags: ['React', 'Next.js', 'Tailwind CSS', 'Figma to Code', 'Micro-interactions'],
     link: 'https://sorayabahadori.vercel.app',
     linkLabel: {

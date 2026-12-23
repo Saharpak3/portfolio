@@ -412,64 +412,66 @@ export const EvidenceNodeCard: React.FC<EvidenceNodeCardProps> = ({
           <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* FactNegar Card */}
-              <div
-                className="p-3.5 bg-stone-100 rounded border-2 border-stone-400 shadow hover:border-red-700 transition-colors cursor-pointer flex flex-col justify-between"
+              <button
+                type="button"
+                className="p-3.5 bg-stone-100 rounded border-2 border-stone-400 shadow hover:border-red-700 transition-colors cursor-pointer text-start flex flex-col justify-between"
                 onClick={() => {
                   playStampSound();
                   onInspectProject(factnegar);
                 }}
               >
-                <div>
-                  <div className="flex items-center justify-between mb-2">
+                <span className="block">
+                  <span className="flex items-center justify-between mb-2">
                     <span className="font-typewriter text-[11px] bg-red-800 text-white px-2 py-0.5 rounded font-bold">
                       EXHIBIT-B
                     </span>
                     <span className="text-[11px] font-typewriter text-red-700 font-bold">
                       {lang === 'fa' ? 'سامانه راستی‌آزمایی' : 'FACT-CHECKING'}
                     </span>
-                  </div>
-                  <h3 className="font-extrabold text-base text-stone-900 mb-1">
+                  </span>
+                  <span className="block font-extrabold text-base text-stone-900 mb-1">
                     {factnegar.title[lang]}
-                  </h3>
-                  <p className="text-xs text-stone-700 line-clamp-3 leading-relaxed">
+                  </span>
+                  <span className="text-xs text-stone-700 line-clamp-3 leading-relaxed">
                     {factnegar.description[lang]}
-                  </p>
-                </div>
-                <div className="mt-3 pt-2 border-t border-stone-300 flex items-center justify-between text-xs text-red-800 font-bold">
+                  </span>
+                </span>
+                <span className="mt-3 pt-2 border-t border-stone-300 flex items-center justify-between text-xs text-red-800 font-bold">
                   <span>{lang === 'fa' ? 'باز کردن پوشه پرونده' : 'Open Evidence Folder'}</span>
                   <Eye className="w-4 h-4" />
-                </div>
-              </div>
+                </span>
+              </button>
 
               {/* NikAra Card */}
-              <div
-                className="p-3.5 bg-stone-100 rounded border-2 border-stone-400 shadow hover:border-red-700 transition-colors cursor-pointer flex flex-col justify-between"
+              <button
+                type="button"
+                className="p-3.5 bg-stone-100 rounded border-2 border-stone-400 shadow hover:border-red-700 transition-colors cursor-pointer text-start flex flex-col justify-between"
                 onClick={() => {
                   playStampSound();
                   onInspectProject(nikara);
                 }}
               >
-                <div>
-                  <div className="flex items-center justify-between mb-2">
+                <span className="block">
+                  <span className="flex items-center justify-between mb-2">
                     <span className="font-typewriter text-[11px] bg-red-800 text-white px-2 py-0.5 rounded font-bold">
                       EXHIBIT-C
                     </span>
                     <span className="text-[11px] font-typewriter text-red-700 font-bold">
                       {lang === 'fa' ? 'سامانه انتخابات' : 'ELECTORAL SUITE'}
                     </span>
-                  </div>
-                  <h3 className="font-extrabold text-base text-stone-900 mb-1">
+                  </span>
+                  <span className="block font-extrabold text-base text-stone-900 mb-1">
                     {nikara.title[lang]}
-                  </h3>
-                  <p className="text-xs text-stone-700 line-clamp-3 leading-relaxed">
+                  </span>
+                  <span className="text-xs text-stone-700 line-clamp-3 leading-relaxed">
                     {nikara.description[lang]}
-                  </p>
-                </div>
-                <div className="mt-3 pt-2 border-t border-stone-300 flex items-center justify-between text-xs text-red-800 font-bold">
+                  </span>
+                </span>
+                <span className="mt-3 pt-2 border-t border-stone-300 flex items-center justify-between text-xs text-red-800 font-bold">
                   <span>{lang === 'fa' ? 'باز کردن پوشه پرونده' : 'Open Evidence Folder'}</span>
                   <Eye className="w-4 h-4" />
-                </div>
-              </div>
+                </span>
+              </button>
             </div>
 
             <div className="p-2.5 bg-amber-50 border border-amber-300 rounded text-xs text-amber-900">
