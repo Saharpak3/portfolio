@@ -145,6 +145,9 @@ export default function App({ lang }: { lang: Language }) {
     onPointerUp={()=>{drag.current=null;}}
     onPointerCancel={()=>{drag.current=null;}}>
     {!compact && <div className="board-frame" aria-hidden="true"/>}
+    <a href={base+'/detective/music-credits.txt'} className="sr-only focus:not-sr-only focus:absolute focus:z-50">
+      {fa?'اعتبار موسیقی':'Music credits'}
+    </a>
     <audio ref={audio} src={base+'/detective/spy-glass.mp3'} preload="none" loop
       onPlay={()=>{if(audio.current)audio.current.volume=.42;setMuted(false);}} onPause={()=>setMuted(true)} onError={()=>setMuted(true)}/>
     {compact ? <>
