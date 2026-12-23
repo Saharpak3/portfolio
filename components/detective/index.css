@@ -228,7 +228,14 @@ body { user-select:auto; touch-action:auto; }
 .evidence-heading > div:first-child {flex:1 1 190px;min-width:0}
 .evidence-heading > div > span:first-child {flex-shrink:0;white-space:nowrap}
 .evidence-heading > div:last-child {max-width:100%}
-.evidence-sheet[dir="rtl"] .font-typewriter {letter-spacing:normal}
+.detective-stage:lang(fa) {
+  --font-typewriter: var(--font-persian);
+  --font-case: var(--font-persian);
+}
+.detective-stage:lang(fa) :where(*) {
+  letter-spacing: normal;
+  word-break: normal;
+}
 .evidence-sheet :is(button,input,textarea) {min-width:0}
 .evidence-sheet button {min-height:40px}
 .evidence-sheet a {overflow-wrap:anywhere}

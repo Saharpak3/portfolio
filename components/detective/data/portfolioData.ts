@@ -355,10 +355,6 @@ export const PROJECTS_DATA: ProjectEvidence[] = [
     },
     tags: ['React', 'WebSocket', 'TypeScript', 'Chart.js', 'Tailwind CSS', 'Security Protocols'],
     isConfidential: true,
-    confidentialNote: {
-      fa: 'سامانهٔ حاکمیتی و سازمانی — دسترسی بر اساس احراز هویت دو مرحله‌ای',
-      en: 'Institutional Enterprise System — Deployed for certified organizational assemblies',
-    },
     linkLabel: {
       fa: 'پایگاه اطلاعاتی نیک‌آرا',
       en: 'NikAra Platform Info',

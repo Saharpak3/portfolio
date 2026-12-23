@@ -118,7 +118,7 @@ export default function App({ lang }: { lang: Language }) {
     onInspectProject={item=>{playPaperRustle();setProject(item);}} onNavigateNext={next}/>;
 
   return <main className={`detective-stage bg-cork perspective-stage ${compact?'detective-compact':''}`}
-    ref={stage} dir={fa?'rtl':'ltr'}
+    ref={stage} lang={lang} dir={fa?'rtl':'ltr'}
     onPointerMove={event=>{
       if(drag.current){setPan({x:drag.current.panX+event.clientX-drag.current.x,y:drag.current.panY+event.clientY-drag.current.y});}
     }}
