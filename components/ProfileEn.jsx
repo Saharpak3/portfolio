@@ -8,8 +8,8 @@ export default function ProfileEn(){return <>
 <small>January 2025 – February 2026</small>
 <p>I owned frontend architecture, implementation and maintenance across three products at Nick Andish.</p>
 <ul className="skills">
-<li><strong>Factnegar</strong> — Built the entire React frontend, with access and refresh tokens, role-based views backed by the Context API, and useMemo to avoid repeated computations during rendering. Handled loading, request failures and permission changes throughout the UI.</li>
-<li><strong>Nickara</strong> — Built reusable, responsive components from Figma designs with React and Tailwind CSS, and connected the interface to REST APIs with Axios.</li>
+<li><strong>Factnegar</strong> — Developed the frontend for a news platform supporting public, signed-in, publisher, and editor roles across rumor review, verification, and publication.</li>
+<li><strong>Nickara</strong> — Owned full frontend design and implementation for a four-role election platform (voter, candidate, admin, observer), including quota rules, vote bounds, scheduling, WebSocket resume feedback, and access-controlled results.</li>
 <li><strong>Internal business platform</strong> — Added dependent fields such as province and city, file uploads and validation. New create and edit forms reused the same renderer by specifying fields, rules and API endpoints in JSON.</li>
 </ul>
 </ResumeRow>

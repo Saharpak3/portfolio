@@ -22,8 +22,8 @@ const projects=[
  ['Miad Molaie','miadmolaie.com',t('طراحی سایت آموزش ریاضی برای دسترسی به دوره‌های ویدیویی و کلاس‌ها','Designed a math education website for students to explore video courses and classes')],
  ['Pigchem','pigchem.com',t('طراحی و اجرای وب‌سایت پیگچم','Designed and built the Pigchem website')],
  ['Soraya Bahadori','sorayabahadori.vercel.app',t('طراحی و پیاده‌سازی وب‌سایت خانهٔ مد ثریا بهادری','Designed and built the website for the Soraya Bahadori fashion house')],
- ['Factnegar','factnegar.com',t('توسعهٔ کامل فرانت‌اند با React، مدیریت توکن‌ها، کنترل دسترسی و بهینه‌سازی رندر','Built the React frontend, from token management and role-based access to render optimization')],
- ['Nickara','fnccsm.com',t('تبدیل طرح فیگما به صفحات واکنش‌گرا و اتصال به سرویس‌های وب','Built responsive React and Tailwind interfaces from Figma and integrated REST APIs with Axios')]
+ ['Factnegar (Fact-Checking & News Platform)',null,t('پیاده‌سازی فرانت‌اند سامانهٔ خبری با سطوح دسترسی چندلایه شامل کاربر مهمان، کاربر احراز هویت‌شده، ناشر و سردبیر برای بررسی شایعات، راستی‌آزمایی صحت اخبار و مدیریت انتشار.','Built the frontend for a news and verification system with role-aware workflows across public visitors, authenticated users, publishers, and editors for reviewing rumors, verifying claims, and publishing.')],
+ ['Nickara (Election Platform)',null,t('طراحی و پیاده‌سازی کامل فرانت‌اند یک پلتفرم انتخاباتی با چهار نقش (رأی‌دهنده، کاندید، مدیریت و ناظر). پیاده‌سازی جریان‌های سهمیه‌بندی مجامع بر اساس شهر، جنسیت یا گروه‌هایی مثل هیئت‌علمی، انتخابات استانی، محدودیت حداقل و حداکثر رأی (کلی و گروهی)، بازه‌های زمانی رأی‌گیری، ارسال رزومه و اصلاح آن با چت لحظه‌ای مبتنی بر WebSocket، و نمایش نتایج با سطوح دسترسی قابل‌تنظیم (زنده برای ناظر، عمومی یا محدود به مدیریت و ناظر پس از پایان).','Designed and implemented the full frontend for a four-role election system (voter, candidate, admin, observer). Built flows for assembly quotas by city, gender, or cohorts such as faculty, provincial elections, min/max vote rules (overall and per group), voting windows, WebSocket-based candidate resume review and revision messaging, and configurable result visibility (live for observers, public, or restricted to admin and observers after close).')]
 ]
 return <>
 <div id="world" aria-hidden="true"></div><div className="shade"></div>
@@ -55,16 +55,17 @@ return <>
 <div className="cv">{name} <small>{role}</small><p dir="ltr">{phone} · {mail} · github.com/Saharpak3 · Tehran, Iran</p></div>
 <div className="chapter-slot"><section id="work" className="chapter"><h2>{t('پروژه‌های منتخب','Selected projects')}</h2>
 <div className="project-gallery">
-{projects.map(([title,url,details],i)=><article key={url}>
+{projects.map(([title,url,details],i)=><article key={title}>
  <small>{String(i+1).padStart(2,"0").replace(/\d/g,d=>en?d:"۰۱۲۳۴۵۶۷۸۹"[d])}</small>
- <h3>{en?title:["میعاد مولایی","پیگچم","ثریا بهادری","فکت‌نگار","نیک‌آرا"][i]}</h3><p>{details}</p>
- <a href={"https://"+url} target="_blank" rel="noopener" aria-label={title}><bdi>{url}</bdi>{icon('arrow')}</a>
+ <h3>{en?title:["میعاد مولایی","پیگچم","ثریا بهادری","فکت‌نگار (سامانهٔ راستی‌آزمایی و انتشار خبر)","نیک‌آرا (سامانهٔ جامع انتخابات)"][i]}</h3><p>{details}</p>
+ {url ? <a href={"https://"+url} target="_blank" rel="noopener" aria-label={title}><bdi>{url}</bdi>{icon('arrow')}</a> :
+ <small className="mt-auto pt-3">{t('محصول سازمانی · بدون دسترسی عمومی','Internal product · No public access')}</small>}
  </article>)}
 <article className="featured-project">
  <small>{t('۰۶','06')}</small>
  <h3>{t('وِلارین','Velaryn Airways')}</h3>
  <p>{t('مرکز کنترل پرواز با Next.js و Three.js، شامل کرهٔ زمین با بافت ماهواره‌ای، مسیرهای متحرک، کابین قابل‌چرخش و رزرو آزمایشی','An interactive flight control center built with Next.js and Three.js, with satellite Earth textures, animated routes, a draggable 3D cabin and demo booking')}</p>
- <a href={`${base}/air-parsian/`} target="_blank" rel="noopener" aria-label={t('باز کردن پروژهٔ وِلارین','Open the Velaryn Airways project')}>{t('باز کردن پروژه','Open project')}{icon('arrow')}</a>
+ <a href="https://saharpak3.github.io/portfolio/velaryn/" target="_blank" rel="noopener" aria-label={t('باز کردن پروژهٔ وِلارین','Open the Velaryn Airways project')}>{t('باز کردن پروژه','Open project')}{icon('arrow')}</a>
 </article>
 </div>
 </section></div>
