@@ -219,7 +219,7 @@ body { user-select:auto; touch-action:auto; }
 .board-magnifier::after {content:"";position:absolute;left:calc(50% - 55px);top:calc(50% + 55px);width:13px;height:56px;background:linear-gradient(90deg,#2c1b13,#6f4933,#2e1b14);border:1px solid #a17241;border-radius:4px;transform:translateX(-50%) rotate(45deg);transform-origin:top center;z-index:-1}
 .board-magnifier .detective-camera {transition:none!important}
 .board-portrait {background:#302213}
-.board-portrait img {object-position:55% 60%;transform:scale(1.38);transform-origin:54% 60%}
+.board-portrait img {object-position:center}
 .board-portrait::after {content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 51% 47%,transparent 23%,#37241322 58%,#34201073 100%)}
 .board-portrait .portrait-caption {z-index:1}
 

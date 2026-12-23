@@ -193,7 +193,7 @@ export const EvidenceNodeCard: React.FC<EvidenceNodeCardProps> = ({
               <div className="md:col-span-5 bg-white p-3 pb-5 rounded shadow-polaroid border border-stone-300 transform -rotate-2 hover:rotate-0 transition-transform">
                 <div className="board-portrait aspect-square rounded overflow-hidden relative border border-stone-300">
                   <img
-                    src={base+"/detective/images/sahar-portrait.jpg"}
+                    src={base+"/detective/images/sahar-portrait-sunglasses.jpg"}
                     alt={lang === 'fa' ? 'سحر پاک' : 'Sahar Pak'}
                     className="w-full h-full object-cover"
                   />
