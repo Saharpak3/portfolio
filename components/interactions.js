@@ -46,7 +46,7 @@ function track(){
  links.forEach(a=>a.classList.toggle('active',a.hash==='#'+chapters[current].id))
  count.textContent='0'+(current+1)
  meter.style.setProperty('--progress',(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+'%')
- document.body.classList.toggle('travel',scrollY>innerHeight*.4)
+ document.body.classList.toggle('travel',current!==0||scrollY>innerHeight*.4)
 }
 function scheduleTrack(){if(!frame)frame=requestAnimationFrame(track)}
 function goTo(hash,behavior){

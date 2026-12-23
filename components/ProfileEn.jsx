@@ -2,7 +2,8 @@ import ResumeRow from './ResumeRow'
 export default function ProfileEn(){return <>
 <div className="chapter-slot"><section id="about" className="chapter"><h2>About</h2>
 <p>I build interactive interfaces with <strong>React</strong>, focusing on component architecture and translating designs into polished user experiences. My full-stack project experience includes <strong>Next.js</strong> and <strong>TypeScript</strong> on the frontend and <strong>Python</strong> on the server.</p>
-<p className="story">Inspired by camera movement in 3D games, this portfolio uses <strong>Three.js</strong> to move the camera along a path as you scroll and adjust the viewing angle as you move the pointer.</p></section></div>
+<p className="story">Inspired by camera movement in 3D games, this portfolio uses <strong>Three.js</strong> to move the camera along a path as you scroll and adjust the viewing angle as you move the pointer.</p>
+<a className="next-chapter" href="#experience">Work experience <span aria-hidden="true">↗</span></a></section></div>
 <div className="chapter-slot"><section id="experience" className="chapter"><h2>Experience</h2>
 <ResumeRow title={<> Nick Andish · Frontend Developer </>}>
 <small>January 2025 – February 2026</small>
@@ -36,5 +37,6 @@ export default function ProfileEn(){return <>
 <ResumeRow title={<> Skills & tools </>}>
 <p className="tool-list" dir="ltr"><b>React</b> · <b>Next.js</b> · <b>TypeScript</b> · <b>Three.js</b> · JavaScript · HTML · CSS · Tailwind CSS · Bootstrap · Sass · MUI · Axios · Git · Figma · Postman · Supabase · PostgreSQL · Vercel</p>
 </ResumeRow>
+<a className="next-chapter" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
 </section></div>
 </>}

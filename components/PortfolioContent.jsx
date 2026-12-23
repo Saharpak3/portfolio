@@ -26,7 +26,6 @@ const projects=[
  ['Nickara (Election Platform)',null,t('طراحی و پیاده‌سازی کامل فرانت‌اند یک پلتفرم انتخاباتی با چهار نقش (رأی‌دهنده، کاندید، مدیریت و ناظر). پیاده‌سازی جریان‌های سهمیه‌بندی مجامع بر اساس شهر، جنسیت یا گروه‌هایی مثل هیئت‌علمی، انتخابات استانی، محدودیت حداقل و حداکثر رأی (کلی و گروهی)، بازه‌های زمانی رأی‌گیری، ارسال رزومه و اصلاح آن با چت لحظه‌ای مبتنی بر WebSocket، و نمایش نتایج با سطوح دسترسی قابل‌تنظیم (زنده برای ناظر، عمومی یا محدود به مدیریت و ناظر پس از پایان).','Designed and implemented the full frontend for a four-role election system (voter, candidate, admin, observer). Built flows for assembly quotas by city, gender, or cohorts such as faculty, provincial elections, min/max vote rules (overall and per group), voting windows, WebSocket-based candidate resume review and revision messaging, and configurable result visibility (live for observers, public, or restricted to admin and observers after close).')]
 ]
 return <>
-<div id="world" aria-hidden="true"></div><div className="shade"></div>
 <header>
 <a href="#home" aria-label="Sahar Pak" className="logo"><svg viewBox="0 0 68 42"><path d="M36 6H18C6 6 4 20 16 20h7C36 20 31 36 19 36H3M32 39 43 6h10C68 6 62 24 50 24H38"/></svg></a>
 <nav>{Object.entries(menu).map(([id,label])=><a key={id} href={"#"+id}>{label}</a>)}</nav>
@@ -43,7 +42,7 @@ return <>
 <div className="actions"><a className="primary pill" href="#work">{t('مشاهدهٔ پروژه‌ها','View projects')}{icon('arrow')}</a>
 <a className="resume" href={`${base}/Sahar-Pak-${t('FA','EN')}.pdf`} download>{icon('download')}{t('دانلود رزومه','Download CV')}</a></div>
 </div>
-
+<div className="hero-art" aria-hidden="true"><div id="world"></div></div>
 </div>
 </section></div>
 <aside dir="ltr"><div className="readout"><i></i> SCENE <strong>01</strong> / 05</div><div className="meter"></div></aside>
@@ -55,19 +54,22 @@ return <>
 <div className="cv">{name} <small>{role}</small><p dir="ltr">{phone} · {mail} · github.com/Saharpak3 · Tehran, Iran</p></div>
 <div className="chapter-slot"><section id="work" className="chapter"><h2>{t('پروژه‌های منتخب','Selected projects')}</h2>
 <div className="project-gallery">
-{projects.map(([title,url,details],i)=><article key={title}>
- <small>{String(i+1).padStart(2,"0").replace(/\d/g,d=>en?d:"۰۱۲۳۴۵۶۷۸۹"[d])}</small>
- <h3>{en?title:["میعاد مولایی","پیگچم","ثریا بهادری","فکت‌نگار (سامانهٔ راستی‌آزمایی و انتشار خبر)","نیک‌آرا (سامانهٔ جامع انتخابات)"][i]}</h3><p>{details}</p>
- {url ? <a href={"https://"+url} target="_blank" rel="noopener" aria-label={title}><bdi>{url}</bdi>{icon('arrow')}</a> :
- <small className="mt-auto pt-3">{t('محصول سازمانی · بدون دسترسی عمومی','Internal product · No public access')}</small>}
- </article>)}
 <article className="featured-project">
- <small>{t('۰۶','06')}</small>
+ <div className="project-visual"><img src={`${base}/velaryn-study.webp`} alt="" loading="lazy" decoding="async" /></div>
+ <div className="project-feature-copy">
  <h3>{t('وِلارین','Velaryn Airways')}</h3>
  <p>{t('مرکز کنترل پرواز با Next.js و Three.js، شامل کرهٔ زمین با بافت ماهواره‌ای، مسیرهای متحرک، کابین قابل‌چرخش و رزرو آزمایشی','An interactive flight control center built with Next.js and Three.js, with satellite Earth textures, animated routes, a draggable 3D cabin and demo booking')}</p>
  <a href="https://saharpak3.github.io/portfolio/velaryn/" target="_blank" rel="noopener" aria-label={t('باز کردن پروژهٔ وِلارین','Open the Velaryn Airways project')}>{t('باز کردن پروژه','Open project')}{icon('arrow')}</a>
+ </div>
 </article>
+{projects.map(([title,url,details],i)=><article key={title}>
+ <h3>{en?title:["میعاد مولایی","پیگچم","ثریا بهادری","فکت‌نگار (سامانهٔ راستی‌آزمایی و انتشار خبر)","نیک‌آرا (سامانهٔ جامع انتخابات)"][i]}</h3>
+ {url ? <p>{details}</p> : <details><summary>{t('جزئیات پروژه','Project details')}</summary><p>{details}</p></details>}
+ {url ? <a href={"https://"+url} target="_blank" rel="noopener" aria-label={title}><bdi>{url}</bdi>{icon('arrow')}</a> :
+ <small className="mt-auto pt-3">{t('محصول سازمانی · بدون دسترسی عمومی','Internal product · No public access')}</small>}
+ </article>)}
 </div>
+<a className="next-chapter" href="#about">{t('دربارهٔ من','About me')}{icon('arrow')}</a>
 </section></div>
 {en?<ProfileEn/>:<ProfileFa/>}
 <div className="chapter-slot"><footer id="contact">
