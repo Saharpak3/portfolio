@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-persian: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-typewriter: 'Special Elite', 'Courier Prime', Courier, monospace;
+    --font-case: 'Courier Prime', Courier, monospace;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #120e0b;
+    color: #26211c;
+    font-family: var(--font-persian);
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+  }
+
+  /* Custom scrollbar hiding */
+  ::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.font-typewriter {
+  font-family: var(--font-typewriter);
+}
+
+.font-persian {
+  font-family: var(--font-persian);
+}
+
+.font-case {
+  font-family: var(--font-case);
+}
+
+/* Corkboard and detective paper textures */
+.bg-cork {
+  background-color: #1f1610;
+  background-image:
+    radial-gradient(#2d2117 15%, transparent 16%),
+    radial-gradient(#2a1e15 15%, transparent 16%);
+  background-size: 60px 60px;
+  background-position: 0 0, 30px 30px;
+}
+
+.bg-aged-paper {
+  background-color: #f7f1e1;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(212, 185, 150, 0.18) 0%, transparent 40%),
+    radial-gradient(circle at 85% 70%, rgba(188, 148, 100, 0.15) 0%, transparent 45%),
+    linear-gradient(to right, rgba(230, 215, 185, 0.3) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(230, 215, 185, 0.3) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+.bg-blueprint {
+  background-color: #0c1c2e;
+  background-image:
+    linear-gradient(rgba(45, 95, 145, 0.25) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 95, 145, 0.25) 1px, transparent 1px),
+    linear-gradient(rgba(45, 95, 145, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 95, 145, 0.1) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+}
+
+/* Paper shadows and folds */
+.shadow-paper {
+  box-shadow:
+    0 1px 3px rgba(0,0,0,0.12),
+    0 8px 24px -4px rgba(40, 25, 15, 0.25),
+    0 20px 40px -8px rgba(0, 0, 0, 0.35);
+}
+
+.shadow-polaroid {
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.15),
+    0 12px 28px -4px rgba(0, 0, 0, 0.3),
+    0 2px 4px rgba(0,0,0,0.08);
+}
+
+.shadow-pin {
+  filter: drop-shadow(2px 6px 4px rgba(0, 0, 0, 0.45));
+}
+
+/* Masking Tape effect */
+.masking-tape {
+  background: rgba(245, 230, 195, 0.72);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+  backdrop-filter: blur(1px);
+  border-left: 1px dashed rgba(180, 150, 110, 0.4);
+  border-right: 1px dashed rgba(180, 150, 110, 0.4);
+}
+
+/* Detective Stamp */
+.stamp {
+  border: 3px solid currentColor;
+  border-radius: 4px;
+  text-transform: uppercase;
+  font-family: var(--font-typewriter);
+  letter-spacing: 0.12em;
+  mask-image: radial-gradient(circle, black 80%, rgba(0,0,0,0.4) 100%);
+}
+
+.stamp-red {
+  color: #b91c1c;
+  border-color: #b91c1c;
+  background: rgba(239, 68, 68, 0.06);
+}
+
+.stamp-green {
+  color: #15803d;
+  border-color: #15803d;
+  background: rgba(34, 197, 94, 0.06);
+}
+
+.stamp-amber {
+  color: #b45309;
+  border-color: #b45309;
+  background: rgba(245, 158, 11, 0.06);
+}
+
+/* Red String Glow */
+.red-yarn {
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+
+.red-yarn-active {
+  filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.8)) drop-shadow(0 3px 5px rgba(0, 0, 0, 0.4));
+}
+
+/* Subtle coffee ring */
+.coffee-stain {
+  border: 6px solid rgba(133, 85, 45, 0.12);
+  border-radius: 50%;
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+/* 3D Perspective container */
+.perspective-stage {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Smooth motion for paper navigation */
+.board-transition {
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.board-transition-fast {
+  transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes pulse-yarn {
+  0%, 100% {
+    stroke-opacity: 0.85;
+    stroke-width: 3.2px;
+  }
+  50% {
+    stroke-opacity: 1;
+    stroke-width: 4.2px;
+  }
+}
+
+.animate-pulse-yarn {
+  animation: pulse-yarn 2.4s ease-in-out infinite;
+}
+
+@keyframes float-dust {
+  0% { transform: translateY(0px) translateX(0px); opacity: 0.2; }
+  50% { transform: translateY(-15px) translateX(8px); opacity: 0.6; }
+  100% { transform: translateY(0px) translateX(0px); opacity: 0.2; }
+}
+
+.animate-dust {
+  animation: float-dust 8s ease-in-out infinite;
+}
+
+
+/* Preserve the exported board proportion on wide screens. On small screens each
+   evidence sheet gets a readable width and a native scrolling viewport. */
+body { user-select:auto; touch-action:auto; }
+.detective-stage { position:relative; isolation:isolate; width:100%; height:100dvh; overflow:hidden; }
+.board-frame { position:absolute; inset:0; z-index:20; border:14px solid #22160d; pointer-events:none; box-shadow:inset 0 0 110px #100905c9; }
+.detective-camera {position:absolute;inset:0 auto auto 0;width:3800px;height:3200px;transform-origin:0 0;transform-style:preserve-3d}
+.detective-paper {position:relative;width:100%;height:100%;border:24px solid #3a2618;background-color:#e8dec8;background-image:radial-gradient(circle at 16% 25%,#b4825030,transparent 42%),radial-gradient(circle at 78% 75%,#8c5a5035,transparent 44%),linear-gradient(to right,#a0785028 1px,transparent 1px),linear-gradient(to bottom,#a0785028 1px,transparent 1px);background-size:auto,auto,60px 60px,60px 60px}
+.board-node {position:absolute;z-index:20;transform:translate(-50%,-50%);cursor:pointer}
+.board-node-active {z-index:21;cursor:auto;transform:translate(-50%,-50%)}
+.detective-stage :is(button,a,select,textarea,input):focus-visible {outline:2px solid #b91c1c;outline-offset:3px}
+.detective-compact {overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+.detective-compact .board-frame {position:fixed;border-width:5px}
+.board-mobile-head,.board-mobile-nav {position:sticky;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1a120c;color:#fef3c7;border-color:#78350f;padding:10px max(10px,env(safe-area-inset-left))}
+.board-mobile-head {top:0;border-bottom:1px solid #78350f}
+.board-mobile-nav {bottom:0;border-top:1px solid #78350f}
+.board-mobile-head select {flex:1;min-width:0;text-overflow:ellipsis}
+.board-mobile-head :is(button,select),.board-mobile-nav button {min-height:44px;background:#392519;border:1px solid #865127;border-radius:6px;padding:4px 9px;font-size:13px}
+.board-mobile-nav button:disabled {opacity:.45}
+.board-mobile-card {max-width:740px;margin:0 auto;padding:24px 12px 30px}
+.board-mobile-card [id^="evidence-node-"] {width:100%;transform:none!important;scale:1;overflow-wrap:anywhere;padding:16px}
+.board-mobile-card [id^="evidence-node-"] > div:first-of-type {min-width:0}
+.board-mobile-card :is(img,svg) {max-width:100%}
+.board-mobile-card :is(input,textarea) {width:100%;min-width:0}
+.detective-stage [role="dialog"] {max-height:calc(100dvh - 26px);overscroll-behavior:contain}
+@media (prefers-reduced-motion:reduce) {
+  .detective-stage *, .detective-stage *::before,.detective-stage *::after {animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .board-node-active {transform:translate(-50%,-50%)}
+}
+.board-magnifier {position:fixed;z-index:40;width:168px;height:168px;transform:translate(-50%,-50%);pointer-events:none;border:5px solid #ab7941;border-radius:50%;box-shadow:0 6px 22px #1a0d08a6}
+.board-magnifier-glass {position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:#24170d;isolation:isolate}
+.board-magnifier-glass::after {content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 12px #67421b66;pointer-events:none;z-index:25}
+.board-magnifier::after {content:"";position:absolute;left:calc(50% - 55px);top:calc(50% + 55px);width:13px;height:56px;background:linear-gradient(90deg,#2c1b13,#6f4933,#2e1b14);border:1px solid #a17241;border-radius:4px;transform:translateX(-50%) rotate(45deg);transform-origin:top center;z-index:-1}
+.board-magnifier .detective-camera {transition:none!important}
+.board-portrait {background:#302213}
+.board-portrait img {object-position:55% 60%;transform:scale(1.38);transform-origin:54% 60%}
+.board-portrait::after {content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 51% 47%,transparent 23%,#37241322 58%,#34201073 100%)}
+.board-portrait .portrait-caption {z-index:1}
+
+.evidence-sheet {overflow-wrap:anywhere}
+.evidence-heading {display:flex;flex-wrap:wrap;gap:12px}
+.evidence-heading > div:first-child {flex:1 1 190px;min-width:0}
+.evidence-heading > div > span:first-child {flex-shrink:0;white-space:nowrap}
+.evidence-heading > div:last-child {max-width:100%}
+.evidence-sheet[dir="rtl"] .font-typewriter {letter-spacing:normal}
+.evidence-sheet :is(button,input,textarea) {min-width:0}
+.evidence-sheet button {min-height:40px}
+.evidence-sheet a {overflow-wrap:anywhere}
+.contact-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
+.contact-grid > * {min-width:0}
+.skill-inventory {display:flex;flex-wrap:wrap;gap:8px}
+.skill-tabs {display:flex;flex-wrap:wrap;gap:6px}
+.skill-tabs button {min-width:44px}
+.board-scroll {overscroll-behavior:contain}
+.board-hud > .fixed.bottom-3 {pointer-events:none}
+.board-hud > .fixed.bottom-3 > * {pointer-events:auto}

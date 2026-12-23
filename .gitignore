@@ -10,3 +10,5 @@ EN.png
 out/
 
 *.tsbuildinfo
+
+!public/detective/images/*.jpg
