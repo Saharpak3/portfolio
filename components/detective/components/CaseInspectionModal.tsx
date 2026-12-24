@@ -67,7 +67,7 @@ export const CaseInspectionModal: React.FC<CaseInspectionModalProps> = ({
               {project.caseBadge}
             </span>
             <span className="font-typewriter text-xs sm:text-sm text-stone-600 font-semibold tracking-wider">
-              {lang === 'fa' ? 'پروندهٔ مستندات فنی و شواهد' : 'CLASSIFIED CASE DOSSIER'}
+              {lang === 'fa' ? 'جزئیات پروژه' : 'Project details'}
             </span>
           </div>
 
@@ -105,8 +105,8 @@ export const CaseInspectionModal: React.FC<CaseInspectionModalProps> = ({
           >
             {project.isConfidential
               ? lang === 'fa'
-                ? 'سازمانی — فوق محرمانه'
-                : 'ENTERPRISE RESTRICTED'
+                ? 'پروژهٔ سازمانی'
+                : 'Internal project'
               : lang === 'fa'
               ? 'تأییدشده و فعال'
               : 'VERIFIED & DEPLOYED'}
@@ -123,7 +123,7 @@ export const CaseInspectionModal: React.FC<CaseInspectionModalProps> = ({
           {project.isConfidential && (
             <div className="absolute top-3 right-3 bg-red-900/90 text-red-100 text-xs px-3 py-1 rounded flex items-center gap-1.5 font-typewriter font-semibold shadow backdrop-blur-sm">
               <ShieldAlert className="w-4 h-4 text-amber-300" />
-              {lang === 'fa' ? 'محصول سازمان' : 'RESTRICTED ACCESS'}
+              {lang === 'fa' ? 'پروژهٔ سازمانی' : 'Internal project'}
             </div>
           )}
         </div>}
@@ -141,7 +141,7 @@ export const CaseInspectionModal: React.FC<CaseInspectionModalProps> = ({
             <div className="bg-stone-200/60 rounded p-4 border border-stone-300">
               <h4 className="font-typewriter text-xs uppercase text-stone-700 font-bold tracking-wider mb-2 flex items-center gap-2">
                 <FileText className="w-4 h-4 text-amber-800" />
-                {lang === 'fa' ? 'یافته‌های فنی و خروجی‌ها:' : 'KEY FORENSIC METRICS:'}
+                {lang === 'fa' ? 'نکات برجسته' : 'Highlights'}
               </h4>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
                 {project.metrics.map((metric, i) => (
@@ -166,7 +166,7 @@ export const CaseInspectionModal: React.FC<CaseInspectionModalProps> = ({
         {/* Tech Weapons & Stack Tags */}
         <div className="mb-6">
           <h4 className="font-typewriter text-xs uppercase text-stone-600 font-bold tracking-wider mb-2">
-            {lang === 'fa' ? 'فناوری‌های به‌کاررفته در صحنه:' : 'TECH WEAPONS IDENTIFIED:'}
+            {lang === 'fa' ? 'فناوری‌های به‌کاررفته' : 'Built with'}
           </h4>
           <div className="flex flex-wrap gap-2">
             {project.tags.map((tag) => (

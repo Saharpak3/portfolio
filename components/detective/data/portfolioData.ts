@@ -16,8 +16,8 @@ export const EVIDENCE_NODES: EvidenceNode[] = [
     category: 'case_file',
     clueCode: 'CLUE-00',
     stampText: {
-      fa: 'محرمانه — برای بازبینی',
-      en: 'CLASSIFIED DOSSIER',
+      fa: 'معرفی',
+      en: 'Profile',
     },
     stampColor: 'red',
     x: 480,
@@ -26,8 +26,8 @@ export const EVIDENCE_NODES: EvidenceNode[] = [
     pinnedBy: 'red-pin',
     arrowToNext: {
       label: {
-        fa: 'بررسی هویت و مشخصات مظنون ➔',
-        en: 'INVESTIGATE SUSPECT PROFILE ➔',
+        fa: 'معرفی سحر پاک ➔',
+        en: 'About Sahar Pak ➔',
       },
       direction: 'right',
     },
@@ -56,8 +56,8 @@ export const EVIDENCE_NODES: EvidenceNode[] = [
     pinnedBy: 'clip',
     arrowToNext: {
       label: {
-        fa: 'سلاح‌ها و ابزارهای فنی ➔',
-        en: 'FORENSIC TOOLS & TECH ARSENAL ➔',
+        fa: 'مهارت‌ها ➔',
+        en: 'Skills ➔',
       },
       direction: 'right',
     },
@@ -66,8 +66,8 @@ export const EVIDENCE_NODES: EvidenceNode[] = [
     id: 'weapons',
     index: 2,
     title: {
-      fa: 'سلاح‌های توسعه و ابزارها',
-      en: 'WEAPONS OF CHOICE & SKILLS',
+      fa: 'مهارت‌ها',
+      en: 'Skills',
     },
     subtitle: {
       fa: 'جعبه‌ابزار تخصصی برای حل معماهای وب',
@@ -76,8 +76,8 @@ export const EVIDENCE_NODES: EvidenceNode[] = [
     category: 'weapons',
     clueCode: 'CLUE-02',
     stampText: {
-      fa: 'تأیید مهارت‌های فنی',
-      en: 'BALLISTICS VERIFIED',
+      fa: 'مهارت‌ها',
+      en: 'Skills',
     },
     stampColor: 'green',
     x: 2580,
@@ -106,8 +106,8 @@ export const EVIDENCE_NODES: EvidenceNode[] = [
     category: 'velaryn',
     clueCode: 'CLUE-03',
     stampText: {
-      fa: 'حل‌شده: شاهکار سه‌بعدی',
-      en: 'CASE SOLVED: 3D HERO',
+      fa: 'پروژهٔ نمایشی',
+      en: 'Concept project',
     },
     stampColor: 'green',
     x: 2620,
@@ -136,8 +136,8 @@ export const EVIDENCE_NODES: EvidenceNode[] = [
     category: 'enterprise',
     clueCode: 'CLUE-04',
     stampText: {
-      fa: 'فوق محرمانه سازمانی',
-      en: 'TOP SECRET ENTERPRISE',
+      fa: 'پروژهٔ سازمانی',
+      en: 'Internal project',
     },
     stampColor: 'red',
     x: 1480,
@@ -196,8 +196,8 @@ export const EVIDENCE_NODES: EvidenceNode[] = [
     category: 'experience',
     clueCode: 'CLUE-06',
     stampText: {
-      fa: 'سوابق کاری مستند و تأییدشده',
-      en: 'VERIFIED CREDENTIALS',
+      fa: 'سوابق',
+      en: 'Experience',
     },
     stampColor: 'amber',
     x: 500,
@@ -226,8 +226,8 @@ export const EVIDENCE_NODES: EvidenceNode[] = [
     category: 'education',
     clueCode: 'CLUE-07',
     stampText: {
-      fa: 'مدرک رسمی معتبر',
-      en: 'ACADEMIC DECREE',
+      fa: 'تحصیلات',
+      en: 'Education',
     },
     stampColor: 'green',
     x: 1500,

@@ -203,7 +203,7 @@ export const EvidenceNodeCard: React.FC<EvidenceNodeCardProps> = ({
                 </div>
                 <div className="mt-2 text-center">
                   <span className="font-typewriter text-xs font-bold text-stone-800 uppercase tracking-widest block">
-                    {lang === 'fa' ? 'مظنون: سحر پاک' : 'SUSPECT: SAHAR PAK'}
+                    {lang === 'fa' ? 'سحر پاک' : 'Sahar Pak'}
                   </span>
                   <span className="text-[11px] text-stone-500 font-typewriter">
                     {lang === 'fa' ? 'مهندس فرانت‌اند و وب سه‌بعدی' : 'Frontend & 3D Web Engineer'}
@@ -281,7 +281,7 @@ export const EvidenceNodeCard: React.FC<EvidenceNodeCardProps> = ({
           <div className="space-y-4">
             <div className="skill-inventory items-center justify-between border-b border-stone-300 pb-2">
               <span className="text-xs font-typewriter text-stone-600 font-bold uppercase">
-                {lang === 'fa' ? 'فهرست سلاح‌های برنامه‌نویسی و کالیبر فنی:' : 'BALLISTICS & TECH INVENTORY:'}
+                {lang === 'fa' ? 'مهارت‌ها' : 'Skills'}
               </span>
 
               {/* Category Filter Tabs */}
@@ -638,7 +638,7 @@ export const EvidenceNodeCard: React.FC<EvidenceNodeCardProps> = ({
                 <div className="flex items-center justify-between text-stone-600 text-xs mb-1">
                   <span className="flex items-center gap-1 font-typewriter">
                     <Phone className="w-3.5 h-3.5 text-red-700" />
-                    {lang === 'fa' ? 'تلفن تماس' : 'TELEGRAPH LINE'}
+                    {lang === 'fa' ? 'تلفن' : 'Phone'}
                   </span>
                   <Copy className="w-3 h-3" />
                 </div>
@@ -661,7 +661,7 @@ export const EvidenceNodeCard: React.FC<EvidenceNodeCardProps> = ({
                 <div className="flex items-center justify-between text-stone-600 text-xs mb-1">
                   <span className="flex items-center gap-1 font-typewriter">
                     <Mail className="w-3.5 h-3.5 text-red-700" />
-                    {lang === 'fa' ? 'ایمیل مستقیم' : 'SECURE EMAIL'}
+                    {lang === 'fa' ? 'ایمیل' : 'Email'}
                   </span>
                   <Copy className="w-3 h-3" />
                 </div>
@@ -738,7 +738,7 @@ export const EvidenceNodeCard: React.FC<EvidenceNodeCardProps> = ({
                   className="flex items-center gap-1.5 px-4 py-2 bg-stone-900 hover:bg-stone-800 text-amber-200 text-xs font-bold font-typewriter rounded shadow cursor-pointer transition-colors"
                 >
                   <Send className="w-3.5 h-3.5" />
-                  <span>{lang === 'fa' ? 'مخابره پیام' : 'TRANSMIT DISPATCH'}</span>
+                  <span>{lang === 'fa' ? 'ارسال' : 'Send'}</span>
                 </button>
 
                 {formSubmitted && (
