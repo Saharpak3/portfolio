@@ -12,3 +12,4 @@ out/
 *.tsbuildinfo
 
 !public/detective/images/*.jpg
+!public/creative-assets/*.jpg

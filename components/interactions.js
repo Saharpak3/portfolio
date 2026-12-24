@@ -11,6 +11,7 @@ clock()
 const timer=setInterval(clock,10000)
 const main=document.querySelector('main')
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
+const narrow=matchMedia('(max-width: 760px)')
 const slots=[...main.querySelectorAll('.chapter-slot')]
 const chapters=slots.map(slot=>slot.firstElementChild)
 const links=[...document.querySelectorAll('nav a')]
@@ -21,7 +22,7 @@ let frame=0
 let tail=1
 const clamp=n=>Math.min(1,Math.max(0,n))
 function measure(){
- main.classList.toggle('chapter-motion',!motion.matches)
+ main.classList.toggle('chapter-motion',!motion.matches&&!narrow.matches)
  tail=parseFloat(getComputedStyle(slots[0],'::after').height)||1
  chapters.forEach(panel=>panel.style.setProperty('--chapter-top',Math.min(0,innerHeight-panel.offsetHeight)+'px'))
  scheduleTrack()
@@ -29,9 +30,10 @@ function measure(){
 function track(){
  frame=0
  const tops=slots.map(slot=>slot.getBoundingClientRect().top)
- const settled=Math.max(0,tops.findLastIndex(top=>top<=(motion.matches?innerHeight*.48:1)))
+ const staged=!motion.matches&&!narrow.matches
+ const settled=Math.max(0,tops.findLastIndex(top=>top<=(staged?1:innerHeight*.48)))
  current=settled
- if(!motion.matches){
+ if(staged){
    const remaining=(tops[settled+1]??Infinity)/tail
    const outgoing=clamp((remaining-.50)/.35)
    const incoming=clamp((.50-remaining)/.50)

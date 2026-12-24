@@ -56,7 +56,7 @@ export default function App({ lang }: { lang: Language }) {
   }, []);
   const next = () => select(index + 1);
   const previous = () => select(index - 1);
-  const changeLang = () => location.assign(base + (fa ? '/en/' : '/') + location.hash);
+  const changeLang = () => location.assign(base + (fa ? '/detective/en/' : '/detective/') + location.hash);
   async function toggleMusic() {
     const player = audio.current;
     if (!player) return;
