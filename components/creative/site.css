@@ -1455,16 +1455,25 @@
     padding-block: 20px;
   }
   .creative-site .job-heading {
-    display: block;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 38px;
+    column-gap: 12px;
+    align-items: start;
   }
   .creative-site .job-employer {
     font-size: 23px;
     display: block;
+    min-width: 0;
+  }
+  .creative-site .job-dates {
+    grid-column: 1;
+    margin-inline-start: 0;
   }
   .creative-site .job-toggle {
-    position: absolute;
-    inset-inline-end: 0;
-    top: 22px;
+    position: static;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
   }
   .creative-site .job-role {
     margin-block: 12px 5px;

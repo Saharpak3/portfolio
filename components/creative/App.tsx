@@ -3,7 +3,7 @@ import { MotionConfig, motion } from 'framer-motion'
 import { ArrowDownRight, ArrowUp, ArrowUpRight, Check, Copy, Download, MapPin, Plus } from 'lucide-react'
 import Header from './Header'
 import Projects from './Projects'
-import MonogramScene from './MonogramScene'
+// import MonogramScene from './MonogramScene'
 import { asset, contact, portfolio, type Language, type Portfolio } from './portfolio'
 
 type SectionProps = { content: Portfolio }
@@ -51,7 +51,7 @@ function Hero({ content }: SectionProps) {
             </a>
           </div>
         </motion.div>
-        <MonogramScene t={t} />
+        {/* <MonogramScene t={t} /> */}
       </div>
     </section>
   )
