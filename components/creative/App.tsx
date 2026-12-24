@@ -52,6 +52,7 @@ function Hero({ content }: SectionProps) {
           </div>
         </motion.div>
         {/* <MonogramScene t={t} /> */}
+        <div className="monogram-stage is-spacer" aria-hidden="true" />
       </div>
     </section>
   )

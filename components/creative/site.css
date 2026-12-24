@@ -436,6 +436,10 @@
   gap: clamp(12px, 1.12vw, 20px);
 }
 
+.creative-site .monogram-stage.is-spacer {
+  pointer-events: none;
+  cursor: default;
+}
 .creative-site .monogram-stage {
   touch-action: pan-y pinch-zoom;
   background: transparent;
