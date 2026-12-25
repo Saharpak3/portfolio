@@ -176,7 +176,8 @@ export const EvidenceNodeCard: React.FC<EvidenceNodeCardProps> = ({
 
             {/* Quick Contact Barcode snippet */}
             <div className="pt-2 border-t border-dashed border-stone-400 flex items-center justify-between text-xs text-stone-600 font-typewriter">
-              <span>TEL: +98 910 818 2616</span>
+              {/* <span>TEL: +98 910 818 2616</span> */}
+              <span>TELEGRAM: @sahar_crd</span>
               <span>EMAIL: saharpak3@gmail.com</span>
             </div>
           </div>

@@ -7,7 +7,8 @@ export type Language = 'en' | 'fa'
 
 export const contact = {
   email: 'saharpak3@gmail.com',
-  phone: '+98 910 818 2616',
+  // phone: '+98 910 818 2616',
+  telegram:'@sahar_crd',
   github: 'https://github.com/Saharpak3',
 }
 

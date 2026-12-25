@@ -225,8 +225,8 @@ function Contact({ content }: SectionProps) {
               <MapPin size={18} />
               {location}
             </span>
-            <a className="link-action" href={`tel:${contact.phone.replace(/ /g, '')}`}>
-              <span dir="ltr">{contact.phone}</span>
+            <a className="link-action" href={`https://t.me/${contact.telegram.replace(/[@ ]/g, '')}`}>
+              <span dir="ltr">{contact.telegram}</span>
               <ArrowUpRight size={18} />
             </a>
             <a className="link-action" href={contact.github} target="_blank" rel="noreferrer">
