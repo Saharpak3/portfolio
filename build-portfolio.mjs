@@ -27,7 +27,7 @@ if (!existsSync(path.join(airline, 'node_modules', 'next', 'package.json'))) {
 
 run(process.execPath, [next(airline), 'build', '--webpack'], airline, {
   ...process.env,
-  AIR_PARSIAN_BASE_PATH: github ? '/portfolio/air-parsian' : '/air-parsian',
+  AIR_PARSIAN_BASE_PATH: github ? '/portfolio/velaryn' : '/velaryn',
 })
 
 run(process.execPath, [next(root), 'build', '--webpack'], root, {
@@ -35,4 +35,4 @@ run(process.execPath, [next(root), 'build', '--webpack'], root, {
   PORTFOLIO_BUILD_TARGET: target,
 })
 
-cpSync(path.join(airline, 'out'), path.join(root, 'out', 'air-parsian'), { recursive: true })
+cpSync(path.join(airline, 'out'), path.join(root, 'out', 'velaryn'), { recursive: true })

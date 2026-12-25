@@ -1587,8 +1587,20 @@
     font-size: 12px;
   }
 }
-body:has(.creative-site) {overflow:auto;background:white}
-html:has(.creative-site) {scroll-padding-top:76px;scroll-behavior:smooth}
+body:has(.creative-site) {
+  overflow: visible;
+  overflow-x: clip;
+  background: white;
+  color: #111112;
+  touch-action: auto;
+  user-select: auto;
+  -webkit-user-select: auto;
+}
+html:has(.creative-site) {
+  scroll-padding-top: 76px;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
 .creative-site .text-project-overview {grid-template-columns:1fr}
 .creative-site .project-list .text-project {grid-template-columns:1fr auto}
 .creative-site .real-project-image img {object-position:center top}

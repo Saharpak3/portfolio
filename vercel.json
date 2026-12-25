@@ -2,5 +2,17 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "buildCommand": "npm run build",
-  "outputDirectory": "out"
+  "outputDirectory": "out",
+  "redirects": [
+    {
+      "source": "/air-parsian/",
+      "destination": "/velaryn/",
+      "permanent": true
+    },
+    {
+      "source": "/air-parsian/:path*",
+      "destination": "/velaryn/:path*",
+      "permanent": true
+    }
+  ]
 }
