@@ -593,6 +593,7 @@ export const CONTACT_DETAILS = {
     en: 'Sahar Pak',
   },
   phone: '+989108182616',
+  telegram:'@sahar_crd',
   email: 'saharpak3@gmail.com',
   github: 'https://github.com/Saharpak3',
   githubHandle: 'github.com/Saharpak3',

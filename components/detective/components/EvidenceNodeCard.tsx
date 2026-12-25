@@ -639,12 +639,14 @@ export const EvidenceNodeCard: React.FC<EvidenceNodeCardProps> = ({
                 <div className="flex items-center justify-between text-stone-600 text-xs mb-1">
                   <span className="flex items-center gap-1 font-typewriter">
                     <Phone className="w-3.5 h-3.5 text-red-700" />
-                    {lang === 'fa' ? 'تلفن' : 'Phone'}
+                    {/* {lang === 'fa' ? 'تلفن' : 'Phone'} */}
+                    {lang === 'fa' ? 'تلگرام' : 'Telegram'}
                   </span>
                   <Copy className="w-3 h-3" />
                 </div>
                 <div className="font-typewriter font-bold text-xs sm:text-sm text-stone-900" dir="ltr">
-                  {CONTACT_DETAILS.phone}
+                  {/* {CONTACT_DETAILS.phone} */}
+                  {CONTACT_DETAILS.telegram}
                 </div>
                 {copiedPhone && (
                   <span className="text-[10px] text-emerald-700 font-bold block mt-0.5">

@@ -74,7 +74,7 @@ return <>
 {en?<ProfileEn/>:<ProfileFa/>}
 <div className="chapter-slot"><footer id="contact">
  <h2>{t('ارتباط و همکاری','Let’s talk')}</h2>
- <p>{t('برای پیشنهاد همکاری یا بررسی یک پروژهٔ طراحی و توسعهٔ وب، می‌توانید از طریق ایمیل یا تلفن با من در ارتباط باشید.','Have a project in mind, an opening on your team or a question about my work? Send me a note.')}</p>
+ <p>{t('برای پیشنهاد همکاری یا بررسی یک پروژهٔ طراحی و توسعهٔ وب، می‌توانید از طریق ایمیل یا تلگرام با من در ارتباط باشید.','Have a project in mind, an opening on your team or a question about my work? Send me a note.')}</p>
  <a href={`tel:${phone}`} dir="ltr">{phone}</a>
  <a href={`mailto:${mail}`}>{mail}{icon('arrow')}</a>
  <a href={git}>GitHub{icon('arrow')}</a>
