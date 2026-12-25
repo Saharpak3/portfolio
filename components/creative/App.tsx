@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { MotionConfig, motion } from 'framer-motion'
+import { MotionConfig, motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowDownRight, ArrowUp, ArrowUpRight, Check, Copy, Download, MapPin, Plus } from 'lucide-react'
 import Header from './Header'
 import Projects from './Projects'
@@ -10,17 +10,30 @@ type SectionProps = { content: Portfolio }
 
 function Hero({ content }: SectionProps) {
   const { t, name, role, cv } = content
+  const { scrollY } = useScroll()
+  const copyY = useTransform(scrollY, [0, 560], [0, -34])
+  const copyScale = useTransform(scrollY, [0, 560], [1, 0.96])
+  const copyOpacity = useTransform(scrollY, [0, 480], [1, 0.55])
+  const bgY = useTransform(scrollY, [0, 600], [0, 38])
+  const bgScale = useTransform(scrollY, [0, 600], [1, 1.05])
+  const scrimOpacity = useTransform(scrollY, [0, 520], [0, 0.24])
+
   return (
     <section className="hero" id="home" aria-labelledby="name">
-      <img
-        className="landscape"
-        src={asset("alpine.webp")}
-        fetchPriority="high"
-        alt=""
-        width="2130"
-        height="926"
-      />
-      <div className="wrap hero-inner relative flex items-center">
+      <motion.div className="landscape-wrap" style={{ y: bgY, scale: bgScale }} aria-hidden="true">
+        <img
+          className="landscape"
+          src={asset("alpine.webp")}
+          fetchPriority="high"
+          alt=""
+          width="2130"
+          height="926"
+        />
+      </motion.div>
+      <motion.div
+        className="wrap hero-inner relative flex items-center"
+        style={{ y: copyY, scale: copyScale, opacity: copyOpacity }}
+      >
         <motion.div
           className="hero-copy"
           initial={{ y: 12, opacity: 0.75 }}
@@ -53,7 +66,8 @@ function Hero({ content }: SectionProps) {
         </motion.div>
         {/* <MonogramScene t={t} /> */}
         <div className="monogram-stage is-spacer" aria-hidden="true" />
-      </div>
+      </motion.div>
+      <motion.div className="hero-scrim" style={{ opacity: scrimOpacity }} aria-hidden="true" />
     </section>
   )
 }

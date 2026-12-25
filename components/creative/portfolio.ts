@@ -45,22 +45,22 @@ export function portfolio(language: Language) {
         screenshot: screenshots[slug],
       }
     })
-  // projects.splice(2, 0, {
-  //   slug: 'interactive-portfolio',
-  //   title: t('Interactive Portfolio', 'پورتفولیوی تعاملی'),
-  //   category: t('Interactive web experience', 'تجربهٔ تعاملی وب'),
-  //   summary: t(
-  //     'A bilingual portfolio that presents projects and professional experience on an interactive board.',
-  //     'پورتفولیویی دوزبانه که پروژه‌ها و سوابق کاری را روی یک تابلوی تعاملی نمایش می‌دهد.',
-  //   ),
-  //   details: t(
-  //     'Browse with a guided camera or explore the board directly. On mobile, swipe between sections or use the touch map to pan and pinch to zoom.',
-  //     'با دوربین هدایت‌شده بین بخش‌ها حرکت کنید یا آزادانه روی تابلو بگردید. در موبایل، جابه‌جایی بین بخش‌ها با سوایپ و پیمایش و بزرگ‌نمایی نقشه با لمس انجام می‌شود.',
-  //   ),
-  //   stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
-  //   url: `${base}/detective/`,
-  //   screenshot: asset('detective-home.jpg'),
-  // })
+  projects.splice(3, 0, {
+    slug: 'interactive-portfolio',
+    title: t('Interactive Portfolio', 'پورتفولیوی تعاملی'),
+    category: t('Interactive web experience', 'تجربهٔ تعاملی وب'),
+    summary: t(
+      'A bilingual portfolio that presents projects and professional experience on an interactive board.',
+      'پورتفولیویی دوزبانه که پروژه‌ها و سوابق کاری را روی یک تابلوی تعاملی نمایش می‌دهد.',
+    ),
+    details: t(
+      'Browse with a guided camera or explore the board directly. On mobile, swipe between sections or use the touch map to pan and pinch to zoom.',
+      'با دوربین هدایت‌شده بین بخش‌ها حرکت کنید یا آزادانه روی تابلو بگردید. در موبایل، جابه‌جایی بین بخش‌ها با سوایپ و پیمایش و بزرگ‌نمایی نقشه با لمس انجام می‌شود.',
+    ),
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
+    url: `${base}/detective/${language === 'en' ? 'en/' : ''}`,
+    screenshot: asset('detective-home.jpg'),
+  })
 
   const navigation = [
     { id: 'home', label: t('Home', 'خانه') },
