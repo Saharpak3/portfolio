@@ -19,7 +19,7 @@ function Hero({ content }: SectionProps) {
   const scrimOpacity = useTransform(scrollY, [0, 520], [0, 0.24])
 
   return (
-    <section className="hero" id="home" aria-labelledby="name">
+    <section className="hero" aria-labelledby="name">
       <motion.div className="landscape-wrap" style={{ y: bgY, scale: bgScale }} aria-hidden="true">
         <img
           className="landscape"
@@ -289,6 +289,7 @@ export default function App() {
       </a>
       <Header content={content} changeLanguage={changeLanguage} />
       <main>
+        <div id="home" className="home-anchor" aria-hidden="true" />
         <Hero content={content} />
         <Projects content={content} />
         <Experience content={content} />

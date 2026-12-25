@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useT } from '../i18n';
 import { scrollToSection } from '../lib/scroll';
 import { tick } from '../lib/sound';
+import { useAccountStore } from '../store/useAccountStore';
 import { SECTION_IDS, useAppStore } from '../store/useAppStore';
 import { cn } from '../utils/cn';
 
@@ -37,6 +38,11 @@ export function TopBar() {
   const lite = useAppStore((s) => s.lite);
   const lang = useAppStore((s) => s.lang);
   const webgl = useAppStore((s) => s.webgl);
+  const currentUserEmail = useAccountStore((s) => s.currentUserEmail);
+  const users = useAccountStore((s) => s.users);
+  const openAccount = useAccountStore((s) => s.openModal);
+  const user = users.find((u) => u.email.toLowerCase() === (currentUserEmail || '').toLowerCase()) || null;
+  const fa = lang === 'fa';
   const labels = [t.nav.hero, t.nav.network, t.nav.cabin, t.nav.booking];
 
   return (
@@ -69,6 +75,12 @@ export function TopBar() {
               </button>
             );
           })}
+          <a href="#schedule" className="flex h-9 items-center rounded-lg px-2.5 text-[13px] text-dim transition-colors hover:text-ink">
+            {fa ? 'برنامه پروازی' : 'Schedule'}
+          </a>
+          <a href="#tools" className="flex h-9 items-center rounded-lg px-2.5 text-[13px] text-dim transition-colors hover:text-ink">
+            {fa ? 'استعلام بلیت' : 'PNR'}
+          </a>
         </nav>
 
         <div className="ms-auto flex items-center gap-1 lg:ms-0">
@@ -107,6 +119,18 @@ export function TopBar() {
             onClick={() => useAppStore.getState().setLang(lang === 'fa' ? 'en' : 'fa')}
           >
             <span className={lang === 'fa' ? 'font-mono text-xs' : 'text-sm'}>{t.controls.langShort}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => openAccount(user ? 'tickets' : 'login')}
+            className="btn btn-ghost ms-1 !min-h-9 !px-3 !text-[12.5px]"
+            aria-label={user ? (fa ? 'حساب کاربری' : 'Account') : fa ? 'ورود / ثبت‌نام' : 'Sign in'}
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 20a8 8 0 0 1 16 0" />
+            </svg>
+            <span className="hidden sm:inline">{user ? user.name.split(' ')[0] : fa ? 'ورود' : 'Sign in'}</span>
           </button>
           <a
             href="#booking"

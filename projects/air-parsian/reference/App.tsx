@@ -12,14 +12,19 @@
  * scene throws, `webgl` flips to false and the same HUD becomes the 2D site.
  */
 import { Component, lazy, Suspense, useRef, type ReactNode } from 'react';
+import { AccountModal } from './components/AccountModal';
+import { AirlineHub } from './components/AirlineHub';
 import { BookingStrip } from './components/BookingStrip';
 import { BootSequence } from './components/BootSequence';
 import { BriefingSheet } from './components/Briefing';
 import { CabinSection } from './components/CabinSection';
+import { ETicketModal } from './components/ETicketModal';
+import { FlightSchedule } from './components/FlightSchedule';
 import { Footer, ViewReadout } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Network } from './components/Network';
 import { OfficialServices } from './components/OfficialServices';
+import { TicketTools } from './components/TicketTools';
 import { TopBar } from './components/TopBar';
 import { useEnvSync, useKeyboard, usePointerParallax, useScrollScenes } from './hooks';
 import { useT } from './i18n';
@@ -80,12 +85,17 @@ export default function App() {
         <Network />
         <CabinSection />
         <BookingStrip />
+        <FlightSchedule />
+        <TicketTools />
         <OfficialServices />
+        <AirlineHub />
       </main>
       <Footer />
 
       <ViewReadout />
       <BriefingSheet />
+      <AccountModal />
+      <ETicketModal />
       <BootSequence />
     </>
   );

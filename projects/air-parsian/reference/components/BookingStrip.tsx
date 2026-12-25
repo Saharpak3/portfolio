@@ -4,12 +4,15 @@
  * MOCK ONLY: submitting generates sample options from /data, nothing is sent.
  */
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { estimateFare, formatMoney } from '../data/airline';
+import type { CabinClass } from '../data/cabin';
 import { CITIES, HUB, type CityId } from '../data/cities';
 import { findRoute, ROUTES } from '../data/routes';
 import { useFmt, useT } from '../i18n';
 import { formatHM } from '../lib/geo';
 import { useAppStore } from '../store/useAppStore';
 import { cn } from '../utils/cn';
+import { CheckoutModal, type CheckoutFlight } from './CheckoutModal';
 
 const DEPARTURES = ['06:40', '12:15', '19:30'];
 const MAX_PAX = 9;
@@ -53,8 +56,16 @@ function buildOptions(from: CityId, to: CityId): Option[] {
 export function BookingStrip() {
   const t = useT();
   const fmt = useFmt();
+  const lang = useAppStore((s) => s.lang);
+  const persianDigits = useAppStore((s) => s.persianDigits);
+  const fa = lang === 'fa';
   const booking = useAppStore((s) => s.booking);
   const setBooking = useAppStore((s) => s.setBooking);
+  const [tripType, setTripType] = useState<'oneWay' | 'roundTrip'>('oneWay');
+  const [returnDate, setReturnDate] = useState('');
+  const [cabinClass, setCabinClass] = useState<CabinClass>('economy');
+  const [scope, setScope] = useState<'all' | 'domestic' | 'intl'>('all');
+  const [checkoutFlight, setCheckoutFlight] = useState<CheckoutFlight | null>(null);
   const [errors, setErrors] = useState<{ to?: string; date?: string }>({});
   const [phase, setPhase] = useState<'idle' | 'searching' | 'done'>('idle');
   const [options, setOptions] = useState<Option[]>([]);
@@ -118,10 +129,80 @@ export function BookingStrip() {
           <p className="rounded-full border border-line-strong px-3 py-1 text-xs text-dim">{t.booking.mockNote}</p>
         </div>
 
+        {/* Flight type, trip type & cabin controls */}
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="flex gap-1 rounded-lg border border-line bg-[rgb(var(--c-surface-rgb)/0.55)] p-1" role="group">
+            {(
+              [
+                ['oneWay', fa ? 'یک‌طرفه' : 'One-way'],
+                ['roundTrip', fa ? 'رفت و برگشت' : 'Round-trip'],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={tripType === id}
+                onClick={() => { setTripType(id); reset(); }}
+                className={cn(
+                  'rounded-md px-3 py-1.5 text-xs font-semibold transition-colors',
+                  tripType === id ? 'bg-primary/25 text-primary-glow' : 'text-dim hover:text-ink',
+                )}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex gap-1 rounded-lg border border-line bg-[rgb(var(--c-surface-rgb)/0.55)] p-1" role="group">
+            {(
+              [
+                ['all', fa ? 'همه مسیرها' : 'All routes'],
+                ['domestic', fa ? 'پرواز داخلی' : 'Domestic'],
+                ['intl', fa ? 'پرواز خارجی' : 'International'],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={scope === id}
+                onClick={() => setScope(id)}
+                className={cn(
+                  'rounded-md px-3 py-1.5 text-xs font-medium transition-colors',
+                  scope === id ? 'bg-white/10 text-ink' : 'text-dim hover:text-ink',
+                )}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex gap-1 rounded-lg border border-line bg-[rgb(var(--c-surface-rgb)/0.55)] p-1" role="group">
+            {(
+              [
+                ['economy', fa ? 'اکونومی' : 'Economy'],
+                ['business', fa ? 'بیزینس' : 'Business'],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={cabinClass === id}
+                onClick={() => { setCabinClass(id); reset(); }}
+                className={cn(
+                  'rounded-md px-3 py-1.5 text-xs font-medium transition-colors',
+                  cabinClass === id ? 'bg-primary/25 text-primary-glow' : 'text-dim hover:text-ink',
+                )}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <form
           onSubmit={onSubmit}
           noValidate
-          className="mt-7 grid gap-x-3 gap-y-4 rounded-[14px] border border-line bg-[rgb(var(--c-surface-rgb)/0.6)] p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.06)] sm:grid-cols-2 lg:grid-cols-[1fr_auto_1fr_1fr_auto_auto] lg:items-start lg:p-5"
+          className="mt-4 grid gap-x-3 gap-y-4 rounded-[14px] border border-line bg-[rgb(var(--c-surface-rgb)/0.6)] p-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.06)] sm:grid-cols-2 lg:grid-cols-[1fr_auto_1fr_1fr_auto_auto] lg:items-start lg:p-5"
         >
           <div>
             <label htmlFor="bk-from" className="label mb-2 block">{t.booking.from}</label>
@@ -167,7 +248,7 @@ export function BookingStrip() {
               }}
             >
               <option value="">{t.booking.choose}</option>
-              {CITIES.map((c) => (
+              {CITIES.filter((c) => scope === 'all' || (scope === 'intl' ? !!c.intl : !c.intl)).map((c) => (
                 <option key={c.id} value={c.id} disabled={c.id === booking.from}>{cityLabel(c.id)}</option>
               ))}
             </select>
@@ -192,6 +273,20 @@ export function BookingStrip() {
               }}
             />
             {errors.date && <p id="bk-date-err" className="mt-1.5 text-xs text-danger">{errors.date}</p>}
+            {tripType === 'roundTrip' && (
+              <div className="mt-3">
+                <label htmlFor="bk-return" className="label mb-1.5 block">{fa ? 'تاریخ برگشت' : 'Return date'}</label>
+                <input
+                  id="bk-return"
+                  type="date"
+                  dir="ltr"
+                  className="field font-mono text-sm"
+                  min={booking.date || TODAY}
+                  value={returnDate}
+                  onChange={(e) => setReturnDate(e.target.value)}
+                />
+              </div>
+            )}
           </div>
 
           <div role="group" aria-labelledby="bk-pax-label">
@@ -229,9 +324,9 @@ export function BookingStrip() {
           {phase === 'done' && booking.to && (
             <div className="rounded-[14px] border border-line bg-[rgb(var(--c-surface-rgb)/0.45)] p-4 lg:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-base font-semibold">
-                  {t.booking.results}
-                  <span className="tele ms-3 text-xs font-normal text-data">
+                <h3 className="flex flex-wrap items-center gap-3 text-base font-semibold text-ink">
+                  <span>{t.booking.results}</span>
+                  <span className="tele text-xs font-normal text-data">
                     {booking.from} → {booking.to} · {booking.date}
                   </span>
                 </h3>
@@ -240,33 +335,69 @@ export function BookingStrip() {
                 </span>
               </div>
               {options.length > 0 && !options[0].direct && <p className="mt-2 text-sm text-warn">{t.booking.noDirect}</p>}
-              <ul className="mt-3 grid gap-2 md:grid-cols-3">
-                {options.map((o) => {
+              <ul className="mt-3 grid gap-3 md:grid-cols-3">
+                {options.map((o, idx) => {
                   const isPicked = picked?.id === o.id;
+                  const fare = estimateFare(booking.from, booking.to as CityId, cabinClass, tripType);
+                  const mult = idx === 1 ? 1.08 : idx === 2 ? 0.96 : 1;
+                  const unitToman = Math.round((fare.toman * mult) / 50000) * 50000;
+                  const unitUsd = Math.round(fare.usd * mult);
                   return (
                     <li
                       key={o.id}
                       className={cn(
-                        'flex items-center justify-between gap-3 rounded-[10px] border px-4 py-3 transition-colors',
+                        'flex flex-col justify-between gap-3 rounded-[12px] border p-4 transition-colors',
                         isPicked ? 'border-data/60 bg-data/10' : 'border-line bg-white/[0.02]',
                       )}
                     >
                       <div>
-                        <p className="tele text-[15px] font-bold text-ink">
-                          {o.dep} → {o.arr}
-                        </p>
+                        <div className="flex items-center justify-between gap-2">
+                          <p className="tele text-[15px] font-bold text-ink">
+                            {o.dep} → {o.arr}
+                          </p>
+                          <span className="tele text-[11px] text-primary-glow">{o.flightNo}</span>
+                        </div>
                         <p className="mt-1 text-xs text-dim">
-                          <span className="tele">{o.flightNo}</span> · {o.direct ? t.booking.direct : t.booking.via} · {fmt(o.durationMin)} {t.network.min}
+                          {o.direct ? t.booking.direct : t.booking.via} · {fmt(o.durationMin)} {t.network.min} · {cabinClass === 'business' ? (fa ? 'بیزینس' : 'Business') : fa ? 'اکونومی' : 'Economy'}
+                        </p>
+                        <p className="mt-3 text-base font-extrabold text-primary-glow">
+                          {formatMoney(fa ? unitToman : unitUsd, lang, persianDigits)}
+                          <span className="ms-1.5 text-[11px] font-normal text-dim">/ {fa ? 'نفر' : 'pax'}</span>
                         </p>
                       </div>
-                      <button
-                        type="button"
-                        aria-pressed={isPicked}
-                        className={cn('btn !min-h-9 !px-3.5 !text-[13px]', isPicked ? 'btn-ghost !border-data !text-data' : 'btn-primary')}
-                        onClick={() => setPicked({ id: o.id, ref: `AP-${Math.random().toString(36).slice(2, 8).toUpperCase()}` })}
-                      >
-                        {isPicked ? t.booking.selected : t.booking.select}
-                      </button>
+                      <div className="flex gap-2">
+                        <button
+                          type="button"
+                          className="btn btn-primary !min-h-9 flex-1 !px-3 !text-[12.5px]"
+                          onClick={() =>
+                            setCheckoutFlight({
+                              flightNo: o.flightNo,
+                              from: booking.from,
+                              to: booking.to as CityId,
+                              date: booking.date,
+                              returnDate: tripType === 'roundTrip' ? returnDate : undefined,
+                              tripType,
+                              dep: o.dep,
+                              arr: o.arr,
+                              durationMin: o.durationMin,
+                              cabinClass,
+                              pax: booking.pax,
+                              unitToman,
+                              unitUsd,
+                            })
+                          }
+                        >
+                          {fa ? 'خرید آنلاین' : 'Book ticket'}
+                        </button>
+                        <button
+                          type="button"
+                          aria-pressed={isPicked}
+                          className={cn('btn !min-h-9 !px-3 !text-[12.5px]', isPicked ? 'btn-ghost !border-data !text-data' : 'btn-ghost')}
+                          onClick={() => setPicked({ id: o.id, ref: `AP-${Math.random().toString(36).slice(2, 8).toUpperCase()}` })}
+                        >
+                          {isPicked ? t.booking.selected : t.booking.select}
+                        </button>
+                      </div>
                     </li>
                   );
                 })}
@@ -280,6 +411,7 @@ export function BookingStrip() {
           )}
         </div>
       </div>
+      <CheckoutModal flight={checkoutFlight} onClose={() => setCheckoutFlight(null)} />
     </section>
   );
 }

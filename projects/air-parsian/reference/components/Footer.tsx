@@ -52,6 +52,13 @@ export function Footer() {
               <dd className="text-dim">{t.footer.address}</dd>
             </div>
           </dl>
+          <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-xs text-dim">
+            <a href="#booking" className="hover:text-primary-glow">{lang === 'fa' ? 'خرید بلیت' : 'Book flight'}</a>
+            <a href="#schedule" className="hover:text-primary-glow">{lang === 'fa' ? 'برنامه پروازی' : 'Schedule'}</a>
+            <a href="#tools" className="hover:text-primary-glow">{lang === 'fa' ? 'استعلام و استرداد' : 'PNR & Refunds'}</a>
+            <a href="#services" className="hover:text-primary-glow">{lang === 'fa' ? 'خدمات ویژه' : 'Services'}</a>
+            <a href="#hub" className="hover:text-primary-glow">{lang === 'fa' ? 'آژانس‌ها و اخبار' : 'Agencies & News'}</a>
+          </div>
         </div>
 
         <div>
