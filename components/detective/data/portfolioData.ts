@@ -289,7 +289,7 @@ export const PROJECTS_DATA: ProjectEvidence[] = [
     },
     image: `${base}/detective/images/velaryn-home.jpg`,
     tags: ['Three.js', 'Next.js', 'React', 'WebGL', 'TypeScript', 'Tailwind CSS', 'Shaders'],
-    link: 'https://saharpak3.github.io/portfolio/velaryn/',
+    link: `${base}/air-parsian/`,
     linkLabel: {
       fa: 'باز کردن پروژهٔ زنده',
       en: 'Open Live 3D Simulation',
