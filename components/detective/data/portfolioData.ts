@@ -458,7 +458,7 @@ export const EXPERIENCES_DATA: ExperienceEvidence[] = [
   {
     role: {
       fa: 'توسعه‌دهندهٔ فرانت‌اند',
-      en: 'Frontend Software Engineer',
+      en: 'Frontend developer',
     },
     company: {
       fa: 'شرکت نیک‌اندیش (Nikandish)',
